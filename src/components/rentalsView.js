@@ -15,6 +15,7 @@ import { NotificationService } from '../services/notificationService.js';
 
 export const RentalsView = {
   formOpen: false,
+  filterStatus: 'all', // 'all' | 'disponible' | 'verified' | 'ocupada'
   pendingPhotos: [], // Array of { blob, previewUrl, name }
   cardSlideIndex: {},
 
@@ -30,6 +31,17 @@ export const RentalsView = {
   render(container, { onRequireAuth }) {
     const { rentals, caravanArea } = store.getState();
     const user = AuthService.getCurrentUser();
+
+    const filteredRentals = rentals.filter((r) => {
+      if (this.filterStatus === 'disponible') return (r.availabilityStatus || 'disponible') === 'disponible';
+      if (this.filterStatus === 'ocupada') return r.availabilityStatus === 'ocupada';
+      if (this.filterStatus === 'verified') return Boolean(r.verifiedByCouncil);
+      return true;
+    });
+
+    const availableCount = rentals.filter((r) => (r.availabilityStatus || 'disponible') === 'disponible').length;
+    const verifiedCount = rentals.filter((r) => r.verifiedByCouncil).length;
+    const occupiedCount = rentals.filter((r) => r.availabilityStatus === 'ocupada').length;
 
     renderHTML(
       container,
@@ -99,19 +111,34 @@ export const RentalsView = {
         ${this.formOpen ? this.renderPublishForm(user) : ''}
 
         <!-- LISTADO DE VIVIENDAS EN ALQUILER -->
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:0.95rem;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:0.85rem;">
           <div>
             <p class="kicker">TRATO DIRECTO CON VECINOS DE CUMBRES MAYORES</p>
-            <h2 style="margin-top:0.15rem;">Casas disponibles (${rentals.length})</h2>
+            <h2 style="margin-top:0.15rem;">Casas publicadas (${filteredRentals.length})</h2>
           </div>
-          <span style="font-size:0.82rem; color:var(--text-muted);">
-            Hasta ${MAX_RENTAL_PHOTOS} fotos por vivienda · Descripción completa y contacto directo
-          </span>
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;" role="group" aria-label="Filtrar viviendas por disponibilidad">
+            <button type="button" class="trail-filter-pill ${this.filterStatus === 'all' ? 'active' : ''}" data-rental-filter="all">
+              Todas <strong class="mono">${rentals.length}</strong>
+            </button>
+            <button type="button" class="trail-filter-pill ${this.filterStatus === 'disponible' ? 'active' : ''}" data-rental-filter="disponible">
+              Disponibles <strong class="mono">${availableCount}</strong>
+            </button>
+            <button type="button" class="trail-filter-pill ${this.filterStatus === 'verified' ? 'active' : ''}" data-rental-filter="verified">
+              Verificadas <strong class="mono">${verifiedCount}</strong>
+            </button>
+            <button type="button" class="trail-filter-pill ${this.filterStatus === 'ocupada' ? 'active' : ''}" data-rental-filter="ocupada">
+              Ocupadas <strong class="mono">${occupiedCount}</strong>
+            </button>
+          </div>
         </div>
 
-        <div class="editorial-grid-2">
-          ${rentals.map((rental, idx) => this.renderRentalCard(rental, idx, user))}
-        </div>
+        ${filteredRentals.length === 0
+          ? html`<div class="card"><p>No hay viviendas con este filtro ahora mismo. Recuerda que también puedes instalarte en el Área Municipal de Autocaravanas «El Cercao Largo».</p></div>`
+          : html`
+              <div class="editorial-grid-2">
+                ${filteredRentals.map((rental, idx) => this.renderRentalCard(rental, idx, user))}
+              </div>
+            `}
       `
     );
 
@@ -340,7 +367,11 @@ export const RentalsView = {
       : ['./img/real/pueblo-tejados.webp'];
     const activeSlide = Math.min(this.cardSlideIndex[rental.id] || 0, photos.length - 1);
     const currentImg = photos[activeSlide];
-    const canDelete = Boolean(user && (user.uid === rental.ownerId || user.role === 'admin'));
+    const isAdmin = Boolean(user && user.role === 'admin');
+    const isOwner = Boolean(user && user.uid === rental.ownerId);
+    const canManage = isOwner || isAdmin;
+    const isOccupied = rental.availabilityStatus === 'ocupada';
+    const hasReported = Boolean(user && Array.isArray(rental.reportedBy) && rental.reportedBy.includes(user.uid));
     const paragraphs = String(rental.description || '')
       .split(/\n+/)
       .map((line) => line.trim())
@@ -349,7 +380,7 @@ export const RentalsView = {
     return html`
       <article
         class="card bento-reveal heritage-photo-card rental-card"
-        style="--delay:${idx * 55}ms; padding:0; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;"
+        style="--delay:${idx * 55}ms; padding:0; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; ${isOccupied ? 'opacity:0.92;' : ''}"
       >
         <div>
           <div class="heritage-img-frame rental-gallery-frame">
@@ -359,9 +390,19 @@ export const RentalsView = {
               loading="${idx < 2 ? 'eager' : 'lazy'}"
             />
             <div class="heritage-img-badges">
-              <span class="tracking-pill" style="background:rgba(255,253,249,0.94); color:#1D1B16;">
-                ${rental.availabilityTag}
-              </span>
+              <div style="display:flex; gap:0.35rem; flex-wrap:wrap; align-items:center;">
+                <span class="trail-diff-badge ${isOccupied ? 'trail-diff-media' : 'trail-diff-baja'}">
+                  ${isOccupied ? 'Ocupada en fiestas' : 'Disponible'}
+                </span>
+                ${rental.verifiedByCouncil
+                  ? html`
+                      <span class="tracking-pill" style="background:rgba(255,253,249,0.96); color:#123524; display:inline-flex; align-items:center; gap:0.25rem;">
+                        ${Icons.svg('shield', 12)}
+                        <span>Verificada</span>
+                      </span>
+                    `
+                  : ''}
+              </div>
               <span class="culture-media-badge" style="position:static;">
                 Foto ${activeSlide + 1} / ${photos.length}
               </span>
@@ -438,17 +479,56 @@ export const RentalsView = {
               : ''}
           </div>
 
-          <div style="display:flex; align-items:center; gap:0.45rem;">
-            ${canDelete
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            ${isAdmin && rental.reportsCount > 0
+              ? html`<span class="admin-new-pill" style="margin-left:0;">${rental.reportsCount} aviso(s)</span>`
+              : ''}
+            ${canManage
+              ? html`
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm"
+                    data-toggle-rental-status="${rental.id}"
+                    data-next-status="${isOccupied ? 'disponible' : 'ocupada'}"
+                  >
+                    <span>${isOccupied ? 'Marcar disponible' : 'Marcar ocupada'}</span>
+                  </button>
+                `
+              : ''}
+            ${isAdmin
+              ? html`
+                  <button
+                    type="button"
+                    class="btn btn-ghost btn-sm"
+                    data-toggle-rental-verify="${rental.id}"
+                    data-next-verify="${rental.verifiedByCouncil ? '0' : '1'}"
+                  >
+                    ${Icons.svg('shield', 14)}
+                    <span>${rental.verifiedByCouncil ? 'Quitar sello' : 'Verificar'}</span>
+                  </button>
+                `
+              : ''}
+            ${canManage
               ? html`
                   <button type="button" class="btn btn-ghost btn-sm" data-delete-rental="${rental.id}" style="color:var(--brand-accent);">
                     ${Icons.svg('trash', 14)}
                     <span>Retirar</span>
                   </button>
                 `
-              : ''}
+              : html`
+                  <button
+                    type="button"
+                    class="btn btn-ghost btn-sm"
+                    data-report-rental="${rental.id}"
+                    ${hasReported ? 'disabled' : ''}
+                    title="Avisar a la Corporación si el anuncio está desactualizado o es incorrecto"
+                  >
+                    ${Icons.svg('alert', 14)}
+                    <span>${hasReported ? 'Reportado' : 'Reportar'}</span>
+                  </button>
+                `}
             <button type="button" class="btn btn-secondary btn-sm" data-open-rental="${rental.id}">
-              <span>Ver ficha y fotos (${photos.length})</span>
+              <span>Ver ficha (${photos.length})</span>
             </button>
           </div>
         </div>
@@ -709,6 +789,56 @@ export const RentalsView = {
       btn.addEventListener('click', () => {
         const r = rentals.find((item) => item.id === btn.dataset.openRental);
         if (r) this.openDetailModal(r, document.getElementById('app-dialog'));
+      });
+    });
+
+    container.querySelectorAll('[data-rental-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.filterStatus = btn.dataset.rentalFilter;
+        this.render(container, { onRequireAuth });
+      });
+    });
+
+    container.querySelectorAll('[data-toggle-rental-status]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          btn.disabled = true;
+          await RentalService.toggleAvailability(btn.dataset.toggleRentalStatus, btn.dataset.nextStatus);
+          this.render(container, { onRequireAuth });
+        } catch (err) {
+          NotificationService.showToast('Error', err.message, 'warning');
+          btn.disabled = false;
+        }
+      });
+    });
+
+    container.querySelectorAll('[data-toggle-rental-verify]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          btn.disabled = true;
+          await RentalService.toggleVerified(btn.dataset.toggleRentalVerify, btn.dataset.nextVerify === '1');
+          this.render(container, { onRequireAuth });
+        } catch (err) {
+          NotificationService.showToast('Permiso denegado', err.message, 'warning');
+          btn.disabled = false;
+        }
+      });
+    });
+
+    container.querySelectorAll('[data-report-rental]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!AuthService.getCurrentUser()) {
+          if (onRequireAuth) onRequireAuth();
+          return;
+        }
+        try {
+          btn.disabled = true;
+          await RentalService.reportRental(btn.dataset.reportRental, 'Solicitud de revisión desde el tablón vecinal');
+          this.render(container, { onRequireAuth });
+        } catch (err) {
+          NotificationService.showToast('Aviso', err.message, 'warning');
+          btn.disabled = false;
+        }
       });
     });
 

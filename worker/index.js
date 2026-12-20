@@ -89,14 +89,29 @@ function corsHeaders(origin) {
 function sanitizeStoredImage(img) {
   if (typeof img !== 'string') return null;
   const trimmed = img.trim();
-  if (trimmed.length === 0 || trimmed.length > 480000) return null;
+  if (trimmed.length === 0 || trimmed.length > 520000) return null;
   if (/^\.\/img\/real\/[a-zA-Z0-9._-]+\.(webp|jpg|jpeg|png)$/.test(trimmed)) {
     return trimmed;
+  }
+  if (/^https:\/\/aytocm-api\.jmd8590\.workers\.dev\/api\/media\/[a-zA-Z0-9._-]+$/.test(trimmed)) {
+    return trimmed;
+  }
+  if (/^\/api\/media\/[a-zA-Z0-9._-]+$/.test(trimmed)) {
+    return `https://aytocm-api.jmd8590.workers.dev${trimmed}`;
   }
   if (/^data:image\/(webp|jpeg|jpg|png|gif);base64,[A-Za-z0-9+/=]+$/.test(trimmed)) {
     return trimmed;
   }
   return null;
+}
+
+function base64ToUint8Array(b64) {
+  const binary = atob(b64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
 }
 
 function jsonResponse(data, status = 200, origin = '', extraHeaders = {}) {
@@ -208,6 +223,10 @@ function mapRentalRow(r) {
     contactPhone: r.contact_phone || '',
     contactEmail: r.contact_email || '',
     availabilityTag: r.availability_tag || 'Fiestas y puentes',
+    availabilityStatus: r.availability_status === 'ocupada' ? 'ocupada' : 'disponible',
+    verifiedByCouncil: Boolean(r.verified_by_council),
+    reportsCount: Number(r.reports_count || 0),
+    reportedBy: JSON.parse(r.reported_by || '[]'),
     description: r.description,
     images: JSON.parse(r.images || '[]'),
     createdAt: r.created_at,
@@ -237,7 +256,93 @@ export default {
     try {
       // Health check
       if (path === '/api/health' && request.method === 'GET') {
-        return jsonResponse({ ok: true, service: 'cumbres-mayores-d1' }, 200, origin);
+        return jsonResponse({ ok: true, service: 'cumbres-mayores-d1', mediaStore: env.MEDIA ? 'r2' : 'd1-media' }, 200, origin);
+      }
+
+      // Decoupled Media Upload (uses Cloudflare R2 `env.MEDIA` when bound, seamless D1 `media_objects` fallback otherwise)
+      if (path === '/api/media/upload' && request.method === 'POST') {
+        const user = await getAuthenticatedUser(request, db);
+        if (!user) return jsonResponse({ error: 'Inicia sesión para subir fotografías.' }, 401, origin);
+
+        const body = await request.json();
+        const dataUrl = String(body.dataUrl || '').trim();
+        const match = dataUrl.match(/^data:(image\/(?:webp|jpeg|jpg|png|gif));base64,([A-Za-z0-9+/=]+)$/);
+        if (!match) {
+          return jsonResponse({ error: 'Formato de imagen no válido (usa WebP, JPEG o PNG).' }, 400, origin);
+        }
+        const mimeType = match[1] === 'image/jpg' ? 'image/jpeg' : match[1];
+        const b64Payload = match[2];
+        if (b64Payload.length > 520000) {
+          return jsonResponse({ error: 'La fotografía supera el límite de tamaño permitido.' }, 413, origin);
+        }
+
+        const ext = mimeType.split('/')[1] || 'webp';
+        const mediaId = `med-${crypto.randomUUID()}.${ext}`;
+        const bytes = base64ToUint8Array(b64Payload);
+
+        if (env.MEDIA) {
+          await env.MEDIA.put(mediaId, bytes, {
+            httpMetadata: {
+              contentType: mimeType,
+              cacheControl: 'public, max-age=31536000, immutable'
+            }
+          });
+        } else {
+          await db
+            .prepare(
+              `INSERT INTO media_objects (id, owner_id, mime_type, data_b64, size_bytes, created_at)
+               VALUES (?, ?, ?, ?, ?, ?)`
+            )
+            .bind(mediaId, user.uid, mimeType, b64Payload, bytes.byteLength, new Date().toISOString())
+            .run();
+        }
+
+        return jsonResponse(
+          {
+            id: mediaId,
+            url: `https://aytocm-api.jmd8590.workers.dev/api/media/${mediaId}`,
+            storage: env.MEDIA ? 'r2' : 'd1-media'
+          },
+          201,
+          origin
+        );
+      }
+
+      // Public Cached Media Serve (`GET /api/media/:id`)
+      const mediaMatch = path.match(/^\/api\/media\/([a-zA-Z0-9._-]+)$/);
+      if (mediaMatch && request.method === 'GET') {
+        const mediaId = mediaMatch[1];
+        if (env.MEDIA) {
+          const obj = await env.MEDIA.get(mediaId);
+          if (obj) {
+            return new Response(obj.body, {
+              status: 200,
+              headers: {
+                'Content-Type': obj.httpMetadata?.contentType || 'image/webp',
+                'Cache-Control': 'public, max-age=31536000, immutable',
+                'X-Content-Type-Options': 'nosniff',
+                ...corsHeaders(origin)
+              }
+            });
+          }
+        }
+        const row = await db
+          .prepare('SELECT mime_type, data_b64 FROM media_objects WHERE id = ?')
+          .bind(mediaId)
+          .first();
+        if (!row) {
+          return new Response('Not found', { status: 404 });
+        }
+        const bytes = base64ToUint8Array(row.data_b64);
+        return new Response(bytes, {
+          status: 200,
+          headers: {
+            'Content-Type': row.mime_type || 'image/webp',
+            'Cache-Control': 'public, max-age=31536000, immutable',
+            'X-Content-Type-Options': 'nosniff',
+            ...corsHeaders(origin)
+          }
+        });
       }
 
       // Current session
@@ -773,6 +878,112 @@ export default {
 
         await db.prepare('DELETE FROM rentals WHERE id = ?').bind(rentId).run();
         return jsonResponse({ ok: true, deletedId: rentId }, 200, origin);
+      }
+
+      // Rentals Toggle Availability Status (`disponible` / `ocupada`) — Owner or Corporación Admin
+      const rentalStatusMatch = path.match(/^\/api\/rentals\/([^/]+)\/status$/);
+      if (rentalStatusMatch && request.method === 'PATCH') {
+        const user = await getAuthenticatedUser(request, db);
+        if (!user) return jsonResponse({ error: 'Inicia sesión primero.' }, 401, origin);
+
+        const rentId = rentalStatusMatch[1];
+        const row = await db.prepare('SELECT * FROM rentals WHERE id = ?').bind(rentId).first();
+        if (!row) return jsonResponse({ error: 'Anuncio no encontrado.' }, 404, origin);
+
+        if (row.owner_id !== user.uid && user.role !== 'admin') {
+          return jsonResponse({ error: 'Solo el propietario del anuncio o la Corporación pueden cambiar su disponibilidad.' }, 403, origin);
+        }
+
+        const body = await request.json();
+        const nextStatus = body.availabilityStatus === 'ocupada' ? 'ocupada' : 'disponible';
+        const nowIso = new Date().toISOString();
+
+        await db
+          .prepare('UPDATE rentals SET availability_status = ?, updated_at = ? WHERE id = ?')
+          .bind(nextStatus, nowIso, rentId)
+          .run();
+
+        const updated = await db.prepare('SELECT * FROM rentals WHERE id = ?').bind(rentId).first();
+        return jsonResponse({ rental: mapRentalRow(updated) }, 200, origin);
+      }
+
+      // Rentals Verify by Council (`admin` ONLY)
+      const rentalVerifyMatch = path.match(/^\/api\/rentals\/([^/]+)\/verify$/);
+      if (rentalVerifyMatch && request.method === 'PATCH') {
+        const user = await getAuthenticatedUser(request, db);
+        if (!user || user.role !== 'admin') {
+          return jsonResponse({ error: 'Solo la Corporación del Ayuntamiento puede verificar viviendas.' }, 403, origin);
+        }
+
+        const rentId = rentalVerifyMatch[1];
+        const row = await db.prepare('SELECT * FROM rentals WHERE id = ?').bind(rentId).first();
+        if (!row) return jsonResponse({ error: 'Anuncio no encontrado.' }, 404, origin);
+
+        const body = await request.json();
+        const nextVerified = body.verified ? 1 : 0;
+        const nowIso = new Date().toISOString();
+
+        await db
+          .prepare('UPDATE rentals SET verified_by_council = ?, updated_at = ? WHERE id = ?')
+          .bind(nextVerified, nowIso, rentId)
+          .run();
+
+        await db
+          .prepare(
+            `INSERT INTO audit_logs (id, actor_uid, actor_name, actor_role, action, details, target_id, created_at)
+             VALUES (?, ?, ?, ?, 'VERIFICACION_ALQUILER', ?, ?, ?)`
+          )
+          .bind(
+            `aud-${crypto.randomUUID()}`,
+            user.uid,
+            user.name,
+            user.role,
+            `${row.title} (${nextVerified ? 'Verificada' : 'Sin verificar'})`,
+            rentId,
+            nowIso
+          )
+          .run();
+
+        const updated = await db.prepare('SELECT * FROM rentals WHERE id = ?').bind(rentId).first();
+        return jsonResponse({ rental: mapRentalRow(updated) }, 200, origin);
+      }
+
+      // Rentals Report Listing (Any authenticated citizen)
+      const rentalReportMatch = path.match(/^\/api\/rentals\/([^/]+)\/report$/);
+      if (rentalReportMatch && request.method === 'POST') {
+        const user = await getAuthenticatedUser(request, db);
+        if (!user) return jsonResponse({ error: 'Inicia sesión para reportar un anuncio.' }, 401, origin);
+
+        const rentId = rentalReportMatch[1];
+        const row = await db.prepare('SELECT * FROM rentals WHERE id = ?').bind(rentId).first();
+        if (!row) return jsonResponse({ error: 'Anuncio no encontrado.' }, 404, origin);
+
+        const body = await request.json().catch(() => ({}));
+        const reason = String(body.reason || 'Posible anuncio desactualizado o incorrecto').trim().slice(0, 200);
+        const reportedBy = JSON.parse(row.reported_by || '[]');
+        if (reportedBy.includes(user.uid)) {
+          return jsonResponse({ error: 'Ya has enviado un aviso de revisión para esta vivienda.' }, 409, origin);
+        }
+
+        const nextReportedBy = [...reportedBy, user.uid];
+        const nextCount = Number(row.reports_count || 0) + 1;
+        const nowIso = new Date().toISOString();
+
+        await db
+          .prepare('UPDATE rentals SET reports_count = ?, reported_by = ?, updated_at = ? WHERE id = ?')
+          .bind(nextCount, JSON.stringify(nextReportedBy), nowIso, rentId)
+          .run();
+
+        await db
+          .prepare(
+            `INSERT INTO audit_logs (id, actor_uid, actor_name, actor_role, action, details, target_id, created_at)
+             VALUES (?, ?, ?, ?, 'REPORTE_ALQUILER', ?, ?, ?)`
+          )
+          .bind(`aud-${crypto.randomUUID()}`, user.uid, user.name, user.role, `${row.title}: ${reason}`, rentId, nowIso)
+          .run();
+
+        const updated = await db.prepare('SELECT * FROM rentals WHERE id = ?').bind(rentId).first();
+        return jsonResponse({ rental: mapRentalRow(updated) }, 200, origin);
       }
 
       // Audit logs GET

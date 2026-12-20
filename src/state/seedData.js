@@ -554,6 +554,10 @@ export const SEED_RENTALS = [
     contactPhone: '600 000 000 (Demo)',
     contactEmail: 'maria.vecina@correo.es',
     availabilityTag: 'Disponible en Fiestas, Saborea y Puentes',
+    availabilityStatus: 'disponible',
+    verifiedByCouncil: true,
+    reportsCount: 0,
+    reportedBy: [],
     description:
       'Casa tradicional cumbreña de dos plantas recién acondicionada a dos minutos a pie de la Plaza de España y de la subida al Castillo de Sancho IV.\nDispone de 3 dormitorios amplios (dos con cama de matrimonio y uno doble, capacidad cómoda hasta 6 personas), dos baños completos y salón con chimenea de leña.\nCocina totalmente equipada con menaje completo, cafetera, horno, microondas y despensa, además de patio interior encalado ideal para desayunar al fresco.\nCalefacción en todas las estancias para los días fríos del puente de diciembre (Saborea Cumbres Mayores) y muros gruesos muy frescos durante las fiestas del Corpus en junio.\nPrecio orientativo: 130 € por noche para la casa completa (estancia mínima de 2 noches; consultar tarifa especial para semana completa o grupos familiares).\nSe entrega con ropa de cama, toallas y leña de encina para el primer encendido. Trato directo con propietarios del pueblo sin comisiones de agencias.',
     images: ['./img/real/pueblo-tejados.webp', './img/real/hero-cumbres-760.webp'],
@@ -571,6 +575,10 @@ export const SEED_RENTALS = [
     contactPhone: '600 111 222 (Demo)',
     contactEmail: '',
     availabilityTag: 'Fines de semana, Corpus y Romerías',
+    availabilityStatus: 'disponible',
+    verifiedByCouncil: false,
+    reportsCount: 0,
+    reportedBy: [],
     description:
       'Vivienda acogedora y luminosa en el entorno tranquilo de Calle Abades, pensada para parejas o familias que visitan Cumbres Mayores en fiestas, romerías o rutas de senderismo.\nCuenta con 2 habitaciones exteriores, cuarto de baño reformado, salón-comedor con estufa de pellets y balcón con vistas a los tejados serranos y a la torre de San Miguel.\nMuy fácil aparcamiento en las calles cercanas y acceso directo a pie tanto a las bodegas y secaderos como al inicio del sendero PR-A 447.\nPrecio: 85 € / noche en fin de semana ordinario y 105 € / noche en puentes festivos (Corpus Christi, Saborea Cumbres o Semana Santa).\nAdmite mascotas educadas bajo consulta previa. Entrada flexible y recomendaciones locales sobre dónde comprar jamón ibérico y chacinas artesanas.',
     images: ['./img/real/patrimonio-san-miguel.webp', './img/real/pueblo-tejados.webp'],

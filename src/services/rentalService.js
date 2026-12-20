@@ -1,6 +1,7 @@
 /**
  * Servicio Cloud «Alquila en Cumbres» — Viviendas particulares para fiestas y escapadas
- * Conectado a la base de datos SQL en vivo (tabla `rentals`), con subida de hasta 10 fotografías comprimidas.
+ * - Subida desacoplada de hasta 10 fotografías comprimidas vía `/api/media/upload` (Cloudflare R2 / D1 Media cacheado)
+ * - Gestión de disponibilidad (`disponible` / `ocupada`), verificación por la Corporación y reportes ciudadanos
  */
 
 import { ApiClient } from './apiClient.js';
@@ -35,6 +36,19 @@ export const RentalService = {
     return true;
   },
 
+  async uploadPhotoBlob(blob) {
+    const dataUrl = await Helpers.blobToDataURL(blob);
+    try {
+      const { url } = await ApiClient.request('/api/media/upload', {
+        method: 'POST',
+        body: { dataUrl }
+      });
+      return url || dataUrl;
+    } catch {
+      return dataUrl;
+    }
+  },
+
   async loadRemote() {
     try {
       const { rentals } = await ApiClient.request('/api/rentals');
@@ -64,8 +78,9 @@ export const RentalService = {
 
     this.validateRentalPayload(data, photoBlobs.length);
 
-    const compressedImages = await Promise.all(
-      photoBlobs.slice(0, MAX_RENTAL_PHOTOS).map((blob) => Helpers.blobToDataURL(blob))
+    // Upload photos to decoupled edge media storage (R2 / D1 Media with immutable cache headers)
+    const uploadedUrls = await Promise.all(
+      photoBlobs.slice(0, MAX_RENTAL_PHOTOS).map((blob) => this.uploadPhotoBlob(blob))
     );
 
     const { rental } = await ApiClient.request('/api/rentals', {
@@ -80,7 +95,7 @@ export const RentalService = {
         contactEmail: String(data.contactEmail || '').trim(),
         availabilityTag: String(data.availabilityTag || 'Fiestas, puentes y escapadas').trim(),
         description: String(data.description).trim(),
-        images: compressedImages
+        images: uploadedUrls
       }
     });
 
@@ -91,8 +106,63 @@ export const RentalService = {
 
     NotificationService.showToast(
       'Vivienda publicada',
-      'Tu anuncio ya está visible en «Alquila en Cumbres».',
+      'Tu anuncio y sus fotografías ya están visibles en «Alquila en Cumbres».',
       'success'
+    );
+    return rental;
+  },
+
+  async toggleAvailability(rentalId, availabilityStatus) {
+    const { rental } = await ApiClient.request(`/api/rentals/${encodeURIComponent(rentalId)}/status`, {
+      method: 'PATCH',
+      body: { availabilityStatus }
+    });
+    store.setState((prev) => ({
+      ...prev,
+      rentals: prev.rentals.map((r) => (r.id === rentalId ? rental : r))
+    }));
+    NotificationService.showToast(
+      availabilityStatus === 'ocupada' ? 'Marcada como ocupada' : 'Marcada como disponible',
+      availabilityStatus === 'ocupada'
+        ? 'Los visitantes verán que ya está ocupada en estas fechas.'
+        : 'La vivienda vuelve a mostrarse como disponible.',
+      'success'
+    );
+    return rental;
+  },
+
+  async toggleVerified(rentalId, verified) {
+    const { rental } = await ApiClient.request(`/api/rentals/${encodeURIComponent(rentalId)}/verify`, {
+      method: 'PATCH',
+      body: { verified }
+    });
+    store.setState((prev) => ({
+      ...prev,
+      rentals: prev.rentals.map((r) => (r.id === rentalId ? rental : r))
+    }));
+    NotificationService.showToast(
+      verified ? 'Vivienda verificada' : 'Verificación retirada',
+      verified
+        ? 'El anuncio luce ahora el sello de verificación municipal.'
+        : 'Se ha retirado el sello de verificación.',
+      'info'
+    );
+    return rental;
+  },
+
+  async reportRental(rentalId, reason = '') {
+    const { rental } = await ApiClient.request(`/api/rentals/${encodeURIComponent(rentalId)}/report`, {
+      method: 'POST',
+      body: { reason }
+    });
+    store.setState((prev) => ({
+      ...prev,
+      rentals: prev.rentals.map((r) => (r.id === rentalId ? rental : r))
+    }));
+    NotificationService.showToast(
+      'Aviso de revisión enviado',
+      'La Corporación del Ayuntamiento revisará este anuncio.',
+      'info'
     );
     return rental;
   },
