@@ -1,8 +1,8 @@
 /**
- * Panel Operativo y de Administración según Rol:
- * - `maintenance` (Personal de mantenimiento): cola de trabajo para cambiar el estado de incidencias, notas y foto de arreglo.
- * - `admin` (Corporación del Ayuntamiento): visión global, métricas por área, exportación PDF para el Pleno, asignación de los 3 roles
- *   y ALERTA DE MÁXIMA VISIBILIDAD A PANTALLA COMPLETA nada más entrar cuando existen incidencias entrantes («Recibida») o entra una nueva.
+ * Panel Municipal para Personal de Ayuntamiento (`admin`):
+ * - Visión global, cambio de estados, notas/fotos de arreglo, métricas por área, exportación PDF para el Pleno,
+ *   gestión de los 2 roles (`citizen` / `admin`) y ALERTA DE MÁXIMA VISIBILIDAD A PANTALLA COMPLETA nada más entrar
+ *   cuando existen incidencias entrantes («Recibida») o entra una nueva.
  */
 
 import { html, renderHTML } from '../utils/security.js';
@@ -31,9 +31,9 @@ export const AdminDashboard = {
         container,
         html`
           <div class="card">
-            <h2>Área reservada al personal municipal</h2>
+            <h2>Área reservada al Personal de Ayuntamiento</h2>
             <p style="margin-top:0.5rem;">
-              Esta sección solo está disponible para el <strong>Personal de mantenimiento</strong> y miembros de la <strong>Corporación del Ayuntamiento</strong>.
+              Esta sección solo está disponible para el <strong>Personal de Ayuntamiento</strong>.
             </p>
           </div>
         `
@@ -163,14 +163,12 @@ export const AdminDashboard = {
 
         <div class="bento-reveal" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.35rem;">
           <div>
-            <p class="kicker">${isAdmin ? 'CORPORACIÓN DEL AYUNTAMIENTO · ADMINISTRACIÓN' : 'BRIGADA Y PERSONAL DE MANTENIMIENTO'}</p>
+            <p class="kicker">PERSONAL DE AYUNTAMIENTO · GESTIÓN MUNICIPAL</p>
             <h1 style="margin-top:0.2rem;">
-              ${isAdmin ? 'Panel de la Corporación Municipal' : 'Gestión de estados de incidencias'}
+              Panel de Personal de Ayuntamiento
             </h1>
             <p style="max-width:62ch; margin-top:0.35rem;">
-              ${isAdmin
-                ? 'Control global del municipio, tiempos de resolución por área, informe para el Pleno y asignación de roles a empleados y corporación.'
-                : 'Selecciona cualquier incidencia para actualizar su estado, añadir notas de reparación o adjuntar la fotografía del arreglo.'}
+              Control global de incidencias, cambio de estados, tiempos de resolución por área, informe PDF para el Pleno y gestión de cuentas.
             </p>
           </div>
 
@@ -315,16 +313,15 @@ export const AdminDashboard = {
 
               <section class="card bento-reveal no-print" style="--delay:180ms;">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.65rem;">
-                  <h2>Roles de usuarios (Exclusivo Corporación del Ayuntamiento)</h2>
+                  <h2>Roles de usuarios (Personal de Ayuntamiento)</h2>
                   <button type="button" class="btn btn-secondary btn-sm" id="admin-reload-users">
                     ${Icons.svg('users', 14)}
                     <span>Actualizar listado</span>
                   </button>
                 </div>
                 <p class="form-hint" style="margin-bottom:1rem;">
-                  <strong>Ciudadano/a:</strong> solo informarse, ver y añadir incidencias ·
-                  <strong>Personal de mantenimiento:</strong> cambiar el estado de incidencias ·
-                  <strong>Corporación del Ayuntamiento (Admin):</strong> acceso total exclusivo para miembros de la corporación.
+                  <strong>Ciudadano/a:</strong> informarse, ver, apoyar y añadir incidencias o anuncios ·
+                  <strong>Personal de Ayuntamiento:</strong> gestión integral de incidencias, respuestas oficiales, verificación y usuarios.
                 </p>
 
                 <div class="data-table-wrap">
@@ -348,8 +345,7 @@ export const AdminDashboard = {
                               <label class="sr-only" for="role-${u.uid}">Rol de ${u.name}</label>
                               <select id="role-${u.uid}" class="form-control" data-role-select="${u.uid}" style="width:auto; padding:0.38rem 0.65rem; font-size:0.82rem;">
                                 <option value="citizen" ${u.role === 'citizen' ? 'selected' : ''}>Ciudadano/a</option>
-                                <option value="maintenance" ${u.role === 'maintenance' ? 'selected' : ''}>Personal de mantenimiento</option>
-                                <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Corporación del Ayuntamiento (Admin)</option>
+                                <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Personal de Ayuntamiento</option>
                               </select>
                             </td>
                           </tr>

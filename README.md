@@ -7,10 +7,9 @@
 - **Base de datos SQL real en la nube (Cloudflare D1 `aytocm-cumbres-db`) + API Worker (`worker/index.js`)**:
   - Proyecto independiente que no interfiere con ninguna otra base de datos existente.
   - Autenticación verificada en servidor con **PBKDF2-SHA256** y sesiones seguras `HttpOnly`.
-  - **Tres roles estrictos en servidor**:
-    1. **Ciudadano (`citizen`)**: rol por defecto al registrarse; permite informarse, consultar el mapa y bandos, apoyar incidencias (`+1`) y **avisar de incidencias** en cualquier punto del pueblo.
-    2. **Personal de mantenimiento (`maintenance`)**: permite gestionar la cola operativa y **cambiar el estado de las incidencias**, añadir notas técnicas y fotografías del arreglo.
-    3. **Corporación del Ayuntamiento (`admin`)**: acceso exclusivo para miembros de la corporación municipal; incluye métricas por área, exportación de informe PDF para el Pleno, respuesta oficial a propuestas y gestión de roles de usuarios.
+  - **Dos roles en servidor**:
+    1. **Ciudadano/a (`citizen`)**: permite informarse, consultar el mapa y bandos, apoyar incidencias (`+1`), publicar viviendas en *Alquila en Cumbres* y **avisar de incidencias** en cualquier punto del pueblo.
+    2. **Personal de Ayuntamiento (`admin`)**: acceso al Panel Municipal para gestionar incidencias, cambiar estados, añadir notas/fotos de arreglo, verificar viviendas, responder propuestas, exportar el informe PDF del Pleno y administrar roles.
 - **Fotografías 100 % reales de Cumbres Mayores (Wikimedia Commons, optimizadas a WebP)**:
   - Portada con el **Castillo-Fortaleza de Sancho IV** y la torre de **San Miguel Arcángel**.
   - **Paseo Patrimonial** con fotos reales del Castillo y sus menhires prehistóricos, Iglesia de San Miguel, Ermita de la Esperanza, Ermita del Amparo, Portada de las Franciscanas Clarisas y Fuente-Cruz del Altozano.

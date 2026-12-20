@@ -7,12 +7,18 @@ import { store } from '../state/store.js';
 import { NotificationService } from './notificationService.js';
 import { AuditService } from './auditService.js';
 
+let lastSuggestionsSignature = '';
+
 export const SuggestionService = {
   async loadRemote() {
     try {
       const { suggestions } = await ApiClient.request('/api/suggestions');
       if (Array.isArray(suggestions) && suggestions.length > 0) {
-        store.setState({ suggestions });
+        const nextSignature = JSON.stringify(suggestions);
+        if (nextSignature !== lastSuggestionsSignature) {
+          lastSuggestionsSignature = nextSignature;
+          store.setState({ suggestions });
+        }
       }
     } catch (err) {
       console.warn('Using cached local suggestions:', err.message);

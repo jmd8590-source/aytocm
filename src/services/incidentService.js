@@ -10,13 +10,20 @@ import { NotificationService } from './notificationService.js';
 import { AuditService } from './auditService.js';
 
 let pollTimer = null;
+let lastIncidentsSignature = '';
 
 export const IncidentService = {
   async loadRemote() {
     try {
       const { incidents } = await ApiClient.request('/api/incidents');
       if (Array.isArray(incidents) && incidents.length > 0) {
-        store.setState({ incidents, dbConnected: true });
+        const nextSignature = JSON.stringify(incidents);
+        if (nextSignature !== lastIncidentsSignature) {
+          lastIncidentsSignature = nextSignature;
+          store.setState({ incidents, dbConnected: true });
+        } else if (!store.getState().dbConnected) {
+          store.setState({ dbConnected: true });
+        }
       }
     } catch (err) {
       console.warn('Using cached local incidents:', err.message);

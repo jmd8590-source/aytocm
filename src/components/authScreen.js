@@ -25,7 +25,7 @@ export const AuthScreen = {
               </div>
               <div>
                 <h2 style="font-size:1.18rem;">Acceso al Portal de Cumbres Mayores</h2>
-                <p class="form-hint">Ciudadanos · Personal de mantenimiento · Corporación municipal</p>
+                <p class="form-hint">Ciudadanos · Personal de Ayuntamiento</p>
               </div>
             </div>
             <button type="button" class="btn btn-ghost btn-sm" id="auth-dlg-close" aria-label="Cerrar ventana">
@@ -51,7 +51,7 @@ export const AuthScreen = {
                 class="auth-tab ${this.mode === 'register' ? 'active' : ''}"
                 data-auth-mode="register"
               >
-                Crear cuenta ciudadana
+                Crear cuenta
               </button>
             </div>
 
@@ -59,8 +59,15 @@ export const AuthScreen = {
               ? html`
                   <form id="auth-register-form" novalidate>
                     <p class="form-hint" style="margin-bottom:0.9rem;">
-                      Las cuentas nuevas se registran siempre con rol de <strong>Ciudadano/a</strong> (para ver información y añadir o apoyar incidencias). Los permisos de mantenimiento y corporación los asigna exclusivamente el Ayuntamiento.
+                      Elige el tipo de cuenta con el que deseas registrarte: <strong>Ciudadano/a</strong> o <strong>Personal de Ayuntamiento</strong>.
                     </p>
+                    <div class="form-group">
+                      <label class="form-label" for="reg-role">Tipo de cuenta</label>
+                      <select id="reg-role" name="role" class="form-control">
+                        <option value="citizen" selected>Ciudadano/a — Informarse, avisar de incidencias y publicar alquileres</option>
+                        <option value="admin">Personal de Ayuntamiento — Gestión de incidencias, respuestas y panel municipal</option>
+                      </select>
+                    </div>
                     <div class="form-group">
                       <label class="form-label" for="reg-name">Nombre y apellidos</label>
                       <input id="reg-name" name="name" type="text" class="form-control" required autocomplete="name" placeholder="Ej. María Márquez" />
@@ -84,12 +91,12 @@ export const AuthScreen = {
                       <label class="checkbox-row" for="reg-gdpr">
                         <input id="reg-gdpr" name="consent" type="checkbox" required />
                         <span>
-                          Acepto la Política de Privacidad para gestionar mis incidencias en el portal.
+                          Acepto la Política de Privacidad para gestionar mi cuenta en el portal.
                           <button type="button" class="sidebar-legal-btn" id="auth-open-privacy">Leer política</button>
                         </span>
                       </label>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block">Registrarme como ciudadano/a</button>
+                    <button type="submit" class="btn btn-primary btn-block">Crear cuenta</button>
                   </form>
                 `
               : html`
@@ -106,7 +113,7 @@ export const AuthScreen = {
                       Entrar al portal
                     </button>
                     <p class="form-hint" style="margin-top:0.85rem; text-align:center;">
-                      El sistema detecta automáticamente en servidor si tu cuenta corresponde a <strong>Ciudadano</strong>, <strong>Personal de mantenimiento</strong> o <strong>Corporación del Ayuntamiento</strong>.
+                      El sistema detecta automáticamente en servidor si tu cuenta corresponde a <strong>Ciudadano/a</strong> o <strong>Personal de Ayuntamiento</strong>.
                     </p>
                   </form>
                 `}
@@ -165,14 +172,19 @@ export const AuthScreen = {
       ev.preventDefault();
       const fd = new FormData(ev.currentTarget);
       try {
-        await AuthService.register({
+        const user = await AuthService.register({
           name: String(fd.get('name') || ''),
           email: String(fd.get('email') || ''),
           phone: String(fd.get('phone') || ''),
           password: String(fd.get('password') || ''),
+          role: String(fd.get('role') || 'citizen'),
           consentAccepted: fd.get('consent') === 'on'
         });
-        NotificationService.showToast('Cuenta creada', 'Ya puedes comunicar incidencias en cualquier punto del pueblo.', 'success');
+        NotificationService.showToast(
+          'Cuenta creada',
+          `Sesión iniciada como ${AuthService.getRoleLabel(user.role)}.`,
+          'success'
+        );
         finish();
       } catch (err) {
         NotificationService.showToast('Revisa los datos', err.message, 'error');

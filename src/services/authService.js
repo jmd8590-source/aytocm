@@ -1,9 +1,8 @@
 /**
- * Real Server-Verified Authentication & 3-Role RBAC Service
+ * Real Server-Verified Authentication & 2-Role RBAC Service
  * Roles:
- *   - 'citizen': Ciudadano (solo informarse, ver, apoyar y agregar incidencias/propuestas)
- *   - 'maintenance': Personal de mantenimiento (puede cambiar el estado de las incidencias)
- *   - 'admin': Administrador — Corporación del Ayuntamiento (gestión total, respuestas oficiales y roles)
+ *   - 'citizen': Ciudadano/a (informarse, ver, apoyar y añadir incidencias/propuestas/alquileres)
+ *   - 'admin': Personal de Ayuntamiento (gestión integral, cambio de estados, respuestas oficiales, verificación y roles)
  */
 
 import { ApiClient } from './apiClient.js';
@@ -11,8 +10,7 @@ import { store } from '../state/store.js';
 
 const ROLE_LABELS = {
   citizen: 'Ciudadano/a',
-  maintenance: 'Personal de mantenimiento',
-  admin: 'Corporación del Ayuntamiento (Admin)'
+  admin: 'Personal de Ayuntamiento'
 };
 
 export const AuthService = {
@@ -41,10 +39,11 @@ export const AuthService = {
     return user;
   },
 
-  async register({ name, email, password, phone = '', consentAccepted = false }) {
+  async register({ name, email, password, phone = '', role = 'citizen', consentAccepted = false }) {
     if (!consentAccepted) {
-      throw new Error('Debes aceptar la Política de Privacidad para crear tu cuenta de ciudadano.');
+      throw new Error('Debes aceptar la Política de Privacidad para crear tu cuenta.');
     }
+    const normalizedRole = role === 'admin' ? 'admin' : 'citizen';
     const { user, token } = await ApiClient.request('/api/auth/register', {
       method: 'POST',
       body: {
@@ -52,6 +51,7 @@ export const AuthService = {
         email: email.trim(),
         phone: phone.trim(),
         password,
+        role: normalizedRole,
         consentAccepted: true
       }
     });
@@ -95,29 +95,29 @@ export const AuthService = {
   },
 
   /**
-   * Any authenticated user (citizen, maintenance, admin) can add an incident
+   * Any authenticated user (citizen or admin) can add an incident
    */
   canCreateIncident() {
     return Boolean(this.getCurrentUser());
   },
 
   /**
-   * Personal de mantenimiento OR Corporación Municipal (Admin) can change incident statuses
+   * Personal de Ayuntamiento ('admin') can change incident statuses and manage the portal
    */
   canChangeStatus() {
     const user = this.getCurrentUser();
-    return Boolean(user && ['maintenance', 'admin'].includes(user.role));
+    return Boolean(user && user.role === 'admin');
   },
 
   /**
-   * Alias for staff access to the operational incident management view
+   * Alias for staff access to the municipal management panel
    */
   isStaff() {
     return this.canChangeStatus();
   },
 
   /**
-   * ONLY Corporación del Ayuntamiento ('admin') has full administrator privileges
+   * Personal de Ayuntamiento ('admin') has full municipal privileges
    */
   isAdmin() {
     const user = this.getCurrentUser();
@@ -137,7 +137,7 @@ export const AuthService = {
 
   async updateUserRole(targetUid, newRole) {
     if (!this.isAdmin()) {
-      throw new Error('Solo el personal de la Corporación del Ayuntamiento puede cambiar roles.');
+      throw new Error('Solo el Personal de Ayuntamiento puede cambiar roles.');
     }
     await ApiClient.request(`/api/admin/users/${encodeURIComponent(targetUid)}/role`, {
       method: 'PATCH',

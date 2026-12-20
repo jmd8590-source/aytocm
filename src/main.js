@@ -253,8 +253,7 @@ class CitizenPortalApp {
   }
 
   renderSidebarMenu() {
-    const user = AuthService.getCurrentUser();
-    const staffLabel = user?.role === 'admin' ? I18n.t('nav_admin') : I18n.t('nav_maintenance');
+    const staffLabel = I18n.t('nav_admin');
 
     const items = [
       { route: 'home', icon: 'home', label: I18n.t('nav_home') },

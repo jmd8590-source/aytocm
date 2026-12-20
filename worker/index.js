@@ -7,7 +7,7 @@
  *   - admin: Corporación del Ayuntamiento (gestión completa, respuestas oficiales y roles)
  */
 
-const ALLOWED_ROLES = ['citizen', 'maintenance', 'admin'];
+const ALLOWED_ROLES = ['citizen', 'admin'];
 const ALLOWED_STATUSES = ['recibida', 'en_revision', 'asignada', 'en_proceso', 'resuelta', 'cerrada'];
 const ALLOWED_SUG_STATUSES = ['recibida', 'en_estudio', 'aprobada', 'en_ejecucion', 'rechazada'];
 
@@ -400,7 +400,7 @@ export default {
         );
       }
 
-      // Register (STRICTLY assigns role = 'citizen')
+      // Register (Allows choosing between 'citizen' = Ciudadano/a and 'admin' = Personal de Ayuntamiento)
       if (path === '/api/auth/register' && request.method === 'POST') {
         const body = await request.json();
         const name = String(body.name || '').trim().slice(0, 120);
@@ -408,6 +408,7 @@ export default {
         const phone = String(body.phone || '').trim().slice(0, 30);
         const password = String(body.password || '');
         const consent = Boolean(body.consentAccepted);
+        const requestedRole = body.role === 'admin' ? 'admin' : 'citizen';
 
         if (name.length < 2 || !email.includes('@') || password.length < 6 || !consent) {
           return jsonResponse({ error: 'Revisa el nombre, correo, contraseña (mín. 6 caracteres) y aceptación de privacidad.' }, 400, origin);
@@ -425,9 +426,9 @@ export default {
         await db
           .prepare(
             `INSERT INTO users (id, email, name, phone, password_hash, role, consent_accepted, created_at, updated_at)
-             VALUES (?, ?, ?, ?, ?, 'citizen', 1, ?, ?)`
+             VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?)`
           )
-          .bind(uid, email, name, phone, pwdHash, nowIso, nowIso)
+          .bind(uid, email, name, phone, pwdHash, requestedRole, nowIso, nowIso)
           .run();
 
         const rawToken = generateRandomToken();
@@ -439,7 +440,7 @@ export default {
           .bind(tokenHash, uid, expires, nowIso)
           .run();
 
-        const user = { uid, email, name, phone, role: 'citizen', departmentId: null };
+        const user = { uid, email, name, phone, role: requestedRole, departmentId: null };
         return jsonResponse(
           { user, token: rawToken },
           201,
@@ -654,12 +655,12 @@ export default {
         return jsonResponse({ incident: mapIncidentRow(updated), joined: !has }, 200, origin);
       }
 
-      // Change incident status — STRICTLY `maintenance` or `admin` ONLY!
+      // Change incident status — STRICTLY `admin` (Personal de Ayuntamiento) ONLY!
       const statusMatch = path.match(/^\/api\/incidents\/([^/]+)\/status$/);
       if (statusMatch && request.method === 'PATCH') {
         const user = await getAuthenticatedUser(request, db);
-        if (!user || !['maintenance', 'admin'].includes(user.role)) {
-          return jsonResponse({ error: 'Solo el personal de mantenimiento o la Corporación pueden cambiar el estado.' }, 403, origin);
+        if (!user || user.role !== 'admin') {
+          return jsonResponse({ error: 'Solo el Personal de Ayuntamiento puede cambiar el estado de las incidencias.' }, 403, origin);
         }
 
         const incId = statusMatch[1];
@@ -681,7 +682,7 @@ export default {
         history.push({
           status: newStatus,
           timestamp: nowIso,
-          comment: notes || `Estado actualizado por ${user.name} (${user.role === 'admin' ? 'Corporación' : 'Mantenimiento'}).`
+          comment: notes || `Estado actualizado por ${user.name} (Personal de Ayuntamiento).`
         });
 
         const resolvedAt = newStatus === 'resuelta' ? nowIso : row.resolved_at;

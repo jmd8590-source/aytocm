@@ -12,6 +12,7 @@ import { NotificationService } from './notificationService.js';
 export const MAX_RENTAL_PHOTOS = 10;
 
 let rentalPollTimer = null;
+let lastRentalsSignature = '';
 
 export const RentalService = {
   validateRentalPayload(data, photoCount = 0) {
@@ -53,7 +54,11 @@ export const RentalService = {
     try {
       const { rentals } = await ApiClient.request('/api/rentals');
       if (Array.isArray(rentals)) {
-        store.setState({ rentals });
+        const nextSignature = JSON.stringify(rentals);
+        if (nextSignature !== lastRentalsSignature) {
+          lastRentalsSignature = nextSignature;
+          store.setState({ rentals });
+        }
       }
     } catch (err) {
       console.warn('Usando catálogo local de alquileres:', err.message);
