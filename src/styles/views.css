@@ -1,0 +1,1040 @@
+/* ==========================================================================
+   VIEWS — Citizen Portal Bento Grid, Panorama Skyline, Bandos, Wizard & Map
+   ========================================================================== */
+
+/* Hero Asymmetric Bento (Greeting Left + Illustrated Cumbres Mayores Panorama Right) */
+.citizen-hero-bento {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.35rem;
+  margin-bottom: 1.35rem;
+}
+
+.hero-welcome-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2.35rem);
+}
+
+.hero-tracker-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 15px;
+  padding: 0.4rem 0.45rem 0.4rem 0.95rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.hero-tracker-bar:focus-within {
+  border-color: var(--brand-primary);
+  background: var(--bg-surface);
+}
+
+.hero-tracker-bar input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.hero-panorama-card {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #1C261F;
+}
+
+.hero-panorama-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 28, 21, 0.12) 0%, rgba(18, 28, 21, 0.05) 45%, rgba(18, 24, 19, 0.72) 100%);
+  pointer-events: none;
+}
+
+.hero-panorama-img {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: translate3d(var(--pan-x, 0px), var(--pan-y, 0px), 0) scale(1.03);
+  transition: transform 280ms ease-out;
+}
+
+.hero-panorama-top {
+  position: relative;
+  z-index: 2;
+  padding: 1.15rem 1.25rem 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-panorama-bottom {
+  position: relative;
+  z-index: 2;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hero-panorama-caption {
+  color: #FFFDF9;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+.hero-panorama-badge {
+  padding: 0.52rem 0.95rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 8px 24px rgba(18, 22, 18, 0.22);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Heritage & Culture Real Photography Frames */
+.heritage-img-frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-surface-muted);
+}
+
+.heritage-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 520ms var(--ease-spring);
+}
+
+.heritage-photo-card:hover .heritage-img-frame img,
+.culture-mini-card:hover .culture-mini-img img {
+  transform: scale(1.045);
+}
+
+.heritage-img-badges {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.culture-feature-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+}
+
+.culture-feature-media {
+  position: relative;
+  min-height: 290px;
+  overflow: hidden;
+  background: var(--bg-surface-muted);
+}
+
+.culture-feature-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.culture-media-badge {
+  position: absolute;
+  bottom: 0.95rem;
+  left: 0.95rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgba(25, 23, 19, 0.82);
+  color: #FFFDF9;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.culture-mini-card {
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.culture-mini-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-surface-muted);
+}
+
+.culture-mini-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 520ms var(--ease-spring);
+}
+
+/* Middle Bento: Live Map (7 cols) + Tablón de Bandos (5 cols) */
+.citizen-mid-bento {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 1.35rem;
+  margin-bottom: 1.35rem;
+}
+
+.bando-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.bando-item {
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.bando-item:first-child {
+  padding-top: 0.25rem;
+}
+
+.bando-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.bando-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.bando-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+}
+
+.bando-date {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Horizontal / 3-Col Street Reports Grid */
+.street-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+}
+
+.street-report-card {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: 18px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.street-report-card:hover {
+  background: var(--bg-surface);
+  border-color: var(--brand-primary);
+  transform: translateY(-2px);
+}
+
+/* Bottom Discovery Bento Tiles */
+.discovery-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.35rem;
+}
+
+.discovery-tile {
+  text-align: left;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.discovery-icon-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Auth Modal Tabs */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  margin-bottom: 1.25rem;
+}
+
+.auth-tab {
+  padding: 0.55rem;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.auth-tab.active {
+  background: var(--bg-surface);
+  color: var(--brand-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* 3-Step Report Wizard */
+.wizard-shell {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.wizard-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.wizard-step {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 15px;
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.wizard-step.active {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  font-weight: 600;
+  background: var(--brand-primary-soft);
+}
+
+.wizard-step.done {
+  border-color: var(--brand-primary);
+  color: var(--text-primary);
+}
+
+.dropzone {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 18px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  background: var(--bg-canvas);
+  cursor: pointer;
+  display: block;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.dropzone:hover {
+  border-color: var(--brand-primary);
+  background: var(--bg-surface-subtle);
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.65rem;
+}
+
+.category-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 13px;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+
+.category-chip:hover {
+  border-color: var(--brand-primary);
+}
+
+.category-chip.selected {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+
+/* Map Containers — Hardened Leaflet Rendering */
+.map-box {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  min-height: 280px;
+  background-color: #E7E1D3;
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.map-box .leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  background-color: #E7E1D3 !important;
+  font-family: var(--font-sans) !important;
+  z-index: 1;
+}
+
+.map-box .leaflet-container img.leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
+  width: 256px !important;
+  height: 256px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.live-map-layout {
+  display: grid;
+  grid-template-columns: 1.65fr 0.85fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.map-side-item {
+  padding: 0.8rem 0.9rem;
+  border-radius: 13px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  transition: border-color var(--transition-fast);
+}
+
+.map-side-item:hover {
+  border-color: var(--brand-primary);
+}
+
+.map-focus-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.map-focus-link strong {
+  font-size: 0.89rem;
+  color: var(--text-primary);
+}
+
+.map-focus-link span {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
+.map-box-preview {
+  height: 310px;
+}
+
+.map-box-mini {
+  height: 240px;
+}
+
+.live-marker-pin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+.live-marker-pin.pulsing::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  animation: markerPulse 2.2s ease-out infinite;
+}
+
+@keyframes markerPulse {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+.editorial-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.editorial-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+}
+
+/* Clarity Metric Bars */
+.metric-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.metric-bar-row:last-child {
+  border-bottom: none;
+}
+
+.progress-track {
+  height: 9px;
+  background: var(--bg-surface-muted);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--brand-primary);
+  border-radius: var(--radius-pill);
+  transition: width 600ms var(--ease-spring);
+}
+
+.data-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  background: var(--bg-surface);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.85rem 1.05rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.data-table th {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  background: var(--bg-surface-subtle);
+}
+
+@media (max-width: 1024px) {
+  .citizen-hero-bento,
+  .citizen-mid-bento,
+  .street-cards-grid,
+  .discovery-bento-grid,
+  .culture-feature-grid,
+  .editorial-grid-2,
+  .editorial-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panorama-card {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 600px) {
+  .wizard-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   SENDEROS Y CAMINOS + ALQUILA EN CUMBRES + ÁREA DE CARAVANAS Y AUTOCARAVANAS
+   ========================================================================== */
+
+.trail-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.46rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.trail-filter-pill:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.trail-filter-pill.active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #FFFDF9;
+}
+
+.trail-diff-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.trail-diff-baja {
+  background: #1B4332;
+  color: #F4FBF7;
+}
+
+.trail-diff-media {
+  background: #9A5B13;
+  color: #FFFDF8;
+}
+
+.trail-diff-alta {
+  background: #9E2A1C;
+  color: #FFF8F6;
+}
+
+.trail-specs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.trail-spec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 10px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+}
+
+.trail-description-text {
+  font-size: 0.89rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+/* Caravan & Motorhome Highlight Surface */
+.caravan-highlight-card {
+  background: linear-gradient(135deg, var(--brand-primary-soft) 0%, var(--bg-surface) 62%);
+  border: 1.5px solid var(--brand-primary);
+}
+
+.caravan-highlight-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.caravan-icon-badge {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--brand-primary);
+  color: #FFFDF9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.caravan-pill-tag {
+  padding: 0.32rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary);
+  color: #FFFDF9;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.caravan-services-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
+}
+
+.caravan-services-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.caravan-services-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.caravan-services-list svg {
+  color: var(--brand-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Rentals Form, 10-Photo Uploader & Carousel */
+.rental-form-grid-4 {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr 0.7fr 1.3fr;
+  gap: 0.9rem;
+}
+
+.rental-thumbs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.rental-thumb-item {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-hairline);
+  background: var(--bg-surface-muted);
+}
+
+.rental-thumb-item.selected {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 2px var(--brand-primary);
+}
+
+.rental-thumb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rental-thumb-index {
+  position: absolute;
+  bottom: 4px;
+  left: 5px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(20, 20, 18, 0.75);
+  color: #FFFDF9;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.rental-thumb-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(158, 42, 28, 0.92);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rental-gallery-frame {
+  position: relative;
+}
+
+.rental-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(24, 22, 19, 0.72);
+  color: #FFFDF9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: background-color var(--transition-fast);
+}
+
+.rental-carousel-btn:hover {
+  background: rgba(24, 22, 19, 0.92);
+}
+
+.rental-carousel-btn.prev {
+  left: 0.75rem;
+}
+
+.rental-carousel-btn.next {
+  right: 0.75rem;
+}
+
+.rental-price-tag {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  padding: 0.25rem 0.65rem;
+  border-radius: 9px;
+}
+
+.rental-description-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  font-size: 0.87rem;
+  line-height: 1.56;
+  color: var(--text-secondary);
+  max-height: 13.8em;
+  overflow: hidden;
+  position: relative;
+}
+
+.rental-description-full {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .caravan-bento-cols,
+  .rental-form-grid-4,
+  .live-map-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   ADMIN FULL-SCREEN INCOMING INCIDENT ALERT OVERLAY & HIGH-VISIBILITY BANNER
+   ========================================================================== */
+
+.admin-fullscreen-alert-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9600;
+  background: rgba(14, 19, 16, 0.86);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  animation: adminAlertFadeIn 260ms ease-out both;
+}
+
+@keyframes adminAlertFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.admin-fullscreen-alert-panel {
+  width: min(860px, 100%);
+  max-height: calc(100dvh - 2.5rem);
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 2.5px solid #B91C1C;
+  border-radius: 24px;
+  box-shadow: 0 0 0 10px rgba(185, 28, 28, 0.28), 0 28px 70px rgba(0, 0, 0, 0.58);
+}
+
+.admin-alert-top-strip {
+  background: linear-gradient(90deg, #7F1D1D 0%, #B91C1C 60%, #9A3412 100%);
+  color: #FFFDF9;
+  padding: 0.95rem 1.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.admin-alert-beacon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.admin-urgent-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FEF2F2;
+  box-shadow: 0 0 0 4px rgba(254, 242, 242, 0.35);
+  animation: gentlePulse 1.1s ease-in-out infinite;
+}
+
+.admin-alert-body {
+  padding: 1.65rem 1.85rem 1.75rem;
+}
+
+.admin-alert-title {
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  color: #991B1B;
+  margin-bottom: 0.45rem;
+}
+
+[data-theme="dark"] .admin-alert-title {
+  color: #FCA5A5;
+}
+
+.admin-alert-incidents-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.45rem;
+}
+
+.admin-alert-incident-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.15rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
+  background: var(--bg-canvas);
+  border: 1.5px solid rgba(185, 28, 28, 0.35);
+}
+
+.admin-alert-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.admin-incoming-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.3rem;
+  margin-bottom: 1.4rem;
+  border-radius: 18px;
+  background: #FEF2F2;
+  border: 1.5px solid #DC2626;
+  box-shadow: 0 6px 20px rgba(185, 28, 28, 0.12);
+}
+
+.admin-banner-bell {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #B91C1C;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  animation: gentlePulse 1.6s ease-in-out infinite;
+}
+
+.admin-row-incoming {
+  background: rgba(254, 226, 226, 0.32);
+}
+
+[data-theme="dark"] .admin-row-incoming {
+  background: rgba(185, 28, 28, 0.15);
+}
+
+.admin-new-pill {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #B91C1C;
+  color: #FFFFFF;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 720px) {
+  .admin-alert-incident-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aytocm.jmd8590.workers.dev/sitemap.xml

@@ -1,0 +1,18 @@
+{
+  "name": "Cumbres Mayores — Propuesta de Portal Vecinal",
+  "short_name": "Cumbres Vecinal",
+  "description": "Propuesta de demostración para avisos municipales, patrimonio y participación vecinal en Cumbres Mayores (Huelva).",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#1B4332",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

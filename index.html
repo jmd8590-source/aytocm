@@ -1,241 +1,127 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Ayuntamiento de Cumbres Mayores — Portal Cívico Municipal</title>
-  <meta name="description" content="Portal oficial del Ayuntamiento de Cumbres Mayores (Huelva) para incidencias, patrimonio y presupuestos vecinales." />
-  <meta name="theme-color" content="#FF7A18" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cumbres Mayores — Portal del Ciudadano (Propuesta Demo)</title>
+  <meta
+    name="description"
+    content="Propuesta de Portal del Ciudadano para Cumbres Mayores (Huelva): avisos vecinales en tiempo real, mapa del pueblo, bandos, paseo patrimonial y propuestas ciudadanas."
+  />
+  <meta name="theme-color" content="#123524" />
+  <link rel="canonical" href="https://aytocm.jmd8590.workers.dev/" />
 
-  <!-- PWA Manifest & Icons -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Cumbres Mayores — Portal del Ciudadano" />
+  <meta property="og:description" content="Avisos en nuestras calles, mapa en vivo, bandos del pueblo, paseo patrimonial y propuestas vecinales en Cumbres Mayores (Sierra de Aracena, Huelva)." />
+  <meta property="og:url" content="https://aytocm.jmd8590.workers.dev/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="manifest" href="./manifest.json" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
 
-  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Leaflet CSS & JS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
-
-  <!-- Civitas VibeCut Theme Architecture -->
-  <link rel="stylesheet" href="./css/variables.css?v=20260902_auth" />
-  <link rel="stylesheet" href="./css/base.css?v=20260902_auth" />
-  <link rel="stylesheet" href="./css/components.css?v=20260902_auth" />
-  <link rel="stylesheet" href="./css/layout.css?v=20260902_auth" />
-  <link rel="stylesheet" href="./css/views.css?v=20260902_auth" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap"
+    rel="stylesheet"
+  />
 </head>
 <body>
-  <!-- Global Vector SVG Gradients Defs -->
-  <div id="svg-defs-container"></div>
+  <a href="#workspace-content" class="skip-link">Saltar al contenido principal</a>
 
-  <!-- Accessibility Skip Link -->
-  <a href="#workspace-content-area" class="skip-link">Saltar al contenido principal</a>
-
-  <!-- ============================================================
-       AUTH SCREEN — Pantalla de entrada / selección de perfil
-       Visible cuando no hay sesión activa
-       ============================================================ -->
-  <div id="auth-screen-container" style="display:none; min-height:100dvh; width:100%; align-items:center; justify-content:center; background: var(--bg-app);">
-    <!-- Populated dynamically by AuthScreen.render() -->
+  <!-- Persistent Non-Official Demo Notice Bar (Audit A-05) -->
+  <div class="demo-notice-bar" role="region" aria-label="Aviso de propuesta en demostración">
+    <span class="demo-notice-pill" id="demo-bar-pill">PROPUESTA DEMO</span>
+    <span id="demo-bar-text">Portal del Ciudadano en demostración — No es la sede electrónica oficial del Ayuntamiento de Cumbres Mayores.</span>
   </div>
 
-  <!-- ============================================================
-       APP SHELL — Aplicación principal (oculta hasta autenticar)
-       ============================================================ -->
-  <div class="app-shell" style="display:none;">
-    <!-- Left Glass Sidebar -->
-    <aside class="app-sidebar" role="navigation" aria-label="Menú principal">
-      <div>
-        <!-- Sidebar Brand -->
-        <div class="sidebar-brand" onclick="CivitasApp.navigateTo('home')">
-          <div class="brand-icon-flame" id="brand-logo-container">
-            <!-- Castle SVG injected -->
-          </div>
-          <div>
-            <div class="sidebar-brand-title" data-i18n="sidebar_brand_title">Cumbres Mayores</div>
-            <div class="sidebar-brand-sub" data-i18n="sidebar_brand_sub">Ayuntamiento Oficial</div>
-          </div>
-        </div>
+  <div id="offline-banner" class="offline-banner" hidden role="status" aria-live="polite"></div>
 
-        <!-- Sidebar Menu Links -->
-        <ul class="sidebar-menu" id="sidebar-menu-list">
-          <li>
-            <button type="button" class="sidebar-link active" data-route="home" onclick="CivitasApp.navigateTo('home')">
-              <div class="sidebar-link-icon-box" data-icon="home"></div>
-              <span data-i18n="nav_home">Inicio</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="sidebar-link" data-route="report" onclick="CivitasApp.navigateTo('report')">
-              <div class="sidebar-link-icon-box" data-icon="report"></div>
-              <span data-i18n="nav_report">Reportar Aviso</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="sidebar-link" data-route="map" onclick="CivitasApp.navigateTo('map')">
-              <div class="sidebar-link-icon-box" data-icon="map"></div>
-              <span data-i18n="nav_map">Plano Municipal</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="sidebar-link" data-route="incidents" onclick="CivitasApp.navigateTo('incidents')">
-              <div class="sidebar-link-icon-box" data-icon="incidents"></div>
-              <span data-i18n="nav_incidents">Incidencias</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="sidebar-link" data-route="suggestions" onclick="CivitasApp.navigateTo('suggestions')">
-              <div class="sidebar-link-icon-box" data-icon="bulb"></div>
-              <span data-i18n="nav_suggestions">Presupuestos</span>
-            </button>
-          </li>
-          <li id="sidebar-admin-item" style="display: none;">
-            <button type="button" class="sidebar-link" data-route="admin" onclick="CivitasApp.navigateTo('admin')">
-              <div class="sidebar-link-icon-box" data-icon="shield"></div>
-              <span data-i18n="nav_admin">Gestión Municipal</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="sidebar-link" data-route="audit" onclick="CivitasApp.navigateTo('audit')">
-              <div class="sidebar-link-icon-box" data-icon="audit"></div>
-              <span data-i18n="nav_audit">Auditoría</span>
-            </button>
-          </li>
-        </ul>
+  <!-- Citizen Portal Shell — Always accessible without login barrier -->
+  <div id="app-shell" class="app-shell">
+    <aside class="app-sidebar" aria-label="Menú del Portal del Ciudadano">
+      <div>
+        <button type="button" class="sidebar-brand" data-route="home">
+          <div class="sidebar-brand-crest" id="sidebar-crest"></div>
+          <div>
+            <div class="sidebar-brand-title" id="sidebar-brand-title">Cumbres Mayores</div>
+            <div class="sidebar-brand-sub" id="sidebar-brand-sub">Portal del Ciudadano</div>
+          </div>
+        </button>
+
+        <ul class="sidebar-menu" id="sidebar-menu"></ul>
       </div>
 
-      <!-- Sidebar Bottom Card / Fast Action -->
       <div>
-        <div class="sidebar-cta-card">
-          <div class="gem-icon-box" style="margin: 0 auto 0.5rem; width: 40px; height: 40px;" id="sidebar-cta-icon"></div>
-          <div style="font-weight: 850; font-size: 0.875rem; color: #FFFFFF; margin-bottom: 0.2rem;" data-i18n="sidebar_cta_title">Participación Vecinal</div>
-          <p style="font-size: 0.725rem; color: #D4A386; margin-bottom: 0.85rem;" data-i18n="sidebar_cta_sub">Tu aviso ayuda a mantener en perfecto estado nuestro pueblo.</p>
-          <button type="button" class="btn btn-sunset btn-sm" style="width: 100%;" onclick="CivitasApp.navigateTo('report')" data-i18n="sidebar_cta_btn">
-            + Nuevo Aviso
-          </button>
+        <div class="sidebar-almanac-box">
+          <div class="sidebar-almanac-title">SIERRA DE ARACENA · 635 M</div>
+          <p style="font-size:0.78rem; color:var(--text-secondary); line-height:1.45;">
+            Cumbres Mayores (Huelva) · Castillo de Sancho IV, calles encaladas y dehesa viva.
+          </p>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-legal-links">
+            <button type="button" class="sidebar-legal-btn" data-open-legal="privacy">Privacidad</button>
+            <button type="button" class="sidebar-legal-btn" data-open-legal="legal">Aviso legal</button>
+            <button type="button" class="sidebar-legal-btn" id="reopen-cookies-btn">Cookies</button>
+          </div>
         </div>
       </div>
     </aside>
 
-    <!-- Right Workspace Area -->
     <div class="app-workspace">
-      <!-- Top Navigation & Search Bar -->
       <header class="workspace-topbar">
-        <!-- Mobile Brand (Visible only on mobile/tablet screens <= 992px) -->
-        <div class="topbar-mobile-brand" onclick="CivitasApp.navigateTo('home')" title="Cumbres Mayores — Inicio">
-          <div class="topbar-mobile-logo" id="topbar-mobile-logo"></div>
-          <div class="topbar-mobile-text">
-            <span class="topbar-mobile-title" data-i18n="sidebar_brand_title">Cumbres Mayores</span>
-            <span class="topbar-mobile-sub" data-i18n="sidebar_brand_sub">Ayto. Oficial</span>
+        <div class="topbar-left">
+          <button type="button" class="topbar-mobile-brand" data-route="home" aria-label="Ir a portada">
+            <div class="sidebar-brand-crest" id="mobile-crest" style="width:34px; height:34px; border-radius:10px;"></div>
+            <span class="sidebar-brand-title" style="font-size:1rem;">Cumbres Mayores</span>
+          </button>
+
+          <div class="topbar-search">
+            <label for="global-search" class="sr-only">Buscar calle o código de seguimiento</label>
+            <span class="topbar-search-icon" id="topbar-search-icon"></span>
+            <input id="global-search" type="search" placeholder="Buscar calle o código (CM-2026-...)..." />
           </div>
         </div>
 
-        <!-- Search Bar Input (Pill) -->
-        <div class="topbar-search">
-          <span class="topbar-search-icon" id="topbar-search-icon"></span>
-          <input type="text" data-i18n-placeholder="topbar_search_ph"
-                 placeholder="Buscar por calle, avería, castillo, farolas..." 
-                 oninput="if(CivitasApp.currentRoute==='incidents'){CivitasApp.applyIncidentFilter('search', this.value)}" />
-        </div>
-
-        <!-- Topbar Actions: Live pulse + Lang Switcher + User Badge + Logout -->
         <div class="topbar-actions">
-          <!-- Live Status -->
-          <div class="live-pulse" title="Servicios Municipales Operativos">
-            <div class="live-pulse-dot"></div>
-            <span data-i18n="topbar_services">Servicios Operativos</span>
+          <button type="button" class="topbar-control-btn" id="tour-start-btn" aria-label="Abrir guía rápida"></button>
+
+          <div class="lang-group" role="group" aria-label="Idioma">
+            <button type="button" data-lang="es" class="active">ES</button>
+            <button type="button" data-lang="en">EN</button>
           </div>
 
-          <!-- Language Switcher -->
-          <div id="topbar-lang-switcher" class="topbar-lang-switcher">
-            <!-- Populated dynamically -->
-          </div>
+          <button type="button" class="topbar-control-btn" id="theme-toggle-btn" aria-label="Modo claro u oscuro"></button>
 
-          <!-- Current User Profile Avatar Pill -->
-          <div id="header-user-badge">
-            <!-- Populated dynamically -->
-          </div>
+          <button type="button" class="topbar-control-btn" id="a11y-toggle-btn" aria-label="Opciones de lectura y accesibilidad"></button>
 
-          <!-- Logout Button (top-right) -->
-          <div id="topbar-logout-btn" class="topbar-logout">
-            <!-- Populated dynamically -->
-          </div>
+          <button type="button" class="topbar-control-btn" id="account-settings-btn" aria-label="Ajustes de cuenta y datos personales"></button>
+
+          <div id="topbar-user-area"></div>
         </div>
       </header>
 
-      <!-- Demo Mode Banner (only for demo users) -->
-      <div id="demo-mode-banner" class="demo-banner" style="display:none;" role="alert">
-        <!-- Populated dynamically -->
-      </div>
-
-      <!-- Dynamic Inner View Workspace -->
-      <main id="workspace-content-area" class="workspace-content" role="main" tabindex="-1">
-        <!-- Injected dynamically by CivitasApp -->
-      </main>
+      <main id="workspace-content" class="workspace-content" tabindex="-1"></main>
     </div>
   </div>
 
-  <!-- Mobile Bottom Navigation Bar -->
-  <nav class="bottom-nav" aria-label="Navegación móvil" style="display:none;">
-    <ul class="bottom-nav-list">
-      <li>
-        <button class="bottom-nav-item active" data-route="home" onclick="CivitasApp.navigateTo('home')" aria-label="Inicio">
-          <span class="bottom-nav-icon-wrap" id="mob-icon-home"></span>
-          <span data-i18n="nav_mob_home">Inicio</span>
-        </button>
-      </li>
-      <li>
-        <button class="bottom-nav-item" data-route="report" onclick="CivitasApp.navigateTo('report')" aria-label="Avisar incidencia">
-          <span class="bottom-nav-icon-wrap" id="mob-icon-report"></span>
-          <span data-i18n="nav_mob_report">Avisar</span>
-        </button>
-      </li>
-      <li>
-        <button class="bottom-nav-item" data-route="map" onclick="CivitasApp.navigateTo('map')" aria-label="Plano Municipal">
-          <span class="bottom-nav-icon-wrap" id="mob-icon-map"></span>
-          <span data-i18n="nav_mob_map">Plano</span>
-        </button>
-      </li>
-      <li>
-        <button class="bottom-nav-item" data-route="incidents" onclick="CivitasApp.navigateTo('incidents')" aria-label="Avisos e Incidencias">
-          <span class="bottom-nav-icon-wrap" id="mob-icon-incidents"></span>
-          <span data-i18n="nav_mob_incidents">Avisos</span>
-        </button>
-      </li>
-      <li>
-        <button class="bottom-nav-item" data-route="suggestions" onclick="CivitasApp.navigateTo('suggestions')" aria-label="Presupuestos e Ideas">
-          <span class="bottom-nav-icon-wrap" id="mob-icon-bulb"></span>
-          <span data-i18n="nav_mob_suggestions">Ideas</span>
-        </button>
-      </li>
-    </ul>
+  <!-- Mobile Bottom Navigation -->
+  <nav id="mobile-bottom-nav" class="bottom-nav" aria-label="Navegación móvil">
+    <ul class="bottom-nav-list" id="mobile-bottom-list"></ul>
   </nav>
 
-  <!-- Global Modal Dialog Container -->
-  <div class="modal-backdrop" id="app-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3 id="modal-title" style="font-size: 1.15rem; color:#FFFFFF;">Detalle de la Incidencia</h3>
-        <button type="button" class="btn btn-icon btn-secondary btn-sm" onclick="CivitasApp.closeModal()" aria-label="Cerrar modal">&times;</button>
-      </div>
-      <div class="modal-body" id="modal-body">
-        <!-- Injected dynamically -->
-      </div>
-      <div class="modal-footer" id="modal-footer">
-        <!-- Injected dynamically -->
-      </div>
-    </div>
-  </div>
+  <!-- Native Accessible Dialog (Detail, Account & Legal Modals) -->
+  <dialog id="app-dialog" class="app-dialog"></dialog>
 
-  <!-- Global Toast Notification Container -->
-  <div id="toast-container" aria-live="assertive" aria-atomic="true"></div>
+  <div id="tour-container"></div>
+  <div id="a11y-container"></div>
+  <div id="cookie-container"></div>
+  <div id="toast-container" aria-live="polite"></div>
 
-  <!-- App Bootstrap JS -->
-  <script type="module" src="./js/app.js?v=20260902_auth"></script>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

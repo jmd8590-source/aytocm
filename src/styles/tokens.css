@@ -1,0 +1,160 @@
+/* ==========================================================================
+   ALMANAQUE DE CUMBRES MAYORES — Design System Tokens
+   Warm Andalusian Whitewash × Holm-Oak Dehesa × Terracotta Roofs
+   Zero AI purple/neon clichés · Tactile Bento Geometry · WCAG AA+ Contrast
+   ========================================================================== */
+
+:root {
+  /* Typography — Editorial Serif + Crisp Humanist Sans + Tabular Mono */
+  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Light Mode — Cal Blanca & Piedra Serrana */
+  --bg-canvas: #FBF7EF;
+  --bg-surface: #FFFDF9;
+  --bg-surface-subtle: #F4EDE0;
+  --bg-surface-muted: #EAE1D0;
+  --bg-inverse: #172B20;
+
+  /* Warm Limestone Borders */
+  --border-hairline: #E5DEC9;
+  --border-strong: #CDC3AC;
+
+  /* Wrought-Iron Ink Hierarchy */
+  --text-primary: #1D1B16;
+  --text-secondary: #4D483E;
+  --text-muted: #6B6457;
+  --text-on-brand: #FFFDF9;
+
+  /* Local Palette: Encina (Holm Oak), Teja (Terracotta), Albero (Ochre) */
+  --brand-primary: #123524;        /* Encina profunda — 12.6:1 contrast */
+  --brand-primary-hover: #0C2619;
+  --brand-primary-soft: #E5EFE9;
+  --brand-accent: #B5441E;         /* Teja serrana — 5.4:1 contrast */
+  --brand-accent-hover: #963615;
+  --brand-accent-soft: #FCECE5;
+  --brand-ochre: #C88A22;
+  --brand-ochre-soft: #FBF2DF;
+
+  /* Semantic Status Pills */
+  --status-received-bg: #F4EDE0;
+  --status-received-fg: #544B3B;
+  --status-review-bg: #FBF2DF;
+  --status-review-fg: #85550B;
+  --status-progress-bg: #FCECE5;
+  --status-progress-fg: #9E3815;
+  --status-resolved-bg: #E3F1E8;
+  --status-resolved-fg: #124A2B;
+  --status-closed-bg: #EAE1D0;
+  --status-closed-fg: #4D483E;
+  --status-danger-bg: #FDE8E8;
+  --status-danger-fg: #991B1B;
+
+  /* Tactile Warm Shadows */
+  --shadow-card: 0 2px 6px rgba(29, 25, 18, 0.028), 0 12px 28px rgba(29, 25, 18, 0.038);
+  --shadow-card-hover: 0 6px 16px rgba(18, 53, 36, 0.06), 0 18px 38px rgba(29, 25, 18, 0.065);
+  --shadow-float: 0 12px 36px rgba(29, 25, 18, 0.12);
+
+  /* Rounded Almanac Bento Geometry */
+  --radius-sm: 8px;
+  --radius-md: 13px;
+  --radius-card: 22px;
+  --radius-pill: 999px;
+
+  --sidebar-width: 256px;
+  --topbar-height: 68px;
+  --demo-bar-height: 34px;
+  --container-max: 1320px;
+
+  /* Choreographed Spring Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 170ms var(--ease-spring);
+  --transition-base: 280ms var(--ease-spring);
+
+  --a11y-font-scale: 1;
+}
+
+/* Dark Mode — Noche en la Sierra (Warm Holm-Oak Night, zero cold blue-slate) */
+[data-theme="dark"] {
+  --bg-canvas: #121613;
+  --bg-surface: #1A1F1B;
+  --bg-surface-subtle: #222823;
+  --bg-surface-muted: #2B332C;
+  --bg-inverse: #F4EFE4;
+
+  --border-hairline: #2C342E;
+  --border-strong: #3E4940;
+
+  --text-primary: #F4EFE4;
+  --text-secondary: #C8C2B4;
+  --text-muted: #9A9486;
+  --text-on-brand: #FFFDF9;
+
+  --brand-primary: #2D6A4F;
+  --brand-primary-hover: #3B8262;
+  --brand-primary-soft: #1B2E24;
+  --brand-accent: #DF6B42;
+  --brand-accent-hover: #EB7E58;
+  --brand-accent-soft: #331F17;
+  --brand-ochre: #E2A84B;
+  --brand-ochre-soft: #2E2514;
+
+  --status-received-bg: #252B26;
+  --status-received-fg: #D5CFC2;
+  --status-review-bg: #332713;
+  --status-review-fg: #FCD34D;
+  --status-progress-bg: #361E14;
+  --status-progress-fg: #FDBA74;
+  --status-resolved-bg: #153022;
+  --status-resolved-fg: #86EFAC;
+  --status-closed-bg: #252A26;
+  --status-closed-fg: #C8C2B4;
+  --status-danger-bg: #361616;
+  --status-danger-fg: #FCA5A5;
+
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.24);
+  --shadow-card-hover: 0 10px 30px rgba(0, 0, 0, 0.36);
+  --shadow-float: 0 16px 44px rgba(0, 0, 0, 0.48);
+}
+
+[data-contrast="high"] {
+  --border-hairline: #1D1B16;
+  --border-strong: #000000;
+  --text-secondary: #1D1B16;
+  --text-muted: #1D1B16;
+}
+
+[data-theme="dark"][data-contrast="high"] {
+  --border-hairline: #F4EFE4;
+  --border-strong: #FFFFFF;
+  --text-secondary: #FFFFFF;
+  --text-muted: #EFECE6;
+}
+
+[data-font-scale="115"] { --a11y-font-scale: 1.15; }
+[data-font-scale="130"] { --a11y-font-scale: 1.3; }
+
+[data-wide-spacing="true"] body {
+  letter-spacing: 0.04em;
+  word-spacing: 0.12em;
+  line-height: 1.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

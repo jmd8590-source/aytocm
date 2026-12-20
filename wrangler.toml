@@ -1,0 +1,20 @@
+name = "aytocm"
+main = "worker/index.js"
+compatibility_date = "2026-12-16"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aytocm-cumbres-db"
+database_id = "4f4b2810-be67-4699-ac11-649cfd0b2b0f"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true

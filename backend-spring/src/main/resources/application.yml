@@ -2,9 +2,9 @@ spring:
   application:
     name: civitas-backend
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/civitas_db}
-    username: ${DB_USER:civitas_user}
-    password: ${DB_PASSWORD:civitas_secure_pass}
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -22,7 +22,7 @@ server:
 
 civitas:
   jwt:
-    secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+    secret: ${JWT_SECRET}
     expiration-ms: 86400000 # 24 hours
   geo:
     deduplication-radius-meters: 50.0
