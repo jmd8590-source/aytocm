@@ -4,8 +4,8 @@
   "description": "Propuesta de demostración para avisos municipales, patrimonio y participación vecinal en Cumbres Mayores (Huelva).",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#F7F5F0",
-  "theme_color": "#1B4332",
+  "background_color": "#FBF7EF",
+  "theme_color": "#123524",
   "lang": "es",
   "icons": [
     {

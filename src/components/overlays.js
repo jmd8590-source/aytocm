@@ -14,16 +14,16 @@ const TOUR_STEPS = [
     body: 'Entras directamente al Portal del Ciudadano de Cumbres Mayores: puedes consultar el mapa en vivo, los bandos del pueblo y seguir cualquier código (como CM-2026-00481) sin necesidad de registro previo.'
   },
   {
-    title: 'Avisar en menos de un minuto',
-    body: 'En «Avisar en mi calle» puedes subir una foto o dictar el problema por voz. Si otro vecino ya avisó a menos de 50 metros, te proponemos sumarte en un toque.'
+    title: 'Avisar de incidencia en cualquier punto',
+    body: 'En «Avisar de incidencia» puedes elegir el tipo de aviso (o agregar tu propia opción), subir fotos o dictar por voz. Si otro vecino ya avisó a menos de 50 metros, te proponemos sumarte en un toque.'
   },
   {
-    title: 'Bandos, Patrimonio y Cuentas claras',
-    body: 'Consulta comunicados locales, el Paseo Patrimonial (Castillo de Sancho IV y menhires, San Miguel, ermitas y fuentes) y el balance abierto por áreas.'
+    title: 'Senderos, Alquila en Cumbres y Patrimonio',
+    body: 'Consulta los senderos oficiales de Cumbres Mayores, el tablón vecinal de casas en alquiler para fiestas (junto al Área gratuita de Caravanas «El Cercao Largo») y el Paseo Patrimonial con fotos reales.'
   },
   {
-    title: 'Lectura cómoda y modo noche',
-    body: 'En la barra superior puedes ampliar el tamaño de letra hasta un 130%, activar alto contraste o cambiar al modo nocturno serrano.'
+    title: 'Ajustes de cuenta, lectura cómoda y modo noche',
+    body: 'En el menú superior dispones de «Ajustes» para cambiar tu nombre, contraseña o datos personales, además de ampliar el tamaño de letra hasta un 130 % o activar el modo oscuro serrano.'
   }
 ];
 
@@ -182,7 +182,7 @@ export const Overlays = {
           <div style="flex:1; min-width:240px;">
             <strong style="display:block; margin-bottom:0.2rem;">Privacidad y almacenamiento local</strong>
             <p style="font-size:0.82rem;">
-              Utilizamos almacenamiento técnico esencial para tu sesión de Firebase, el modo sin cobertura y tus preferencias de idioma/accesibilidad. No usamos rastreadores publicitarios.
+              Utilizamos almacenamiento técnico esencial para tu sesión cifrada, el modo sin cobertura y tus preferencias de idioma y accesibilidad. No usamos rastreadores publicitarios.
               <button type="button" class="sidebar-legal-btn" id="cookie-privacy-link">Política de privacidad</button>
             </p>
           </div>
@@ -220,8 +220,8 @@ export const Overlays = {
             ${isPrivacy
               ? html`
                   <p><strong>Responsable del prototipo:</strong> Proyecto de demostración técnica para gestión vecinal en Cumbres Mayores (Huelva). No pertenece oficialmente al Ayuntamiento de Cumbres Mayores.</p>
-                  <p><strong>Datos tratados:</strong> Nombre, correo electrónico, teléfono opcional y fotografías de incidencias en la vía pública que tú decidas enviar. Se almacenan en Google Firebase (Auth, Cloud Firestore y Storage) protegidos mediante reglas de seguridad por rol.</p>
-                  <p><strong>Finalidad y minimización:</strong> Los avisos públicos solo muestran el primer nombre y la ubicación del desperfecto, nunca tu correo electrónico ni tu teléfono.</p>
+                  <p><strong>Datos tratados:</strong> Nombre, correo electrónico, teléfono opcional y fotografías de incidencias o viviendas en alquiler que tú decidas publicar. Se almacenan en nuestra base de datos SQL aislada (Cloudflare D1) con contraseñas protegidas mediante PBKDF2-SHA256 y control de acceso por rol en servidor.</p>
+                  <p><strong>Finalidad y minimización:</strong> Los avisos públicos de incidencias solo muestran el primer nombre y la ubicación del desperfecto, nunca tu correo electrónico ni tu teléfono. Puedes modificar tus datos o contraseña en cualquier momento desde el botón «Ajustes» del menú superior.</p>
                   <p><strong>Derechos:</strong> Puedes solicitar acceso, rectificación o supresión de tu cuenta y datos en cualquier momento cerrando o eliminando tu perfil.</p>
                 `
               : html`

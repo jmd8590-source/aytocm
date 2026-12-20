@@ -15,9 +15,19 @@
   - Portada con el **Castillo-Fortaleza de Sancho IV** y la torre de **San Miguel Arcángel**.
   - **Paseo Patrimonial** con fotos reales del Castillo y sus menhires prehistóricos, Iglesia de San Miguel, Ermita de la Esperanza, Ermita del Amparo, Portada de las Franciscanas Clarisas y Fuente-Cruz del Altozano.
   - **Cultura, Gastronomía y Tradiciones**: Jamón Ibérico de Bellota DOP Jabugo / *Saborea Cumbres Mayores*, montanera en la dehesa, Corpus Christi y capeas junto a la fortaleza, y crómlech megalítico de 4.000 años.
+- **Senderos y caminos oficiales**:
+  - Catálogo contrastado (FADMES/FEDME, Junta de Andalucía *Ventana del Visitante*, GR-48 Sierra Morena y red local) con fotografía real, descripción detallada, filtro por dificultad (**Baja**, **Media**, **Alta**) y aviso rápido de incidencias en ruta.
+- **Alquila en Cumbres + Área Municipal de Caravanas y Autocaravanas «El Cercao Largo»**:
+  - Tablón vecinal para ofrecer casas en alquiler durante fiestas (*Saborea Cumbres Mayores*, *Corpus Christi*, romerías y puentes) con hasta **10 fotografías** por vivienda y descripción detallada.
+  - Aviso destacado en portada, guía del pueblo y alquileres sobre los espacios municipales gratuitos habilitados junto a la A-5300 para caravanas y autocaravanas.
+- **Mapa en vivo, Ajustes de cuenta y Alerta prioritaria de Administración**:
+  - Mapa interactivo de Cumbres Mayores (Callejero OpenStreetMap, Relieve y Satélite) con marcadores de incidencias, patrimonio y área de autocaravanas.
+  - Botón **Ajustes** en la barra superior para editar nombre, correo, teléfono y contraseña en vivo.
+  - Opción **«Agregar opción»** en **Tipo de aviso** para registrar cualquier tipo de incidencia personalizada.
+  - **Aviso a pantalla completa** al entrar al Panel de la Corporación Municipal cuando existen incidencias nuevas en estado *Recibida*.
 - **Seguridad, Accesibilidad, RGPD y CI/CD**:
   - Compilación en `public/` con cabeceras estrictas (`static/_headers`: CSP sin `unsafe-inline` en scripts, HSTS, `X-Frame-Options: DENY`, `nosniff`, `Permissions-Policy`).
-  - Escapado automático de HTML (`html\`...\``) contra XSS, panel de accesibilidad, modo claro/oscuro, traducción ES/EN, tour guiado y cola offline en IndexedDB.
+  - CORS estricto por origen exacto, validación de imágenes en servidor, revocación de sesiones al cambiar contraseña y Service Worker offline con exclusión de `/api/*`.
 
 ## Comandos
 

@@ -2,7 +2,7 @@
  * Service Worker — Offline-First App Shell & Rural Coverage Support
  */
 
-const CACHE_NAME = 'cumbres-limestone-v1';
+const CACHE_NAME = 'cumbres-limestone-v2';
 const PRECACHE = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -24,6 +24,10 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || !request.url.startsWith(self.location.origin)) return;
+
+  // Never cache dynamic API endpoints (auth, incidents, rentals, admin)
+  const url = new URL(request.url);
+  if (url.pathname.startsWith('/api/')) return;
 
   // Network-first for HTML navigation, stale-while-revalidate for static assets
   if (request.mode === 'navigate') {

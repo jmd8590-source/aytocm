@@ -67,18 +67,36 @@ function generateRandomToken() {
   return bytesToHex(bytes);
 }
 
+const ALLOWED_EXACT_ORIGINS = new Set([
+  'https://aytocm.jmd8590.workers.dev',
+  'https://aytocm-api.jmd8590.workers.dev'
+]);
+
 function corsHeaders(origin) {
   const allowed =
     origin &&
-    (origin.startsWith('http://localhost:') ||
-      origin.startsWith('http://127.0.0.1:') ||
-      origin.endsWith('.workers.dev'));
+    (ALLOWED_EXACT_ORIGINS.has(origin) ||
+      /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin));
   return {
     'Access-Control-Allow-Origin': allowed ? origin : 'https://aytocm.jmd8590.workers.dev',
     'Access-Control-Allow-Credentials': 'true',
     'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization'
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    Vary: 'Origin'
   };
+}
+
+function sanitizeStoredImage(img) {
+  if (typeof img !== 'string') return null;
+  const trimmed = img.trim();
+  if (trimmed.length === 0 || trimmed.length > 480000) return null;
+  if (/^\.\/img\/real\/[a-zA-Z0-9._-]+\.(webp|jpg|jpeg|png)$/.test(trimmed)) {
+    return trimmed;
+  }
+  if (/^data:image\/(webp|jpeg|jpg|png|gif);base64,[A-Za-z0-9+/=]+$/.test(trimmed)) {
+    return trimmed;
+  }
+  return null;
 }
 
 function jsonResponse(data, status = 200, origin = '', extraHeaders = {}) {
@@ -249,11 +267,15 @@ export default {
         const rawToken = generateRandomToken();
         const tokenHash = await sha256Hex(rawToken);
         const now = new Date();
+        const nowIso = now.toISOString();
         const expires = new Date(now.getTime() + 7 * 86400000).toISOString();
+
+        // Prune expired sessions opportunistically
+        await db.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(nowIso).run();
 
         await db
           .prepare('INSERT INTO sessions (token_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)')
-          .bind(tokenHash, row.id, expires, now.toISOString())
+          .bind(tokenHash, row.id, expires, nowIso)
           .run();
 
         const user = {
@@ -421,6 +443,17 @@ export default {
           .bind(newHash, nowIso, current.uid)
           .run();
 
+        // Revoke other active sessions of this user for security while keeping current session alive
+        const authHeader = request.headers.get('Authorization') || '';
+        const currRaw = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+        if (currRaw) {
+          const currHash = await sha256Hex(currRaw);
+          await db
+            .prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash != ?')
+            .bind(current.uid, currHash)
+            .run();
+        }
+
         return jsonResponse({ ok: true }, 200, origin);
       }
 
@@ -443,7 +476,9 @@ export default {
         const address = String(body.address || 'Cumbres Mayores').trim().slice(0, 200);
         const lat = Number(body.lat || 38.0623);
         const lng = Number(body.lng || -6.6466);
-        const images = Array.isArray(body.images) ? body.images.slice(0, 3) : [];
+        const images = (Array.isArray(body.images) ? body.images.slice(0, 3) : [])
+          .map(sanitizeStoredImage)
+          .filter(Boolean);
 
         if (title.length < 3 || description.length < 5) {
           return jsonResponse({ error: 'Título y descripción son obligatorios.' }, 400, origin);
@@ -532,8 +567,9 @@ export default {
         const nowIso = new Date().toISOString();
 
         const resImages = JSON.parse(row.resolution_images || '[]');
-        if (body.resolutionImage) {
-          resImages.unshift(String(body.resolutionImage));
+        const safeResImg = sanitizeStoredImage(body.resolutionImage);
+        if (safeResImg) {
+          resImages.unshift(safeResImg);
         }
 
         const history = JSON.parse(row.history || '[]');
@@ -689,7 +725,7 @@ export default {
           return jsonResponse({ error: 'Indica al menos un teléfono/WhatsApp o correo de contacto.' }, 400, origin);
         }
 
-        const images = rawImages.slice(0, 10).map((img) => String(img));
+        const images = rawImages.slice(0, 10).map(sanitizeStoredImage).filter(Boolean);
         const id = `rent-${crypto.randomUUID()}`;
         const nowIso = new Date().toISOString();
 
@@ -793,6 +829,20 @@ export default {
         const targetUid = roleMatch[1];
         const body = await request.json();
         const newRole = ALLOWED_ROLES.includes(body.role) ? body.role : 'citizen';
+
+        if (targetUid === user.uid && newRole !== 'admin') {
+          return jsonResponse(
+            { error: 'No puedes retirarte tu propio rol de Corporación para evitar bloquear la administración.' },
+            400,
+            origin
+          );
+        }
+
+        const targetRow = await db.prepare('SELECT name FROM users WHERE id = ?').bind(targetUid).first();
+        if (!targetRow) {
+          return jsonResponse({ error: 'Usuario no encontrado.' }, 404, origin);
+        }
+
         const nowIso = new Date().toISOString();
 
         await db
@@ -805,7 +855,7 @@ export default {
             `INSERT INTO audit_logs (id, actor_uid, actor_name, actor_role, action, details, target_id, created_at)
              VALUES (?, ?, ?, ?, 'ASIGNACION_ROL', ?, ?, ?)`
           )
-          .bind(`aud-${crypto.randomUUID()}`, user.uid, user.name, user.role, `Usuario ${targetUid} asignado a rol ${newRole}`, targetUid, nowIso)
+          .bind(`aud-${crypto.randomUUID()}`, user.uid, user.name, user.role, `${targetRow.name} asignado a rol ${newRole}`, targetUid, nowIso)
           .run();
 
         return jsonResponse({ ok: true, uid: targetUid, role: newRole }, 200, origin);

@@ -44,7 +44,7 @@ class Store {
       caravanArea: CARAVAN_AREA_INFO,
       currentUser: null,
       authReady: false,
-      firebaseConnected: false,
+      dbConnected: false,
       incidents: [...SEED_INCIDENTS],
       suggestions: [...SEED_SUGGESTIONS],
       rentals: [...SEED_RENTALS],
