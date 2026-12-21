@@ -68,6 +68,8 @@
   inset: -3%;
   width: 106%;
   height: 106%;
+  max-width: none;
+  max-height: none;
   object-fit: cover;
   object-position: center 42%;
   transform: translate3d(var(--pan-x, 0px), var(--pan-y, 0px), 0) scale(1.03);

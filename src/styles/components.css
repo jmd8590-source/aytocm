@@ -514,6 +514,11 @@ dialog.app-dialog::backdrop {
 }
 
 @media (max-width: 1040px) {
+  .cookie-banner {
+    bottom: calc(4.9rem + env(safe-area-inset-bottom));
+    padding: 0.95rem 1.05rem;
+  }
+
   .tour-card,
   .a11y-panel {
     top: 4.1rem;

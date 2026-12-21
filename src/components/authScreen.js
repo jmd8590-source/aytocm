@@ -21,8 +21,8 @@ export const AuthScreen = {
         <div class="dialog-inner">
           <div class="dialog-header">
             <div style="display:flex; align-items:center; gap:0.65rem;">
-              <div class="sidebar-brand-crest" style="width:34px; height:34px; border-radius:10px;">
-                ${Icons.svg('castle', 18)}
+              <div class="sidebar-brand-crest" style="width:40px; height:40px; border-radius:11px;">
+                <img src="./img/real/escudo-castillo-entrada.webp" alt="" width="40" height="40" class="brand-crest-img" decoding="async" />
               </div>
               <div>
                 <h2 style="font-size:1.18rem;">${I18n.t('auth_title')}</h2>

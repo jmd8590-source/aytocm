@@ -99,6 +99,7 @@
   top: 0;
   height: 100dvh;
   overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .sidebar-brand {
@@ -117,16 +118,25 @@
 }
 
 .sidebar-brand-crest {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--brand-primary);
-  color: var(--text-on-brand);
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-strong);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(18, 53, 36, 0.18);
+  box-shadow: 0 4px 12px rgba(29, 25, 18, 0.14);
+}
+
+.brand-crest-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
 }
 
 .sidebar-brand-title {
@@ -275,9 +285,9 @@
 }
 
 .topbar-mobile-crest {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
   flex-shrink: 0;
 }
 
@@ -533,9 +543,9 @@
   }
 
   .topbar-mobile-crest {
-    width: 28px;
-    height: 28px;
-    border-radius: 9px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
   }
 
   .topbar-mobile-title {

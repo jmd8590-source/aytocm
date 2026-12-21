@@ -289,8 +289,16 @@ class CitizenPortalApp {
     if (ll) ll.textContent = I18n.t('footer_legal');
     if (lc) lc.textContent = I18n.t('footer_cookies');
 
-    renderHTML(document.getElementById('sidebar-crest'), Icons.svg('castle', 21));
-    renderHTML(document.getElementById('mobile-crest'), Icons.svg('castle', 17));
+    const crestHtml = html`<img
+      src="./img/real/escudo-castillo-entrada.webp"
+      alt=""
+      width="46"
+      height="46"
+      class="brand-crest-img"
+      decoding="async"
+    />`;
+    renderHTML(document.getElementById('sidebar-crest'), crestHtml);
+    renderHTML(document.getElementById('mobile-crest'), crestHtml);
     renderHTML(document.getElementById('topbar-search-icon'), Icons.svg('search', 16));
 
     const isDark = document.documentElement.dataset.theme === 'dark';
