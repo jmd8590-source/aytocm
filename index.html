@@ -29,12 +29,16 @@
   />
 </head>
 <body>
-  <a href="#workspace-content" class="skip-link">Saltar al contenido principal</a>
+  <a href="#workspace-content" class="skip-link" id="skip-link">Saltar al contenido principal</a>
 
-  <!-- Persistent Non-Official Demo Notice Bar (Audit A-05) -->
-  <div class="demo-notice-bar" role="region" aria-label="Aviso de propuesta en demostración">
-    <span class="demo-notice-pill" id="demo-bar-pill">PROPUESTA DEMO</span>
-    <span id="demo-bar-text">Portal del Ciudadano en demostración — No es la sede electrónica oficial del Ayuntamiento de Cumbres Mayores.</span>
+  <!-- Non-Official Demo Notice Bar (compact, non-sticky & dismissible for max viewport visibility) -->
+  <div class="demo-notice-bar" id="demo-notice-bar" role="region" aria-label="Aviso de propuesta en demostración">
+    <div class="demo-notice-inner">
+      <span class="demo-notice-pill" id="demo-bar-pill">PROPUESTA DEMO</span>
+      <span class="demo-notice-text-full" id="demo-bar-text">Portal en demostración — No es la sede electrónica oficial del Ayuntamiento de Cumbres Mayores.</span>
+      <span class="demo-notice-text-short" id="demo-bar-text-short">No es la sede oficial del Ayuntamiento.</span>
+    </div>
+    <button type="button" class="demo-notice-close" id="demo-bar-close" aria-label="Ocultar aviso de demostración">×</button>
   </div>
 
   <div id="offline-banner" class="offline-banner" hidden role="status" aria-live="polite"></div>
@@ -56,16 +60,16 @@
 
       <div>
         <div class="sidebar-almanac-box">
-          <div class="sidebar-almanac-title">SIERRA DE ARACENA · 635 M</div>
-          <p style="font-size:0.78rem; color:var(--text-secondary); line-height:1.45;">
+          <div class="sidebar-almanac-title" id="sidebar-almanac-title">SIERRA DE ARACENA · 635 M</div>
+          <p id="sidebar-almanac-body" style="font-size:0.78rem; color:var(--text-secondary); line-height:1.45;">
             Cumbres Mayores (Huelva) · Castillo de Sancho IV, calles encaladas y dehesa viva.
           </p>
         </div>
 
         <div class="sidebar-footer">
           <div class="sidebar-legal-links">
-            <button type="button" class="sidebar-legal-btn" data-open-legal="privacy">Privacidad</button>
-            <button type="button" class="sidebar-legal-btn" data-open-legal="legal">Aviso legal</button>
+            <button type="button" class="sidebar-legal-btn" id="sidebar-legal-privacy" data-open-legal="privacy">Privacidad</button>
+            <button type="button" class="sidebar-legal-btn" id="sidebar-legal-legal" data-open-legal="legal">Aviso legal</button>
             <button type="button" class="sidebar-legal-btn" id="reopen-cookies-btn">Cookies</button>
           </div>
         </div>
@@ -75,33 +79,33 @@
     <div class="app-workspace">
       <header class="workspace-topbar">
         <div class="topbar-left">
-          <button type="button" class="topbar-mobile-brand" data-route="home" aria-label="Ir a portada">
-            <div class="sidebar-brand-crest" id="mobile-crest" style="width:34px; height:34px; border-radius:10px;"></div>
-            <span class="sidebar-brand-title" style="font-size:1rem;">Cumbres Mayores</span>
+          <button type="button" class="topbar-mobile-brand" data-route="home" id="topbar-mobile-brand" aria-label="Ir a portada">
+            <div class="sidebar-brand-crest topbar-mobile-crest" id="mobile-crest"></div>
+            <span class="sidebar-brand-title topbar-mobile-title">Cumbres Mayores</span>
           </button>
 
           <div class="topbar-search">
-            <label for="global-search" class="sr-only">Buscar calle o código de seguimiento</label>
+            <label for="global-search" class="sr-only" id="global-search-label">Buscar calle o código de seguimiento</label>
             <span class="topbar-search-icon" id="topbar-search-icon"></span>
             <input id="global-search" type="search" placeholder="Buscar calle o código (CM-2026-...)..." />
           </div>
         </div>
 
         <div class="topbar-actions">
-          <button type="button" class="topbar-control-btn" id="tour-start-btn" aria-label="Abrir guía rápida"></button>
+          <button type="button" class="topbar-control-btn topbar-desktop-only" id="tour-start-btn" aria-label="Abrir guía rápida"></button>
 
-          <div class="lang-group" role="group" aria-label="Idioma">
-            <button type="button" data-lang="es" class="active">ES</button>
-            <button type="button" data-lang="en">EN</button>
+          <div class="lang-group" role="group" id="topbar-lang-group" aria-label="Idioma">
+            <button type="button" data-lang="es" aria-pressed="true" class="active">ES</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
           </div>
 
-          <button type="button" class="topbar-control-btn" id="theme-toggle-btn" aria-label="Modo claro u oscuro"></button>
+          <button type="button" class="topbar-control-btn topbar-desktop-only" id="theme-toggle-btn" aria-label="Modo claro u oscuro"></button>
 
-          <button type="button" class="topbar-control-btn" id="a11y-toggle-btn" aria-label="Opciones de lectura y accesibilidad"></button>
+          <button type="button" class="topbar-control-btn topbar-desktop-only" id="a11y-toggle-btn" aria-label="Opciones de lectura y accesibilidad"></button>
 
-          <button type="button" class="topbar-control-btn" id="account-settings-btn" aria-label="Ajustes de cuenta y datos personales"></button>
+          <button type="button" class="topbar-control-btn topbar-desktop-only" id="account-settings-btn" aria-label="Ajustes de cuenta y datos personales"></button>
 
-          <div id="topbar-user-area"></div>
+          <div id="topbar-user-area" class="topbar-user-area"></div>
         </div>
       </header>
 

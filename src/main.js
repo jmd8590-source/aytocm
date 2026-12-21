@@ -125,13 +125,16 @@ class CitizenPortalApp {
 
   applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem('cm_theme', theme);
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem('cm_theme', theme);
+    }
   }
 
   toggleTheme() {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     this.applyTheme(next);
     this.renderStaticChrome();
+    if (this.mobileDrawerOpen) this.renderMobileDrawer();
   }
 
   switchLanguage(lang) {
@@ -140,6 +143,18 @@ class CitizenPortalApp {
     this.renderSidebarMenu();
     this.renderMobileNav();
     this.renderTopbarUser();
+    if (this.mobileDrawerOpen) this.renderMobileDrawer();
+    this.updateOnlineBanner();
+    // Re-render open overlays simultaneously
+    if (Overlays.tourStep >= 0) {
+      Overlays.renderTour(document.getElementById('tour-container'));
+    }
+    if (Overlays.a11yOpen) {
+      Overlays.renderA11yPanel(document.getElementById('a11y-container'));
+    }
+    Overlays.renderCookieBanner(document.getElementById('cookie-container'), {
+      onOpenLegal: (type) => Overlays.openLegalModal(type, document.getElementById('app-dialog'))
+    });
     this.renderCurrentRoute();
   }
 
@@ -166,24 +181,36 @@ class CitizenPortalApp {
     });
   }
 
+  updateOnlineBanner() {
+    const banner = document.getElementById('offline-banner');
+    if (!banner) return;
+    if (!navigator.onLine) {
+      banner.hidden = false;
+      renderHTML(
+        banner,
+        html`${Icons.svg('wifiOff', 16)} <span>${I18n.t('offline_banner')}</span>`
+      );
+    } else {
+      banner.hidden = true;
+      IncidentService.syncOfflineQueue();
+    }
+  }
+
   setupGlobalListeners() {
-    const updateOnlineBanner = () => {
-      const banner = document.getElementById('offline-banner');
-      if (!banner) return;
-      if (!navigator.onLine) {
-        banner.hidden = false;
-        renderHTML(
-          banner,
-          html`${Icons.svg('wifiOff', 16)} <span>Sin cobertura. Tus incidencias se guardarán en el dispositivo y se sincronizarán al volver la señal.</span>`
-        );
-      } else {
-        banner.hidden = true;
-        IncidentService.syncOfflineQueue();
+    const demoBar = document.getElementById('demo-notice-bar');
+    if (demoBar && typeof sessionStorage !== 'undefined' && sessionStorage.getItem('cm_demo_bar_hidden') === '1') {
+      demoBar.hidden = true;
+    }
+    document.getElementById('demo-bar-close')?.addEventListener('click', () => {
+      if (demoBar) demoBar.hidden = true;
+      if (typeof sessionStorage !== 'undefined') {
+        sessionStorage.setItem('cm_demo_bar_hidden', '1');
       }
-    };
-    window.addEventListener('online', updateOnlineBanner);
-    window.addEventListener('offline', updateOnlineBanner);
-    updateOnlineBanner();
+    });
+
+    window.addEventListener('online', () => this.updateOnlineBanner());
+    window.addEventListener('offline', () => this.updateOnlineBanner());
+    this.updateOnlineBanner();
 
     document.querySelectorAll('[data-lang]').forEach((btn) => {
       btn.addEventListener('click', () => this.switchLanguage(btn.dataset.lang));
@@ -235,32 +262,71 @@ class CitizenPortalApp {
   }
 
   renderStaticChrome() {
+    document.title = I18n.t('doc_title');
     document.getElementById('demo-bar-pill').textContent = I18n.t('demo_banner_pill');
     document.getElementById('demo-bar-text').textContent = I18n.t('demo_banner_text');
+    const demoShort = document.getElementById('demo-bar-text-short');
+    if (demoShort) demoShort.textContent = I18n.t('demo_banner_text_short');
+    document.getElementById('demo-bar-close')?.setAttribute('aria-label', I18n.t('demo_banner_close'));
+    document.getElementById('demo-notice-bar')?.setAttribute('aria-label', I18n.t('demo_banner_pill'));
+
     document.getElementById('sidebar-brand-title').textContent = I18n.t('brand_title');
     document.getElementById('sidebar-brand-sub').textContent = I18n.t('brand_sub');
+    document.getElementById('topbar-mobile-brand')?.setAttribute('aria-label', I18n.t('brand_home_aria'));
+    const skipLink = document.getElementById('skip-link');
+    if (skipLink) skipLink.textContent = I18n.t('skip_to_content');
+    document.getElementById('mobile-bottom-nav')?.setAttribute('aria-label', I18n.t('mob_nav_aria'));
+
+    const almanacTitle = document.getElementById('sidebar-almanac-title');
+    const almanacBody = document.getElementById('sidebar-almanac-body');
+    if (almanacTitle) almanacTitle.textContent = I18n.t('almanac_title');
+    if (almanacBody) almanacBody.textContent = I18n.t('almanac_body');
+
+    const lp = document.getElementById('sidebar-legal-privacy');
+    const ll = document.getElementById('sidebar-legal-legal');
+    const lc = document.getElementById('reopen-cookies-btn');
+    if (lp) lp.textContent = I18n.t('footer_privacy');
+    if (ll) ll.textContent = I18n.t('footer_legal');
+    if (lc) lc.textContent = I18n.t('footer_cookies');
 
     renderHTML(document.getElementById('sidebar-crest'), Icons.svg('castle', 21));
-    renderHTML(document.getElementById('mobile-crest'), Icons.svg('castle', 18));
+    renderHTML(document.getElementById('mobile-crest'), Icons.svg('castle', 17));
     renderHTML(document.getElementById('topbar-search-icon'), Icons.svg('search', 16));
 
     const isDark = document.documentElement.dataset.theme === 'dark';
-    renderHTML(document.getElementById('theme-toggle-btn'), html`${Icons.svg(isDark ? 'sun' : 'moon', 16)}`);
-    renderHTML(document.getElementById('a11y-toggle-btn'), html`${Icons.svg('accessibility', 16)}`);
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    const a11yBtn = document.getElementById('a11y-toggle-btn');
+    const settingsBtn = document.getElementById('account-settings-btn');
+    const tourBtn = document.getElementById('tour-start-btn');
+
+    renderHTML(themeBtn, html`${Icons.svg(isDark ? 'sun' : 'moon', 16)}`);
+    themeBtn?.setAttribute('aria-label', I18n.t('btn_theme_aria'));
+
+    renderHTML(a11yBtn, html`${Icons.svg('accessibility', 16)}`);
+    a11yBtn?.setAttribute('aria-label', I18n.t('btn_a11y_aria'));
+
     renderHTML(
-      document.getElementById('account-settings-btn'),
+      settingsBtn,
       html`${Icons.svg('settings', 16)}<span class="topbar-label-desktop">${I18n.t('btn_settings')}</span>`
     );
+    settingsBtn?.setAttribute('aria-label', I18n.t('btn_settings_aria'));
+
     renderHTML(
-      document.getElementById('tour-start-btn'),
+      tourBtn,
       html`${Icons.svg('compass', 16)}<span class="topbar-label-desktop">${I18n.t('btn_tour')}</span>`
     );
+    tourBtn?.setAttribute('aria-label', I18n.t('btn_tour_aria'));
 
     const searchInput = document.getElementById('global-search');
     if (searchInput) searchInput.placeholder = I18n.t('search_ph');
+    const searchLabel = document.getElementById('global-search-label');
+    if (searchLabel) searchLabel.textContent = I18n.t('search_label');
+    document.getElementById('topbar-lang-group')?.setAttribute('aria-label', I18n.t('lang_group_aria'));
 
     document.querySelectorAll('[data-lang]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.lang === I18n.locale);
+      const active = btn.dataset.lang === I18n.locale;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
   }
 
@@ -291,7 +357,12 @@ class CitizenPortalApp {
         ${items.map(
           (it) => html`
             <li>
-              <button type="button" class="sidebar-link ${this.route === it.route ? 'active' : ''}" data-route="${it.route}">
+              <button
+                type="button"
+                class="sidebar-link ${this.route === it.route ? 'active' : ''}"
+                data-route="${it.route}"
+                ${this.route === it.route ? 'aria-current="page"' : ''}
+              >
                 <span class="sidebar-link-icon">${Icons.svg(it.icon, 18)}</span>
                 <span>${it.label}</span>
               </button>
@@ -335,6 +406,7 @@ class CitizenPortalApp {
                 type="button"
                 class="bottom-nav-item ${!this.mobileDrawerOpen && this.route === it.route ? 'active' : ''}"
                 data-mob-route="${it.route}"
+                ${!this.mobileDrawerOpen && this.route === it.route ? 'aria-current="page"' : ''}
               >
                 ${Icons.svg(it.icon, 19)}
                 <span>${it.label}</span>
@@ -425,7 +497,7 @@ class CitizenPortalApp {
                 <h2 id="mobile-drawer-title" style="font-size:1.15rem;">${I18n.t('mob_drawer_title')}</h2>
                 <p class="form-hint">${I18n.t('mob_drawer_sub')}</p>
               </div>
-              <button type="button" class="btn btn-ghost btn-sm" id="mobile-drawer-close" aria-label="Cerrar menú">
+              <button type="button" class="btn btn-ghost btn-sm" id="mobile-drawer-close" aria-label="${I18n.t('mob_drawer_close')}">
                 ${Icons.svg('close', 18)}
               </button>
             </div>
@@ -441,9 +513,11 @@ class CitizenPortalApp {
                     <span style="flex:1; text-align:left;">
                       <strong style="display:block; font-size:0.95rem;">${I18n.t('nav_admin')}</strong>
                       <span style="font-size:0.78rem; opacity:0.88;">
-                        ${incomingCount > 0
-                          ? `${incomingCount} incidencia${incomingCount === 1 ? '' : 's'} nueva${incomingCount === 1 ? '' : 's'} por revisar`
-                          : 'Gestión de incidencias, estados, PDF y roles'}
+                        ${incomingCount === 1
+                          ? I18n.t('mob_drawer_admin_new_one')
+                          : incomingCount > 1
+                            ? I18n.t('mob_drawer_admin_new_many', { count: incomingCount })
+                            : I18n.t('mob_drawer_admin_sub')}
                       </span>
                     </span>
                     ${incomingCount > 0
@@ -455,11 +529,12 @@ class CitizenPortalApp {
 
             <div class="mobile-drawer-grid">
               ${navItems.map(
-                (it) => html`
+                (it, idx) => html`
                   <button
                     type="button"
-                    class="mobile-drawer-item ${this.route === it.route ? 'active' : ''}"
+                    class="mobile-drawer-item ${this.route === it.route ? 'active' : ''} ${navItems.length % 2 === 1 && idx === navItems.length - 1 ? 'mobile-drawer-item-full' : ''}"
                     data-drawer-route="${it.route}"
+                    ${this.route === it.route ? 'aria-current="page"' : ''}
                   >
                     <span class="mobile-drawer-item-icon">${Icons.svg(it.icon, 18)}</span>
                     <span>${it.label}</span>
@@ -469,6 +544,19 @@ class CitizenPortalApp {
             </div>
 
             <div class="mobile-drawer-footer">
+              <div class="mobile-drawer-prefs-row">
+                <span class="mobile-drawer-prefs-label">${I18n.t('mob_drawer_tools')}</span>
+                <div style="display:flex; align-items:center; gap:0.45rem;">
+                  <div class="lang-group" role="group" aria-label="${I18n.t('lang_group_aria')}">
+                    <button type="button" data-drawer-lang="es" aria-pressed="${I18n.locale === 'es' ? 'true' : 'false'}" class="${I18n.locale === 'es' ? 'active' : ''}">ES</button>
+                    <button type="button" data-drawer-lang="en" aria-pressed="${I18n.locale === 'en' ? 'true' : 'false'}" class="${I18n.locale === 'en' ? 'active' : ''}">EN</button>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="drawer-toggle-theme">
+                    ${Icons.svg(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon', 15)}
+                    <span>${document.documentElement.dataset.theme === 'dark' ? I18n.t('btn_theme_light') : I18n.t('btn_theme_dark')}</span>
+                  </button>
+                </div>
+              </div>
               <div class="mobile-drawer-quick-actions">
                 ${user
                   ? html`
@@ -483,6 +571,10 @@ class CitizenPortalApp {
                         <span>${I18n.t('btn_login')}</span>
                       </button>
                     `}
+                <button type="button" class="btn btn-secondary btn-sm" id="drawer-open-a11y">
+                  ${Icons.svg('accessibility', 15)}
+                  <span>${I18n.t('btn_a11y')}</span>
+                </button>
                 <button type="button" class="btn btn-ghost btn-sm" id="drawer-open-tour">
                   ${Icons.svg('compass', 15)}
                   <span>${I18n.t('btn_tour')}</span>
@@ -509,6 +601,18 @@ class CitizenPortalApp {
         this.closeMobileDrawer();
         this.navigateTo(target);
       });
+    });
+    root.querySelectorAll('[data-drawer-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.switchLanguage(btn.dataset.drawerLang);
+      });
+    });
+    root.querySelector('#drawer-toggle-theme')?.addEventListener('click', () => {
+      this.toggleTheme();
+    });
+    root.querySelector('#drawer-open-a11y')?.addEventListener('click', () => {
+      this.closeMobileDrawer();
+      Overlays.toggleA11yPanel(document.getElementById('a11y-container'));
     });
     root.querySelector('#drawer-open-settings')?.addEventListener('click', () => {
       this.closeMobileDrawer();
@@ -569,7 +673,7 @@ class CitizenPortalApp {
             class="user-pill"
             id="user-pill-settings-btn"
             style="cursor:pointer;"
-            title="Abrir ajustes de mi cuenta"
+            title="${I18n.t('btn_settings_title')}"
           >
             <div class="avatar-initials" style="background:${bg};" aria-hidden="true">${initials}</div>
             <div class="topbar-label-desktop" style="text-align:left;">

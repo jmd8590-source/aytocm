@@ -5,6 +5,7 @@
 
 import { html, renderHTML } from '../utils/security.js';
 import { Icons } from '../utils/icons.js';
+import { I18n } from '../utils/i18n.js';
 import { Helpers } from '../utils/helpers.js';
 import { AuthService } from '../services/authService.js';
 import { NotificationService } from '../services/notificationService.js';
@@ -21,10 +22,10 @@ export const AccountSettingsModal = {
           <div class="dialog-inner">
             <div class="dialog-header">
               <div>
-                <p class="kicker">PREFERENCIAS Y CUENTA PERSONAL</p>
-                <h2 style="font-size:1.28rem; margin-top:0.15rem;">Ajustes</h2>
+                <p class="kicker">${I18n.t('settings_kicker_guest')}</p>
+                <h2 style="font-size:1.28rem; margin-top:0.15rem;">${I18n.t('settings_title_guest')}</h2>
               </div>
-              <button type="button" class="topbar-control-btn" id="close-settings-dlg" aria-label="Cerrar ajustes">
+              <button type="button" class="topbar-control-btn" id="close-settings-dlg" aria-label="${I18n.t('inc_close')}">
                 ${Icons.svg('close', 16)}
               </button>
             </div>
@@ -36,13 +37,13 @@ export const AccountSettingsModal = {
                     ${Icons.svg('user', 20)}
                   </div>
                   <div>
-                    <h3 style="font-size:1.08rem; margin-bottom:0.3rem;">Gestiona tu nombre, contraseña y datos personales</h3>
+                    <h3 style="font-size:1.08rem; margin-bottom:0.3rem;">${I18n.t('settings_guest_heading')}</h3>
                     <p style="font-size:0.88rem; margin-bottom:0.9rem;">
-                      Inicia sesión con tu cuenta (o regístrate como ciudadano) para modificar tu nombre completo, teléfono de contacto, correo electrónico o cambiar tu contraseña cuando quieras.
+                      ${I18n.t('settings_guest_desc')}
                     </p>
                     <button type="button" class="btn btn-primary btn-sm" id="settings-go-login-btn">
                       ${Icons.svg('user', 15)}
-                      <span>Iniciar sesión o crear cuenta</span>
+                      <span>${I18n.t('settings_guest_cta')}</span>
                     </button>
                   </div>
                 </div>
@@ -50,11 +51,11 @@ export const AccountSettingsModal = {
 
               <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:0.9rem 1.05rem; border:1px solid var(--border-hairline); border-radius:14px;">
                 <div>
-                  <div style="font-weight:600; font-size:0.9rem;">Apariencia visual del portal</div>
-                  <div class="form-hint">Alternar entre modo claro serrano y modo oscuro</div>
+                  <div style="font-weight:600; font-size:0.9rem;">${I18n.t('settings_theme_label')}</div>
+                  <div class="form-hint">${I18n.t('settings_theme_sub')}</div>
                 </div>
                 <button type="button" class="btn btn-secondary btn-sm" id="settings-toggle-theme-btn">
-                  Cambiar tema
+                  ${I18n.t('settings_theme_btn')}
                 </button>
               </div>
             </div>
@@ -84,10 +85,10 @@ export const AccountSettingsModal = {
         <div class="dialog-inner">
           <div class="dialog-header">
             <div>
-              <p class="kicker">MI CUENTA · PORTAL DE CUMBRES MAYORES</p>
-              <h2 style="font-size:1.28rem; margin-top:0.15rem;">Ajustes de cuenta e información personal</h2>
+              <p class="kicker">${I18n.t('settings_kicker_user')}</p>
+              <h2 style="font-size:1.28rem; margin-top:0.15rem;">${I18n.t('settings_title_user')}</h2>
             </div>
-            <button type="button" class="topbar-control-btn" id="close-settings-dlg" aria-label="Cerrar ajustes">
+            <button type="button" class="topbar-control-btn" id="close-settings-dlg" aria-label="${I18n.t('inc_close')}">
               ${Icons.svg('close', 16)}
             </button>
           </div>
@@ -112,7 +113,7 @@ export const AccountSettingsModal = {
 
             <!-- 1. Formulario de Información Personal -->
             <form id="settings-profile-form" style="padding-bottom:1.25rem; border-bottom:1px solid var(--border-hairline);">
-              <p class="kicker" style="margin-bottom:0.65rem;">1. INFORMACIÓN PERSONAL</p>
+              <p class="kicker" style="margin-bottom:0.65rem;">${I18n.t('settings_sec_1')}</p>
 
               <div class="form-group">
                 <label class="form-label" for="acc-name">Nombre y apellidos *</label>
@@ -159,14 +160,14 @@ export const AccountSettingsModal = {
               <div style="display:flex; justify-content:flex-end;">
                 <button type="submit" class="btn btn-primary btn-sm" id="save-profile-btn">
                   ${Icons.svg('check', 15)}
-                  <span>Guardar información personal</span>
+                  <span>${I18n.t('settings_save_profile')}</span>
                 </button>
               </div>
             </form>
 
             <!-- 2. Formulario de Cambio de Contraseña -->
             <form id="settings-password-form">
-              <p class="kicker" style="margin-bottom:0.65rem;">2. CAMBIAR CONTRASEÑA</p>
+              <p class="kicker" style="margin-bottom:0.65rem;">${I18n.t('settings_sec_2')}</p>
 
               <div class="form-group">
                 <label class="form-label" for="acc-curr-pwd">Contraseña actual *</label>
@@ -214,7 +215,7 @@ export const AccountSettingsModal = {
               <div style="display:flex; justify-content:flex-end;">
                 <button type="submit" class="btn btn-accent btn-sm" id="save-password-btn">
                   ${Icons.svg('shield', 15)}
-                  <span>Actualizar contraseña</span>
+                  <span>${I18n.t('settings_save_pwd')}</span>
                 </button>
               </div>
             </form>

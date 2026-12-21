@@ -4,6 +4,7 @@
 
 import { html, renderHTML } from '../utils/security.js';
 import { Icons } from '../utils/icons.js';
+import { I18n } from '../utils/i18n.js';
 import { Helpers } from '../utils/helpers.js';
 import { store } from '../state/store.js';
 import { STREETS } from '../state/seedData.js';
@@ -58,39 +59,39 @@ export const ReportWizard = {
       html`
         <div class="wizard-shell bento-reveal">
           <div style="margin-bottom:1.25rem;">
-            <p class="kicker">EN CUALQUIER PUNTO DEL PUEBLO</p>
-            <h1 style="margin-top:0.2rem;">Avisar de incidencia</h1>
+            <p class="kicker">${I18n.t('wiz_kicker')}</p>
+            <h1 style="margin-top:0.2rem;">${I18n.t('wiz_title')}</h1>
             <p style="margin-top:0.35rem; max-width:62ch;">
-              Cualquier ciudadano puede registrar una incidencia de cualquier calle, plaza, fuente, monumento o camino rural de Cumbres Mayores.
+              ${I18n.t('wiz_sub')}
             </p>
           </div>
 
-          <ol class="wizard-steps" aria-label="Pasos para avisar de incidencia">
+          <ol class="wizard-steps" aria-label="${I18n.t('wiz_title')}">
             <li class="wizard-step ${this.step === 1 ? 'active' : this.step > 1 ? 'done' : ''}">
-              <span class="mono">01</span> Qué ocurre
+              <span class="mono">01</span> ${I18n.t('wiz_step_1')}
             </li>
             <li class="wizard-step ${this.step === 2 ? 'active' : this.step > 2 ? 'done' : ''}">
-              <span class="mono">02</span> Ubicación en el pueblo
+              <span class="mono">02</span> ${I18n.t('wiz_step_2')}
             </li>
             <li class="wizard-step ${this.step === 3 ? 'active' : ''}">
-              <span class="mono">03</span> Confirmar y enviar
+              <span class="mono">03</span> ${I18n.t('wiz_step_3')}
             </li>
           </ol>
 
           <div class="card">
             ${this.step === 1
               ? html`
-                  <h2 style="margin-bottom:0.35rem;">Describe la incidencia o adjunta una foto</h2>
+                  <h2 style="margin-bottom:0.35rem;">${I18n.t('wiz_s1_title')}</h2>
                   <p style="font-size:0.89rem; margin-bottom:1.25rem;">
-                    Puedes escribirla, dictarla por voz desde el móvil y añadir hasta 2 fotografías tomadas en el lugar.
+                    ${I18n.t('wiz_s1_sub')}
                   </p>
 
                   <div class="form-group">
-                    <label class="form-label" for="wiz-photo-input">Fotografía de la incidencia (opcional)</label>
+                    <label class="form-label" for="wiz-photo-input">${I18n.t('wiz_photo_label')}</label>
                     <label class="dropzone" for="wiz-photo-input">
                       <div style="margin-bottom:0.45rem; color:var(--brand-primary);">${Icons.svg('camera', 28)}</div>
-                      <div style="font-weight:600; font-size:0.92rem;">Hacer una foto ahora o elegir de la galería</div>
-                      <div class="form-hint">Se comprime automáticamente a WebP antes de guardarse en la base de datos.</div>
+                      <div style="font-weight:600; font-size:0.92rem;">${I18n.t('wiz_photo_cta')}</div>
+                      <div class="form-hint">${I18n.t('wiz_photo_hint')}</div>
                     </label>
                     <input id="wiz-photo-input" type="file" accept="image/*" capture="environment" multiple class="sr-only" />
                   </div>
@@ -112,23 +113,23 @@ export const ReportWizard = {
                   <div style="margin-bottom:1.05rem; display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
                     <button type="button" class="btn btn-secondary btn-sm" id="wiz-voice-btn">
                       ${Icons.svg('mic', 16)}
-                      <span>Dictar incidencia por voz</span>
+                      <span>${I18n.t('wiz_voice_btn')}</span>
                     </button>
                     <span id="wiz-voice-status" class="form-hint"></span>
                   </div>
 
                   <div class="form-group">
-                    <label class="form-label" for="wiz-type-select">Tipo de aviso</label>
+                    <label class="form-label" for="wiz-type-select">${I18n.t('wiz_type_label')}</label>
                     <select id="wiz-type-select" class="form-control">
                       ${categories.map(
                         (cat) => html`
                           <option value="${cat.id}" ${!this.addingCustomType && this.form.category === cat.id ? 'selected' : ''}>
-                            ${cat.name}
+                            ${store.getCategoryName(cat.id)}
                           </option>
                         `
                       )}
                       <option value="__add_option__" ${this.addingCustomType ? 'selected' : ''}>
-                        + Agregar opción (escribir otro tipo de incidencia)...
+                        ${I18n.t('inc_cat_add')}
                       </option>
                     </select>
                   </div>
@@ -159,40 +160,40 @@ export const ReportWizard = {
                     : ''}
 
                   <div class="form-group">
-                    <label class="form-label" for="wiz-title">Título breve de la incidencia</label>
-                    <input id="wiz-title" type="text" class="form-control" required maxlength="180" value="${this.form.title}" placeholder="Ej. Farola fundida en Plaza de Portugal o adoquín suelto" />
+                    <label class="form-label" for="wiz-title">${I18n.t('wiz_title_label')}</label>
+                    <input id="wiz-title" type="text" class="form-control" required maxlength="180" value="${this.form.title}" placeholder="${I18n.t('wiz_title_ph')}" />
                   </div>
 
                   <div class="form-group">
-                    <label class="form-label" for="wiz-desc">Descripción detallada</label>
-                    <textarea id="wiz-desc" class="form-control" required maxlength="2000" placeholder="Explica qué ocurre para que el personal de mantenimiento pueda localizarlo y resolverlo...">${this.form.description}</textarea>
+                    <label class="form-label" for="wiz-desc">${I18n.t('wiz_desc_label')}</label>
+                    <textarea id="wiz-desc" class="form-control" required maxlength="2000" placeholder="${I18n.t('wiz_desc_ph')}">${this.form.description}</textarea>
                   </div>
 
                   <div style="display:flex; justify-content:flex-end;">
                     <button type="button" class="btn btn-primary" id="wiz-next-1">
-                      <span>Indicar lugar del pueblo</span>
+                      <span>${I18n.t('wiz_next_1')}</span>
                       ${Icons.svg('arrowRight', 16)}
                     </button>
                   </div>
                 `
               : this.step === 2
                 ? html`
-                    <h2 style="margin-bottom:0.35rem;">¿En qué parte de Cumbres Mayores se encuentra?</h2>
+                    <h2 style="margin-bottom:0.35rem;">${I18n.t('wiz_s2_title')}</h2>
                     <p style="font-size:0.89rem; margin-bottom:1rem;">
-                      Elige cualquier calle, plaza o entorno del municipio, usa tu GPS o pulsa directamente sobre el mapa.
+                      ${I18n.t('wiz_s2_sub')}
                     </p>
 
                     <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem;">
                       <button type="button" class="btn btn-secondary btn-sm" id="wiz-gps-btn">
                         ${Icons.svg('pin', 16)}
-                        <span>Usar mi ubicación GPS</span>
+                        <span>${I18n.t('wiz_gps_btn')}</span>
                       </button>
                       <span class="tracking-pill">${this.form.lat.toFixed(4)}, ${this.form.lng.toFixed(4)}</span>
                     </div>
 
                     <div class="editorial-grid-2">
                       <div class="form-group">
-                        <label class="form-label" for="wiz-street">Zona, calle o paraje del municipio</label>
+                        <label class="form-label" for="wiz-street">${I18n.t('wiz_street_label')}</label>
                         <select id="wiz-street" class="form-control">
                           ${STREETS.map(
                             (s) => html`<option value="${s.name}" ${s.name === this.form.street ? 'selected' : ''}>${s.name}</option>`
@@ -200,8 +201,8 @@ export const ReportWizard = {
                         </select>
                       </div>
                       <div class="form-group">
-                        <label class="form-label" for="wiz-number">Referencia exacta o número (opcional)</label>
-                        <input id="wiz-number" type="text" class="form-control" value="${this.form.streetNumber}" placeholder="Ej. Esquina, nº 14 o junto a la fuente" />
+                        <label class="form-label" for="wiz-number">${I18n.t('wiz_number_label')}</label>
+                        <input id="wiz-number" type="text" class="form-control" value="${this.form.streetNumber}" placeholder="${I18n.t('wiz_number_ph')}" />
                       </div>
                     </div>
 
@@ -231,21 +232,21 @@ export const ReportWizard = {
                       : ''}
 
                     <div style="display:flex; justify-content:space-between; gap:0.75rem;">
-                      <button type="button" class="btn btn-secondary" id="wiz-back-2">Atrás</button>
+                      <button type="button" class="btn btn-secondary" id="wiz-back-2">${I18n.t('wiz_back')}</button>
                       <button type="button" class="btn btn-primary" id="wiz-next-2">
-                        <span>Confirmar categoría</span>
+                        <span>${I18n.t('wiz_next_2')}</span>
                         ${Icons.svg('arrowRight', 16)}
                       </button>
                     </div>
                   `
                 : html`
-                    <h2 style="margin-bottom:0.35rem;">Confirma el tipo de incidencia y envíala</h2>
+                    <h2 style="margin-bottom:0.35rem;">${I18n.t('wiz_s3_title')}</h2>
                     <p style="font-size:0.89rem; margin-bottom:1.2rem;">
-                      Quedará registrada en la base de datos municipal para su atención por el personal de mantenimiento.
+                      ${I18n.t('wiz_s3_sub')}
                     </p>
 
                     <div class="form-group">
-                      <span class="form-label">Tipo de aviso</span>
+                      <span class="form-label">${I18n.t('wiz_type_label')}</span>
                       <div class="category-grid">
                         ${categories.map(
                           (cat) => html`
@@ -255,7 +256,7 @@ export const ReportWizard = {
                               data-wiz-cat="${cat.id}"
                             >
                               ${Icons.svg(cat.icon, 17)}
-                              <span>${cat.name}</span>
+                              <span>${store.getCategoryName(cat.id)}</span>
                             </button>
                           `
                         )}
@@ -297,26 +298,26 @@ export const ReportWizard = {
                       : ''}
 
                     <div class="form-group">
-                      <label class="form-label" for="wiz-urgency">Nivel de urgencia</label>
+                      <label class="form-label" for="wiz-urgency">${I18n.t('wiz_urgency_label')}</label>
                       <select id="wiz-urgency" class="form-control">
-                        <option value="baja" ${this.form.urgency === 'baja' ? 'selected' : ''}>Baja — Desperfecto leve sin prisa</option>
-                        <option value="media" ${this.form.urgency === 'media' ? 'selected' : ''}>Media — Incidencia habitual</option>
-                        <option value="alta" ${this.form.urgency === 'alta' ? 'selected' : ''}>Alta — Dificulta el paso o servicio</option>
-                        <option value="urgente" ${this.form.urgency === 'urgente' ? 'selected' : ''}>Urgente — Riesgo para personas o fuga activa</option>
+                        <option value="baja" ${this.form.urgency === 'baja' ? 'selected' : ''}>${I18n.t('urgency_baja')}</option>
+                        <option value="media" ${this.form.urgency === 'media' ? 'selected' : ''}>${I18n.t('urgency_media')}</option>
+                        <option value="alta" ${this.form.urgency === 'alta' ? 'selected' : ''}>${I18n.t('urgency_alta')}</option>
+                        <option value="urgente" ${this.form.urgency === 'urgente' ? 'selected' : ''}>${I18n.t('urgency_urgente')}</option>
                       </select>
                     </div>
 
                     <div class="callout" style="margin-bottom:1.25rem; flex-direction:column; gap:0.3rem;">
-                      <strong>Resumen de la incidencia:</strong>
+                      <strong>${I18n.t('wiz_summary_label')}</strong>
                       <div>${this.form.title}</div>
                       <div class="form-hint">${this.form.street}${this.form.streetNumber ? `, ${this.form.streetNumber}` : ''}</div>
                     </div>
 
                     <div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
-                      <button type="button" class="btn btn-secondary" id="wiz-back-3">Atrás</button>
+                      <button type="button" class="btn btn-secondary" id="wiz-back-3">${I18n.t('wiz_back')}</button>
                       <button type="button" class="btn btn-accent btn-lg" id="wiz-submit">
                         ${Icons.svg('check', 18)}
-                        <span>${AuthService.canCreateIncident() ? 'Enviar incidencia ahora' : 'Iniciar sesión y enviar incidencia'}</span>
+                        <span>${AuthService.canCreateIncident() ? I18n.t('wiz_submit') : I18n.t('wiz_submit_auth')}</span>
                       </button>
                     </div>
                   `}

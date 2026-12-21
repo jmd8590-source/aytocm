@@ -7,25 +7,16 @@
 
 import { html, renderHTML } from '../utils/security.js';
 import { Icons } from '../utils/icons.js';
+import { I18n } from '../utils/i18n.js';
 
-const TOUR_STEPS = [
-  {
-    title: 'Portada sin barreras',
-    body: 'Entras directamente al Portal del Ciudadano de Cumbres Mayores: puedes consultar el mapa en vivo, los bandos del pueblo y seguir cualquier código (como CM-2026-00481) sin necesidad de registro previo.'
-  },
-  {
-    title: 'Avisar de incidencia en cualquier punto',
-    body: 'En «Avisar de incidencia» puedes elegir el tipo de aviso (o agregar tu propia opción), subir fotos o dictar por voz. Si otro vecino ya avisó a menos de 50 metros, te proponemos sumarte en un toque.'
-  },
-  {
-    title: 'Senderos, Alquila en Cumbres y Patrimonio',
-    body: 'Consulta los senderos oficiales de Cumbres Mayores, el tablón vecinal de casas en alquiler para fiestas (junto al Área gratuita de Caravanas «El Cercao Largo») y el Paseo Patrimonial con fotos reales.'
-  },
-  {
-    title: 'Ajustes de cuenta, lectura cómoda y modo noche',
-    body: 'En el menú superior dispones de «Ajustes» para cambiar tu nombre, contraseña o datos personales, además de ampliar el tamaño de letra hasta un 130 % o activar el modo oscuro serrano.'
-  }
-];
+function getTourSteps() {
+  return [
+    { title: I18n.t('tour_1_title'), body: I18n.t('tour_1_body') },
+    { title: I18n.t('tour_2_title'), body: I18n.t('tour_2_body') },
+    { title: I18n.t('tour_3_title'), body: I18n.t('tour_3_body') },
+    { title: I18n.t('tour_4_title'), body: I18n.t('tour_4_body') }
+  ];
+}
 
 export const Overlays = {
   tourStep: -1,
@@ -38,25 +29,26 @@ export const Overlays = {
 
   renderTour(container) {
     if (!container) return;
-    if (this.tourStep < 0 || this.tourStep >= TOUR_STEPS.length) {
+    const steps = getTourSteps();
+    if (this.tourStep < 0 || this.tourStep >= steps.length) {
       container.innerHTML = '';
       return;
     }
-    const step = TOUR_STEPS[this.tourStep];
+    const step = steps[this.tourStep];
     renderHTML(
       container,
       html`
-        <aside class="tour-card" role="dialog" aria-label="Guía rápida del portal">
+        <aside class="tour-card" role="dialog" aria-label="${I18n.t('btn_tour')}">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-            <span class="kicker">GUÍA RÁPIDA · ${this.tourStep + 1} / ${TOUR_STEPS.length}</span>
-            <button type="button" class="btn btn-ghost btn-sm" id="tour-close" aria-label="Cerrar guía">${Icons.svg('close', 16)}</button>
+            <span class="kicker">${I18n.t('tour_label', { step: this.tourStep + 1, total: steps.length })}</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="tour-close" aria-label="${I18n.t('tour_close')}">${Icons.svg('close', 16)}</button>
           </div>
           <h3 style="margin-bottom:0.4rem;">${step.title}</h3>
           <p style="font-size:0.86rem; margin-bottom:1rem;">${step.body}</p>
           <div style="display:flex; justify-content:space-between; gap:0.5rem;">
-            <button type="button" class="btn btn-secondary btn-sm" id="tour-prev" ${this.tourStep === 0 ? 'disabled' : ''}>Anterior</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="tour-prev" ${this.tourStep === 0 ? 'disabled' : ''}>${I18n.t('tour_prev')}</button>
             <button type="button" class="btn btn-primary btn-sm" id="tour-next">
-              ${this.tourStep === TOUR_STEPS.length - 1 ? 'Finalizar' : 'Siguiente'}
+              ${this.tourStep === steps.length - 1 ? I18n.t('tour_finish') : I18n.t('tour_next')}
             </button>
           </div>
         </aside>
@@ -72,7 +64,7 @@ export const Overlays = {
       this.renderTour(container);
     });
     container.querySelector('#tour-next')?.addEventListener('click', () => {
-      this.tourStep = this.tourStep === TOUR_STEPS.length - 1 ? -1 : this.tourStep + 1;
+      this.tourStep = this.tourStep === getTourSteps().length - 1 ? -1 : this.tourStep + 1;
       this.renderTour(container);
     });
   },
@@ -98,14 +90,14 @@ export const Overlays = {
     renderHTML(
       container,
       html`
-        <aside class="a11y-panel" role="dialog" aria-label="Panel de accesibilidad">
+        <aside class="a11y-panel" role="dialog" aria-label="${I18n.t('a11y_title')}">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
-            <h3 style="font-size:1rem;">Accesibilidad</h3>
-            <button type="button" class="btn btn-ghost btn-sm" id="a11y-close" aria-label="Cerrar panel">${Icons.svg('close', 16)}</button>
+            <h3 style="font-size:1rem;">${I18n.t('a11y_title')}</h3>
+            <button type="button" class="btn btn-ghost btn-sm" id="a11y-close" aria-label="${I18n.t('a11y_close')}">${Icons.svg('close', 16)}</button>
           </div>
 
           <div class="form-group">
-            <span class="form-label">Tamaño de texto</span>
+            <span class="form-label">${I18n.t('a11y_font_size')}</span>
             <div style="display:flex; gap:0.4rem;">
               <button type="button" class="btn btn-sm ${scale === '100' ? 'btn-primary' : 'btn-secondary'}" data-a11y-scale="100">100%</button>
               <button type="button" class="btn btn-sm ${scale === '115' ? 'btn-primary' : 'btn-secondary'}" data-a11y-scale="115">115%</button>
@@ -116,15 +108,15 @@ export const Overlays = {
           <div style="display:flex; flex-direction:column; gap:0.65rem;">
             <label class="checkbox-row" for="a11y-contrast">
               <input id="a11y-contrast" type="checkbox" ${highContrast ? 'checked' : ''} />
-              <span>Alto contraste</span>
+              <span>${I18n.t('a11y_contrast')}</span>
             </label>
             <label class="checkbox-row" for="a11y-motion">
               <input id="a11y-motion" type="checkbox" ${reducedMotion ? 'checked' : ''} />
-              <span>Reducir animaciones</span>
+              <span>${I18n.t('a11y_motion')}</span>
             </label>
             <label class="checkbox-row" for="a11y-spacing">
               <input id="a11y-spacing" type="checkbox" ${wideSpacing ? 'checked' : ''} />
-              <span>Espaciado de lectura amplio</span>
+              <span>${I18n.t('a11y_spacing')}</span>
             </label>
           </div>
         </aside>
@@ -178,17 +170,17 @@ export const Overlays = {
     renderHTML(
       container,
       html`
-        <div class="cookie-banner" role="region" aria-label="Aviso de cookies y almacenamiento local">
+        <div class="cookie-banner" role="region" aria-label="${I18n.t('cookie_title')}">
           <div style="flex:1; min-width:240px;">
-            <strong style="display:block; margin-bottom:0.2rem;">Privacidad y almacenamiento local</strong>
+            <strong style="display:block; margin-bottom:0.2rem;">${I18n.t('cookie_title')}</strong>
             <p style="font-size:0.82rem;">
-              Utilizamos almacenamiento técnico esencial para tu sesión cifrada, el modo sin cobertura y tus preferencias de idioma y accesibilidad. No usamos rastreadores publicitarios.
-              <button type="button" class="sidebar-legal-btn" id="cookie-privacy-link">Política de privacidad</button>
+              ${I18n.t('cookie_body')}
+              <button type="button" class="sidebar-legal-btn" id="cookie-privacy-link">${I18n.t('cookie_policy')}</button>
             </p>
           </div>
           <div class="cookie-actions">
-            <button type="button" class="btn btn-secondary btn-sm" id="cookie-reject">Rechazar opcionales</button>
-            <button type="button" class="btn btn-primary btn-sm" id="cookie-accept">Aceptar</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="cookie-reject">${I18n.t('cookie_reject')}</button>
+            <button type="button" class="btn btn-primary btn-sm" id="cookie-accept">${I18n.t('cookie_accept')}</button>
           </div>
         </div>
       `
@@ -213,25 +205,25 @@ export const Overlays = {
       html`
         <div class="dialog-inner">
           <div class="dialog-header">
-            <h2 style="font-size:1.25rem;">${isPrivacy ? 'Política de Privacidad (RGPD)' : 'Aviso Legal y Carácter de Demostración'}</h2>
-            <button type="button" class="btn btn-ghost btn-sm" id="legal-close-top" aria-label="Cerrar">${Icons.svg('close', 18)}</button>
+            <h2 style="font-size:1.25rem;">${isPrivacy ? I18n.t('legal_privacy_title') : I18n.t('legal_notice_title')}</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="legal-close-top" aria-label="${I18n.t('inc_close')}">${Icons.svg('close', 18)}</button>
           </div>
           <div class="dialog-body" style="display:flex; flex-direction:column; gap:0.85rem; font-size:0.88rem;">
             ${isPrivacy
               ? html`
-                  <p><strong>Responsable del prototipo:</strong> Proyecto de demostración técnica para gestión vecinal en Cumbres Mayores (Huelva). No pertenece oficialmente al Ayuntamiento de Cumbres Mayores.</p>
-                  <p><strong>Datos tratados:</strong> Nombre, correo electrónico, teléfono opcional y fotografías de incidencias o viviendas en alquiler que tú decidas publicar. Se almacenan en nuestra base de datos SQL aislada (Cloudflare D1) con contraseñas protegidas mediante PBKDF2-SHA256 y control de acceso por rol en servidor.</p>
-                  <p><strong>Finalidad y minimización:</strong> Los avisos públicos de incidencias solo muestran el primer nombre y la ubicación del desperfecto, nunca tu correo electrónico ni tu teléfono. Puedes modificar tus datos o contraseña en cualquier momento desde el botón «Ajustes» del menú superior.</p>
-                  <p><strong>Derechos:</strong> Puedes solicitar acceso, rectificación o supresión de tu cuenta y datos en cualquier momento cerrando o eliminando tu perfil.</p>
+                  <p>${I18n.t('legal_privacy_p1')}</p>
+                  <p>${I18n.t('legal_privacy_p2')}</p>
+                  <p>${I18n.t('legal_privacy_p3')}</p>
+                  <p>${I18n.t('legal_privacy_p4')}</p>
                 `
               : html`
-                  <p><strong>Aviso importante:</strong> Esta aplicación web es una <em>propuesta de demostración</em> y no constituye el portal oficial del Excmo. Ayuntamiento de Cumbres Mayores.</p>
-                  <p>Los avisos enviados en este entorno sirven para demostrar el funcionamiento técnico en tiempo real (mapa vivo, trazabilidad, comparativa antes/después y gestión por departamentos).</p>
-                  <p>Para trámites administrativos oficiales, dirígete a la sede electrónica oficial del Ayuntamiento de Cumbres Mayores.</p>
+                  <p>${I18n.t('legal_notice_p1')}</p>
+                  <p>${I18n.t('legal_notice_p2')}</p>
+                  <p>${I18n.t('legal_notice_p3')}</p>
                 `}
           </div>
           <div class="dialog-footer">
-            <button type="button" class="btn btn-primary btn-sm" id="legal-close-bottom">Entendido</button>
+            <button type="button" class="btn btn-primary btn-sm" id="legal-close-bottom">${I18n.t('legal_ok')}</button>
           </div>
         </div>
       `

@@ -2,6 +2,8 @@
  * Utility Helpers — Geo distance, tracking codes, dates, initials avatars, image compression
  */
 
+import { I18n } from './i18n.js';
+
 export const Helpers = {
   generateTrackingCode() {
     const year = new Date().getFullYear();
@@ -13,7 +15,8 @@ export const Helpers = {
     if (!isoString) return '—';
     const date = new Date(isoString);
     if (Number.isNaN(date.getTime())) return '—';
-    return new Intl.DateTimeFormat('es-ES', {
+    const localeTag = I18n.locale === 'en' ? 'en-GB' : 'es-ES';
+    return new Intl.DateTimeFormat(localeTag, {
       day: '2-digit',
       month: 'short',
       year: 'numeric',
@@ -29,6 +32,15 @@ export const Helpers = {
     const diffMins = Math.floor(diffMs / 60000);
     const diffHours = Math.floor(diffMs / 3600000);
     const diffDays = Math.floor(diffMs / 86400000);
+
+    if (I18n.locale === 'en') {
+      if (diffMins < 1) return 'Just now';
+      if (diffMins < 60) return `${diffMins} min ago`;
+      if (diffHours < 24) return `${diffHours} h ago`;
+      if (diffDays === 1) return 'Yesterday';
+      if (diffDays < 30) return `${diffDays} days ago`;
+      return this.formatDate(isoString, false);
+    }
 
     if (diffMins < 1) return 'Hace un momento';
     if (diffMins < 60) return `Hace ${diffMins} min`;

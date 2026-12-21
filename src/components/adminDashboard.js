@@ -7,6 +7,8 @@
 
 import { html, renderHTML } from '../utils/security.js';
 import { Icons } from '../utils/icons.js';
+import { I18n } from '../utils/i18n.js';
+import { I18nContent } from '../utils/i18nContent.js';
 import { Helpers } from '../utils/helpers.js';
 import { store } from '../state/store.js';
 import { AuthService } from '../services/authService.js';
@@ -69,6 +71,7 @@ export const AdminDashboard = {
       const avg = durations.length ? (durations.reduce((a, b) => a + b, 0) / durations.length).toFixed(1) : '—';
       return {
         ...dept,
+        name: I18nContent.departmentName(dept),
         total: deptIncs.length,
         open: deptIncs.length - resolved.length,
         resolved: resolved.length,
@@ -163,12 +166,12 @@ export const AdminDashboard = {
 
         <div class="bento-reveal" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.35rem;">
           <div>
-            <p class="kicker">PERSONAL DE AYUNTAMIENTO · GESTIÓN MUNICIPAL</p>
+            <p class="kicker">${I18n.t('admin_kicker')}</p>
             <h1 style="margin-top:0.2rem;">
-              Panel de Personal de Ayuntamiento
+              ${I18n.t('admin_title')}
             </h1>
             <p style="max-width:62ch; margin-top:0.35rem;">
-              Control global de incidencias, cambio de estados, tiempos de resolución por área, informe PDF para el Pleno y gestión de cuentas.
+              ${I18n.t('admin_sub')}
             </p>
           </div>
 
@@ -176,7 +179,7 @@ export const AdminDashboard = {
             ? html`
                 <button type="button" class="btn btn-primary no-print" id="admin-print-pdf">
                   ${Icons.svg('printer', 16)}
-                  <span>Exportar informe PDF (Pleno)</span>
+                  <span>${I18n.t('admin_pdf_btn')}</span>
                 </button>
               `
             : ''}
@@ -210,30 +213,30 @@ export const AdminDashboard = {
 
         <div class="editorial-grid-3 bento-reveal" style="--delay:50ms; margin-bottom:1.5rem;">
           <div class="card">
-            <p class="kicker">ABIERTAS / EN MARCHA</p>
+            <p class="kicker">${I18n.t('admin_kpi_open')}</p>
             <div style="font-family:var(--font-display); font-size:2.2rem; font-weight:700; color:var(--brand-accent); margin-top:0.2rem;">
               ${metrics.activeCount}
             </div>
-            <p class="form-hint">Pendientes de actuación o en curso</p>
+            <p class="form-hint">${I18n.t('admin_kpi_open_sub')}</p>
           </div>
           <div class="card">
-            <p class="kicker">RESUELTAS</p>
+            <p class="kicker">${I18n.t('admin_kpi_res')}</p>
             <div style="font-family:var(--font-display); font-size:2.2rem; font-weight:700; color:var(--brand-primary); margin-top:0.2rem;">
               ${metrics.resolvedCount}
             </div>
-            <p class="form-hint">Cerradas en la base de datos activa</p>
+            <p class="form-hint">${I18n.t('admin_kpi_res_sub')}</p>
           </div>
           <div class="card">
-            <p class="kicker">TIEMPO MEDIO</p>
+            <p class="kicker">${I18n.t('admin_kpi_avg')}</p>
             <div style="font-family:var(--font-display); font-size:2.2rem; font-weight:700; color:var(--text-primary); margin-top:0.2rem;">
-              ${metrics.avgDays} días
+              ${I18n.t('clarity_days', { days: metrics.avgDays })}
             </div>
-            <p class="form-hint">Desde recepción hasta cierre</p>
+            <p class="form-hint">${I18n.t('admin_kpi_avg_sub')}</p>
           </div>
         </div>
 
         <section class="card bento-reveal" style="--delay:100ms; margin-bottom:1.5rem;">
-          <h2 style="margin-bottom:0.85rem;">Cola de incidencias municipales (cambio rápido de estado)</h2>
+          <h2 style="margin-bottom:0.85rem;">${I18n.t('admin_queue_title')}</h2>
           <div class="data-table-wrap">
             <table class="data-table">
               <thead>
@@ -284,7 +287,7 @@ export const AdminDashboard = {
         ${isAdmin
           ? html`
               <section class="card bento-reveal" style="--delay:140ms; margin-bottom:1.5rem;">
-                <h2 style="margin-bottom:0.85rem;">Rendimiento por área municipal</h2>
+                <h2 style="margin-bottom:0.85rem;">${I18n.t('admin_perf_title')}</h2>
                 <div class="data-table-wrap">
                   <table class="data-table">
                     <thead>
@@ -313,10 +316,10 @@ export const AdminDashboard = {
 
               <section class="card bento-reveal no-print" style="--delay:180ms;">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.65rem;">
-                  <h2>Roles de usuarios (Personal de Ayuntamiento)</h2>
+                  <h2>${I18n.t('admin_roles_title')}</h2>
                   <button type="button" class="btn btn-secondary btn-sm" id="admin-reload-users">
                     ${Icons.svg('users', 14)}
-                    <span>Actualizar listado</span>
+                    <span>${I18n.t('admin_reload_users')}</span>
                   </button>
                 </div>
                 <p class="form-hint" style="margin-bottom:1rem;">
@@ -344,8 +347,8 @@ export const AdminDashboard = {
                             <td>
                               <label class="sr-only" for="role-${u.uid}">Rol de ${u.name}</label>
                               <select id="role-${u.uid}" class="form-control" data-role-select="${u.uid}" style="width:auto; padding:0.38rem 0.65rem; font-size:0.82rem;">
-                                <option value="citizen" ${u.role === 'citizen' ? 'selected' : ''}>Ciudadano/a</option>
-                                <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Personal de Ayuntamiento</option>
+                                <option value="citizen" ${u.role === 'citizen' ? 'selected' : ''}>${I18n.t('role_citizen')}</option>
+                                <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>${I18n.t('role_admin')}</option>
                               </select>
                             </td>
                           </tr>

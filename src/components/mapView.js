@@ -5,6 +5,8 @@
 
 import { html, renderHTML } from '../utils/security.js';
 import { Icons } from '../utils/icons.js';
+import { I18n } from '../utils/i18n.js';
+import { I18nContent } from '../utils/i18nContent.js';
 import { store } from '../state/store.js';
 import { MapComponent } from './mapComponent.js';
 import { humanStatusLabel } from './homeView.js';
@@ -16,6 +18,7 @@ export const MapView = {
 
   render(container, { onOpenIncident, onNavigate }) {
     const { incidents, heritage, caravanArea } = store.getState();
+    const cArea = I18nContent.caravan(caravanArea);
 
     const filteredIncidents = incidents.filter((inc) => {
       if (this.filterMode === 'active') return !['resuelta', 'cerrada'].includes(inc.status);
@@ -28,21 +31,24 @@ export const MapView = {
           {
             id: 'lm-caravanas',
             kind: 'caravan',
-            tag: 'AUTOCARAVANAS Y CARAVANAS',
-            name: caravanArea.name,
-            subtitle: `${caravanArea.accessRoad} · Gratuita (agua y vaciado)`,
+            tag: I18n.t('rentals_caravan_pill'),
+            name: cArea.name,
+            subtitle: `${cArea.accessRoad} · ${I18n.t('map_caravan_sub')}`,
             lat: 38.0652,
             lng: -6.6438
           },
-          ...heritage.map((h) => ({
-            id: h.id,
-            kind: 'heritage',
-            tag: 'PATRIMONIO CUMBREÑO',
-            name: h.name,
-            subtitle: h.period,
-            lat: h.lat,
-            lng: h.lng
-          }))
+          ...heritage.map((rawH) => {
+            const h = I18nContent.heritage(rawH);
+            return {
+              id: h.id,
+              kind: 'heritage',
+              tag: I18n.t('nav_heritage').toUpperCase(),
+              name: h.name,
+              subtitle: h.period,
+              lat: h.lat,
+              lng: h.lng
+            };
+          })
         ]
       : [];
 
@@ -51,15 +57,15 @@ export const MapView = {
       html`
         <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap; margin-bottom:1.2rem;">
           <div>
-            <p class="kicker">CARTOGRAFÍA INTERACTIVA · 21380 CUMBRES MAYORES (HUELVA)</p>
-            <h1 style="margin-top:0.2rem;">Mapa en vivo de Cumbres Mayores</h1>
+            <p class="kicker">${I18n.t('map_kicker')}</p>
+            <h1 style="margin-top:0.2rem;">${I18n.t('map_title')}</h1>
             <p style="margin-top:0.35rem; max-width:68ch;">
-              Visualiza en tiempo real las incidencias comunicadas en cualquier calle o plaza del pueblo, así como los monumentos principales y el Área Municipal de Caravanas y Autocaravanas.
+              ${I18n.t('map_sub')}
             </p>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="mapview-report-btn">
             ${Icons.svg('plus', 15)}
-            <span>Avisar de incidencia</span>
+            <span>${I18n.t('hero_cta_primary')}</span>
           </button>
         </div>
 
@@ -68,30 +74,30 @@ export const MapView = {
           class="card"
           style="padding:0.9rem 1.15rem; margin-bottom:1.15rem; display:flex; align-items:center; justify-content:space-between; gap:0.85rem; flex-wrap:wrap;"
         >
-          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;" role="group" aria-label="Filtrar marcadores del mapa">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;" role="group" aria-label="${I18n.t('map_title')}">
             <button type="button" class="trail-filter-pill ${this.filterMode === 'all' ? 'active' : ''}" data-map-filter="all">
-              Todas las incidencias (${incidents.length})
+              ${I18n.t('map_filter_all', { count: incidents.length })}
             </button>
             <button type="button" class="trail-filter-pill ${this.filterMode === 'active' ? 'active' : ''}" data-map-filter="active">
-              Activas / En marcha
+              ${I18n.t('map_filter_active')}
             </button>
             <button type="button" class="trail-filter-pill ${this.filterMode === 'resolved' ? 'active' : ''}" data-map-filter="resolved">
-              Resueltas
+              ${I18n.t('map_filter_resolved')}
             </button>
             <button type="button" class="trail-filter-pill ${this.showLandmarks ? 'active' : ''}" id="toggle-landmarks-btn">
-              Patrimonio y Autocaravanas
+              ${I18n.t('map_toggle_landmarks')}
             </button>
           </div>
 
-          <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;" role="group" aria-label="Tipo de cartografía">
+          <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;" role="group" aria-label="Map layers">
             <button type="button" class="btn ${this.layerMode === 'osm' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-map-layer="osm">
-              Callejero
+              ${I18n.t('map_layer_osm')}
             </button>
             <button type="button" class="btn ${this.layerMode === 'topo' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-map-layer="topo">
-              Relieve y sierra
+              ${I18n.t('map_layer_topo')}
             </button>
             <button type="button" class="btn ${this.layerMode === 'satellite' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-map-layer="satellite">
-              Satélite
+              ${I18n.t('map_layer_sat')}
             </button>
           </div>
         </div>
@@ -103,19 +109,19 @@ export const MapView = {
               id="full-village-map"
               class="map-box"
               style="height:540px;"
-              aria-label="Mapa completo en vivo de Cumbres Mayores"
+              aria-label="${I18n.t('map_title')}"
             ></div>
             <div style="display:flex; gap:1.1rem; flex-wrap:wrap; padding:0.7rem 0.35rem 0.2rem; font-size:0.78rem; color:var(--text-muted);">
-              <span><strong style="color:#B91C1C;">●</strong> Recibida / Urgente</span>
-              <span><strong style="color:#A53C17;">●</strong> En revisión o en marcha</span>
-              <span><strong style="color:#1B4332;">●</strong> Resuelta</span>
-              <span><strong style="color:#85550B;">■</strong> Monumento / Área de Autocaravanas</span>
+              <span><strong style="color:#B91C1C;">●</strong> ${I18n.t('map_legend_received')}</span>
+              <span><strong style="color:#A53C17;">●</strong> ${I18n.t('map_legend_progress')}</span>
+              <span><strong style="color:#1B4332;">●</strong> ${I18n.t('map_legend_resolved')}</span>
+              <span><strong style="color:#85550B;">■</strong> ${I18n.t('map_legend_landmark')}</span>
             </div>
           </div>
 
-          <aside class="card" style="padding:1.15rem; max-height:605px; overflow-y:auto;" aria-label="Listado rápido de puntos en el mapa">
-            <p class="kicker" style="margin-bottom:0.2rem;">PUNTOS EN EL MAPA (${filteredIncidents.length})</p>
-            <h2 style="font-size:1.15rem; margin-bottom:0.85rem;">Pulsa para centrar en la calle</h2>
+          <aside class="card" style="padding:1.15rem; max-height:605px; overflow-y:auto;" aria-label="${I18n.t('map_side_title')}">
+            <p class="kicker" style="margin-bottom:0.2rem;">${I18n.t('map_side_kicker', { count: filteredIncidents.length })}</p>
+            <h2 style="font-size:1.15rem; margin-bottom:0.85rem;">${I18n.t('map_side_title')}</h2>
 
             <div style="display:flex; flex-direction:column; gap:0.6rem;">
               ${filteredIncidents.map(
@@ -137,7 +143,7 @@ export const MapView = {
                     </button>
                     <div style="margin-top:0.4rem; display:flex; justify-content:flex-end;">
                       <button type="button" class="btn btn-ghost btn-sm" data-open-inc-modal="${inc.id}" style="padding:0.2rem 0.5rem; font-size:0.76rem;">
-                        Abrir ficha completa →
+                        ${I18n.t('map_open_detail')}
                       </button>
                     </div>
                   </div>
@@ -148,7 +154,7 @@ export const MapView = {
                 ? html`
                     <div class="map-side-item" style="border-color:var(--brand-primary); background:var(--brand-primary-soft);">
                       <div style="font-family:var(--font-mono); font-size:0.68rem; font-weight:700; color:var(--brand-primary); margin-bottom:0.2rem;">
-                        ESPACIO HABILITADO · A-5300
+                        ${I18n.t('rentals_caravan_pill')}
                       </div>
                       <button
                         type="button"
@@ -157,8 +163,8 @@ export const MapView = {
                         data-lat="38.0652"
                         data-lng="-6.6438"
                       >
-                        <strong>${caravanArea.name}</strong>
-                        <span>Agua potable y vaciado gratuito · A 5-10 min a pie del Castillo</span>
+                        <strong>${cArea.name}</strong>
+                        <span>${I18n.t('map_caravan_sub')}</span>
                       </button>
                     </div>
                   `

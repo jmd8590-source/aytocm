@@ -5,6 +5,7 @@
 
 import { html, renderHTML, Security } from '../utils/security.js';
 import { Icons } from '../utils/icons.js';
+import { I18n } from '../utils/i18n.js';
 import { AuthService } from '../services/authService.js';
 import { NotificationService } from '../services/notificationService.js';
 
@@ -24,8 +25,8 @@ export const AuthScreen = {
                 ${Icons.svg('castle', 18)}
               </div>
               <div>
-                <h2 style="font-size:1.18rem;">Acceso al Portal de Cumbres Mayores</h2>
-                <p class="form-hint">Ciudadanos · Personal de Ayuntamiento</p>
+                <h2 style="font-size:1.18rem;">${I18n.t('auth_title')}</h2>
+                <p class="form-hint">${I18n.t('auth_sub')}</p>
               </div>
             </div>
             <button type="button" class="btn btn-ghost btn-sm" id="auth-dlg-close" aria-label="Cerrar ventana">
@@ -42,7 +43,7 @@ export const AuthScreen = {
                 class="auth-tab ${this.mode === 'login' ? 'active' : ''}"
                 data-auth-mode="login"
               >
-                Iniciar sesión
+                ${I18n.t('auth_tab_login')}
               </button>
               <button
                 type="button"
@@ -51,7 +52,7 @@ export const AuthScreen = {
                 class="auth-tab ${this.mode === 'register' ? 'active' : ''}"
                 data-auth-mode="register"
               >
-                Crear cuenta
+                ${I18n.t('auth_tab_register')}
               </button>
             </div>
 
@@ -62,55 +63,55 @@ export const AuthScreen = {
                       Elige el tipo de cuenta con el que deseas registrarte: <strong>Ciudadano/a</strong> o <strong>Personal de Ayuntamiento</strong>.
                     </p>
                     <div class="form-group">
-                      <label class="form-label" for="reg-role">Tipo de cuenta</label>
+                      <label class="form-label" for="reg-role">${I18n.t('auth_role_label')}</label>
                       <select id="reg-role" name="role" class="form-control">
-                        <option value="citizen" selected>Ciudadano/a — Informarse, avisar de incidencias y publicar alquileres</option>
-                        <option value="admin">Personal de Ayuntamiento — Gestión de incidencias, respuestas y panel municipal</option>
+                        <option value="citizen" selected>${I18n.t('role_citizen')}</option>
+                        <option value="admin">${I18n.t('role_admin')}</option>
                       </select>
                     </div>
                     <div class="form-group">
-                      <label class="form-label" for="reg-name">Nombre y apellidos</label>
+                      <label class="form-label" for="reg-name">${I18n.t('auth_name_label')}</label>
                       <input id="reg-name" name="name" type="text" class="form-control" required autocomplete="name" placeholder="Ej. María Márquez" />
                     </div>
                     <div class="editorial-grid-2">
                       <div class="form-group">
-                        <label class="form-label" for="reg-email">Correo electrónico</label>
+                        <label class="form-label" for="reg-email">${I18n.t('auth_email_label')}</label>
                         <input id="reg-email" name="email" type="email" class="form-control" required autocomplete="email" placeholder="tu@correo.es" />
                       </div>
                       <div class="form-group">
-                        <label class="form-label" for="reg-phone">Teléfono (opcional)</label>
+                        <label class="form-label" for="reg-phone">${I18n.t('auth_phone_label')}</label>
                         <input id="reg-phone" name="phone" type="tel" class="form-control" autocomplete="tel" placeholder="+34 600 000 000" />
                       </div>
                     </div>
                     <div class="form-group">
-                      <label class="form-label" for="reg-password">Contraseña</label>
-                      <input id="reg-password" name="password" type="password" class="form-control" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres" />
-                      <span id="reg-pwd-strength" class="form-hint">Combina letras y números para mayor seguridad.</span>
+                      <label class="form-label" for="reg-password">${I18n.t('auth_pwd_label')}</label>
+                      <input id="reg-password" name="password" type="password" class="form-control" required minlength="6" autocomplete="new-password" placeholder="••••••••" />
+                      <span id="reg-pwd-strength" class="form-hint"></span>
                     </div>
                     <div class="form-group">
                       <label class="checkbox-row" for="reg-gdpr">
                         <input id="reg-gdpr" name="consent" type="checkbox" required />
                         <span>
-                          Acepto la Política de Privacidad para gestionar mi cuenta en el portal.
-                          <button type="button" class="sidebar-legal-btn" id="auth-open-privacy">Leer política</button>
+                          ${I18n.t('cookie_policy')}
+                          <button type="button" class="sidebar-legal-btn" id="auth-open-privacy">${I18n.t('footer_privacy')}</button>
                         </span>
                       </label>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block">Crear cuenta</button>
+                    <button type="submit" class="btn btn-primary btn-block">${I18n.t('auth_submit_reg')}</button>
                   </form>
                 `
               : html`
                   <form id="auth-login-form" novalidate>
                     <div class="form-group">
-                      <label class="form-label" for="login-email">Correo electrónico</label>
+                      <label class="form-label" for="login-email">${I18n.t('auth_email_label')}</label>
                       <input id="login-email" name="email" type="email" class="form-control" required autocomplete="email" placeholder="correo@ejemplo.es" />
                     </div>
                     <div class="form-group">
-                      <label class="form-label" for="login-password">Contraseña</label>
+                      <label class="form-label" for="login-password">${I18n.t('auth_pwd_label')}</label>
                       <input id="login-password" name="password" type="password" class="form-control" required autocomplete="current-password" placeholder="••••••••" />
                     </div>
                     <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">
-                      Entrar al portal
+                      ${I18n.t('auth_submit_login')}
                     </button>
                     <p class="form-hint" style="margin-top:0.85rem; text-align:center;">
                       El sistema detecta automáticamente en servidor si tu cuenta corresponde a <strong>Ciudadano/a</strong> o <strong>Personal de Ayuntamiento</strong>.

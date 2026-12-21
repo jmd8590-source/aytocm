@@ -15,6 +15,7 @@ import {
   SEED_INCIDENTS,
   SEED_SUGGESTIONS
 } from './seedData.js';
+import { I18nContent } from '../utils/i18nContent.js';
 
 const CUSTOM_CATS_KEY = 'cm_custom_categories';
 
@@ -102,7 +103,8 @@ class Store {
   getCategoryName(catId) {
     if (!catId) return 'General';
     const found = this.state.categories.find((c) => c.id === catId);
-    return found ? found.name : String(catId);
+    const base = found ? found.name : String(catId);
+    return found?.isCustom ? base : I18nContent.categoryName(catId, base);
   }
 }
 

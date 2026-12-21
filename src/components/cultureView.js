@@ -5,6 +5,8 @@
 
 import { html, renderHTML, sanitizeURL } from '../utils/security.js';
 import { Icons } from '../utils/icons.js';
+import { I18n } from '../utils/i18n.js';
+import { I18nContent } from '../utils/i18nContent.js';
 import { CULTURE_PILLARS } from '../state/seedData.js';
 
 export const CultureView = {
@@ -13,16 +15,17 @@ export const CultureView = {
       container,
       html`
         <div class="bento-reveal" style="margin-bottom:1.6rem;">
-          <p class="kicker">IDENTIDAD SERRANA · SABORES Y RAÍCES</p>
-          <h1 style="margin-top:0.2rem;">Cultura, gastronomía y tradiciones de Cumbres Mayores</h1>
+          <p class="kicker">${I18n.t('culture_kicker')}</p>
+          <h1 style="margin-top:0.2rem;">${I18n.t('culture_title')}</h1>
           <p style="max-width:66ch; margin-top:0.45rem;">
-            A 635 metros de altitud, entre encinares centenarios del Parque Natural Sierra de Aracena y Picos de Aroche, Cumbres Mayores une una tradición chacinera reconocida en todo el mundo con cuatro milenios de patrimonio vivo.
+            ${I18n.t('culture_sub')}
           </p>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:1.35rem;">
-          ${CULTURE_PILLARS.map(
-            (item, idx) => html`
+          ${CULTURE_PILLARS.map((rawItem, idx) => {
+            const item = I18nContent.culture(rawItem);
+            return html`
               <article class="card bento-reveal culture-feature-card" style="--delay:${idx * 70}ms; padding:0; overflow:hidden;">
                 <div class="culture-feature-grid">
                   <div class="culture-feature-media">
@@ -58,7 +61,7 @@ export const CultureView = {
                               style="width:76px; height:54px; object-fit:cover; border-radius:10px; border:1px solid var(--border-hairline);"
                             />
                             <span class="form-hint">
-                              Montanera en la dehesa serrana: bellota de encina y alcornoque y curación natural al aire frío de las Cumbres.
+                              ${I18n.t('culture_montanera')}
                             </span>
                           </div>
                         `
@@ -66,17 +69,17 @@ export const CultureView = {
                   </div>
                 </div>
               </article>
-            `
-          )}
+            `;
+          })}
         </div>
 
         <div class="card bento-reveal" style="--delay:240ms; margin-top:1.35rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
           <div>
-            <h3 style="margin-bottom:0.2rem;">¿Quieres recorrer sus monumentos uno a uno?</h3>
-            <p style="font-size:0.88rem;">Explora el Paseo Patrimonial con fotografías reales y ubicación de cada parada histórica.</p>
+            <h3 style="margin-bottom:0.2rem;">${I18n.t('culture_cta_title')}</h3>
+            <p style="font-size:0.88rem;">${I18n.t('culture_cta_desc')}</p>
           </div>
           <button type="button" class="btn btn-primary" id="culture-go-heritage">
-            <span>Abrir Paseo Patrimonial</span>
+            <span>${I18n.t('culture_cta_btn')}</span>
             ${Icons.svg('arrowRight', 16)}
           </button>
         </div>

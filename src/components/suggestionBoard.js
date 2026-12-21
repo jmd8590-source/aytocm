@@ -4,6 +4,7 @@
 
 import { html, renderHTML } from '../utils/security.js';
 import { Icons } from '../utils/icons.js';
+import { I18n } from '../utils/i18n.js';
 import { Helpers } from '../utils/helpers.js';
 import { store } from '../state/store.js';
 import { AuthService } from '../services/authService.js';
@@ -20,32 +21,32 @@ export const SuggestionBoard = {
       container,
       html`
         <div class="bento-reveal" style="margin-bottom:1.5rem;">
-          <p class="kicker">IDEAS PARA MEJORAR CUMBRES MAYORES</p>
-          <h1 style="margin-top:0.2rem;">Propuestas vecinales</h1>
+          <p class="kicker">${I18n.t('sug_kicker')}</p>
+          <h1 style="margin-top:0.2rem;">${I18n.t('sug_title')}</h1>
           <p style="max-width:60ch; margin-top:0.4rem;">
-            Comparte mejoras para nuestras plazas, calles o entorno monumental y apoya con un voto las ideas de tus vecinos.
+            ${I18n.t('sug_sub')}
           </p>
         </div>
 
         <form id="new-suggestion-form" class="card bento-reveal" style="--delay:60ms; margin-bottom:1.5rem;">
-          <h2 style="font-size:1.22rem; margin-bottom:1rem;">Compartir una nueva idea</h2>
+          <h2 style="font-size:1.22rem; margin-bottom:1rem;">${I18n.t('sug_form_title')}</h2>
           <div class="editorial-grid-2">
             <div class="form-group">
-              <label class="form-label" for="sug-title">¿Qué propones?</label>
-              <input id="sug-title" name="title" type="text" class="form-control" required maxlength="180" placeholder="Ej. Más bancos a la sombra en la Plaza de Portugal" />
+              <label class="form-label" for="sug-title">${I18n.t('sug_field_title')}</label>
+              <input id="sug-title" name="title" type="text" class="form-control" required maxlength="180" placeholder="${I18n.t('sug_field_title_ph')}" />
             </div>
             <div class="form-group">
-              <label class="form-label" for="sug-budget">Alcance orientativo (opcional)</label>
-              <input id="sug-budget" name="budgetEstimate" type="text" class="form-control" maxlength="100" placeholder="Ej. Actuación sencilla / En valoración" />
+              <label class="form-label" for="sug-budget">${I18n.t('sug_field_budget')}</label>
+              <input id="sug-budget" name="budgetEstimate" type="text" class="form-control" maxlength="100" placeholder="${I18n.t('sug_field_budget_ph')}" />
             </div>
           </div>
           <div class="form-group">
-            <label class="form-label" for="sug-desc">Cuéntanos cómo ayudaría al pueblo</label>
-            <textarea id="sug-desc" name="description" class="form-control" required maxlength="2000" placeholder="Explica en qué lugar iría y a quién beneficiaría..."></textarea>
+            <label class="form-label" for="sug-desc">${I18n.t('sug_field_desc')}</label>
+            <textarea id="sug-desc" name="description" class="form-control" required maxlength="2000" placeholder="${I18n.t('sug_field_desc_ph')}"></textarea>
           </div>
           <button type="submit" class="btn btn-primary">
             ${Icons.svg('bulb', 17)}
-            <span>${AuthService.canCreateIncident() ? 'Publicar propuesta' : 'Identificarme y publicar propuesta'}</span>
+            <span>${AuthService.canCreateIncident() ? I18n.t('sug_submit') : I18n.t('sug_submit_auth')}</span>
           </button>
         </form>
 
@@ -57,18 +58,18 @@ export const SuggestionBoard = {
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
                   <div style="flex:1; min-width:240px;">
                     <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;">
-                      <span class="badge badge-${sug.status === 'aprobada' ? 'resuelta' : 'en_revision'}">${sug.status.replace('_', ' ')}</span>
-                      <span class="tracking-pill">${sug.budgetEstimate || 'En valoración'}</span>
-                      ${sug.convertedToProject ? html`<span class="badge badge-resuelta">Seleccionada</span>` : ''}
+                      <span class="badge badge-${sug.status === 'aprobada' ? 'resuelta' : 'en_revision'}">${I18n.suggestionStatusLabel(sug.status)}</span>
+                      <span class="tracking-pill">${sug.budgetEstimate || I18n.t('sug_status_en_estudio')}</span>
+                      ${sug.convertedToProject ? html`<span class="badge badge-resuelta">${I18n.t('sug_selected')}</span>` : ''}
                     </div>
                     <h2 style="font-size:1.22rem; margin-bottom:0.35rem;">${sug.title}</h2>
                     <p style="font-size:0.9rem; margin-bottom:0.5rem;">${sug.description}</p>
-                    <p class="form-hint">Propuesta por ${sug.authorName || 'Vecino'} · ${Helpers.formatDate(sug.createdAt, false)}</p>
+                    <p class="form-hint">${I18n.t('sug_by', { name: sug.authorName || '—', date: Helpers.formatDate(sug.createdAt, false) })}</p>
                   </div>
 
                   <button type="button" class="btn ${voted ? 'btn-primary' : 'btn-secondary'}" data-vote-sug="${sug.id}">
                     ${Icons.svg('thumbsUp', 16)}
-                    <span>Apoyar</span>
+                    <span>${I18n.t('sug_vote')}</span>
                     <strong class="mono">${sug.votesCount || 0}</strong>
                   </button>
                 </div>
@@ -78,7 +79,7 @@ export const SuggestionBoard = {
                       <div class="callout callout-success" style="margin-top:1rem;">
                         ${Icons.svg('check', 16)}
                         <div>
-                          <strong>Nota municipal:</strong>
+                          <strong>${I18n.t('sug_official_note')}</strong>
                           <div>${sug.officialResponse}</div>
                         </div>
                       </div>
@@ -88,15 +89,15 @@ export const SuggestionBoard = {
                 ${isAdmin
                   ? html`
                       <form class="sug-respond-form" data-sug-id="${sug.id}" style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border-hairline); display:flex; gap:0.5rem; flex-wrap:wrap;">
-                        <label class="sr-only" for="resp-${sug.id}">Respuesta municipal</label>
-                        <input id="resp-${sug.id}" name="response" type="text" class="form-control" style="flex:1; min-width:200px;" placeholder="Añadir respuesta técnica..." value="${sug.officialResponse || ''}" />
-                        <label class="sr-only" for="st-${sug.id}">Estado de la propuesta</label>
+                        <label class="sr-only" for="resp-${sug.id}">${I18n.t('sug_official_note')}</label>
+                        <input id="resp-${sug.id}" name="response" type="text" class="form-control" style="flex:1; min-width:200px;" placeholder="${I18n.t('inc_staff_notes_ph')}" value="${sug.officialResponse || ''}" />
+                        <label class="sr-only" for="st-${sug.id}">${I18n.t('inc_staff_status')}</label>
                         <select id="st-${sug.id}" name="status" class="form-control" style="width:auto;">
                           ${['recibida', 'en_estudio', 'aprobada', 'en_ejecucion', 'rechazada'].map(
-                            (st) => html`<option value="${st}" ${sug.status === st ? 'selected' : ''}>${st.replace('_', ' ')}</option>`
+                            (st) => html`<option value="${st}" ${sug.status === st ? 'selected' : ''}>${I18n.suggestionStatusLabel(st)}</option>`
                           )}
                         </select>
-                        <button type="submit" class="btn btn-primary btn-sm">Guardar respuesta</button>
+                        <button type="submit" class="btn btn-primary btn-sm">${I18n.t('sug_save_response')}</button>
                       </form>
                     `
                   : ''}

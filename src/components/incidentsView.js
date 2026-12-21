@@ -4,6 +4,7 @@
 
 import { html, renderHTML, sanitizeURL } from '../utils/security.js';
 import { Icons } from '../utils/icons.js';
+import { I18n } from '../utils/i18n.js';
 import { Helpers } from '../utils/helpers.js';
 import { store } from '../state/store.js';
 import { AuthService } from '../services/authService.js';
@@ -26,7 +27,10 @@ export const IncidentsView = {
         dynamicExtras.push({ id: inc.category, name: inc.category });
       }
     }
-    const allCategories = [...categories, ...dynamicExtras];
+    const allCategories = [...categories, ...dynamicExtras].map((c) => ({
+      ...c,
+      name: c.isCustom ? c.name : store.getCategoryName(c.id)
+    }));
     const q = this.filters.search.trim().toLowerCase();
     const filtered = incidents.filter((inc) => {
       if (this.filters.status !== 'all' && inc.status !== this.filters.status) return false;
@@ -42,44 +46,44 @@ export const IncidentsView = {
       container,
       html`
         <div class="bento-reveal" style="margin-bottom:1.35rem;">
-          <p class="kicker">SEGUIMIENTO EN ABIERTO</p>
-          <h1 style="margin-top:0.2rem;">Avisos en las calles de Cumbres (${filtered.length})</h1>
+          <p class="kicker">${I18n.t('inc_kicker')}</p>
+          <h1 style="margin-top:0.2rem;">${I18n.t('inc_title', { count: filtered.length })}</h1>
           <p style="max-width:60ch; margin-top:0.35rem;">
-            Consulta en qué punto se encuentra cada arreglo o súmate a los avisos de tu calle para darles mayor prioridad.
+            ${I18n.t('inc_sub')}
           </p>
         </div>
 
         <div class="card bento-reveal" style="--delay:60ms; margin-bottom:1.35rem;">
           <div class="editorial-grid-3">
             <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label" for="inc-filter-search">Buscar por calle o código</label>
-              <input id="inc-filter-search" type="search" class="form-control" value="${this.filters.search}" placeholder="Ej. La Portá, CM-2026-00481..." />
+              <label class="form-label" for="inc-filter-search">${I18n.t('inc_search_label')}</label>
+              <input id="inc-filter-search" type="search" class="form-control" value="${this.filters.search}" placeholder="${I18n.t('inc_search_ph')}" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label" for="inc-filter-status">Estado del arreglo</label>
+              <label class="form-label" for="inc-filter-status">${I18n.t('inc_status_label')}</label>
               <select id="inc-filter-status" class="form-control">
-                <option value="all" ${this.filters.status === 'all' ? 'selected' : ''}>Todos</option>
-                <option value="recibida" ${this.filters.status === 'recibida' ? 'selected' : ''}>Recibido</option>
-                <option value="asignada" ${this.filters.status === 'asignada' ? 'selected' : ''}>Asignado</option>
-                <option value="en_proceso" ${this.filters.status === 'en_proceso' ? 'selected' : ''}>En marcha</option>
-                <option value="resuelta" ${this.filters.status === 'resuelta' ? 'selected' : ''}>Arreglado</option>
+                <option value="all" ${this.filters.status === 'all' ? 'selected' : ''}>${I18n.t('inc_status_all')}</option>
+                <option value="recibida" ${this.filters.status === 'recibida' ? 'selected' : ''}>${humanStatusLabel('recibida')}</option>
+                <option value="asignada" ${this.filters.status === 'asignada' ? 'selected' : ''}>${humanStatusLabel('asignada')}</option>
+                <option value="en_proceso" ${this.filters.status === 'en_proceso' ? 'selected' : ''}>${humanStatusLabel('en_proceso')}</option>
+                <option value="resuelta" ${this.filters.status === 'resuelta' ? 'selected' : ''}>${humanStatusLabel('resuelta')}</option>
               </select>
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label" for="inc-filter-cat">Tipo de aviso</label>
+              <label class="form-label" for="inc-filter-cat">${I18n.t('inc_cat_label')}</label>
               <select id="inc-filter-cat" class="form-control">
-                <option value="all" ${this.filters.category === 'all' ? 'selected' : ''}>Todas las áreas</option>
+                <option value="all" ${this.filters.category === 'all' ? 'selected' : ''}>${I18n.t('inc_cat_all')}</option>
                 ${allCategories.map(
                   (c) => html`<option value="${c.id}" ${this.filters.category === c.id ? 'selected' : ''}>${c.name}</option>`
                 )}
-                <option value="__add_option__">+ Agregar opción (nueva incidencia)...</option>
+                <option value="__add_option__">${I18n.t('inc_cat_add')}</option>
               </select>
             </div>
           </div>
         </div>
 
         ${filtered.length === 0
-          ? html`<div class="card"><p>No hemos encontrado ningún aviso con esos filtros.</p></div>`
+          ? html`<div class="card"><p>${I18n.t('inc_empty')}</p></div>`
           : html`
               <div class="editorial-grid-2">
                 ${filtered.map(
@@ -111,10 +115,10 @@ export const IncidentsView = {
                           <span>${inc.address} · ${Helpers.getRelativeTime(inc.createdAt)}</span>
                           <div style="display:flex; gap:0.45rem;">
                             <button type="button" class="btn btn-secondary btn-sm" data-inc-support="${inc.id}">
-                              +1 Sumarme <strong class="mono">${inc.adherentsCount || 1}</strong>
+                              ${I18n.t('support_plus_one')} <strong class="mono">${inc.adherentsCount || 1}</strong>
                             </button>
                             <button type="button" class="btn btn-ghost btn-sm" data-inc-id="${inc.id}">
-                              Ver ficha
+                              ${I18n.t('inc_open_card')}
                             </button>
                           </div>
                         </div>
@@ -272,29 +276,29 @@ export const IncidentsView = {
 
             <p style="margin-bottom:0.85rem; color:var(--text-primary);">${inc.description}</p>
             <p class="form-hint" style="margin-bottom:1.25rem;">
-              Comunicado por ${inc.citizenName || 'Vecino'} · ${Helpers.formatDate(inc.createdAt)}
+              ${I18n.t('inc_reported_by', { name: inc.citizenName || '—', date: Helpers.formatDate(inc.createdAt) })}
             </p>
 
             ${hasBeforeAfter
               ? html`
                   <div style="margin-bottom:1.25rem;">
-                    <p class="kicker" style="margin-bottom:0.5rem;">ANTES Y DESPUÉS DEL ARREGLO</p>
+                    <p class="kicker" style="margin-bottom:0.5rem;">${I18n.t('inc_ba_kicker')}</p>
                     <div class="ba-slider" id="modal-ba-slider" style="--ba-pos:50%;">
-                      <img class="ba-layer" src="${beforeImg}" alt="Estado previo comunicado por el vecino" />
+                      <img class="ba-layer" src="${beforeImg}" alt="${I18n.t('inc_ba_before')}" />
                       <div class="ba-after-wrap">
-                        <img class="ba-layer" src="${afterImg}" alt="Estado tras la actuación municipal" />
+                        <img class="ba-layer" src="${afterImg}" alt="${I18n.t('inc_ba_after')}" />
                       </div>
-                      <span class="ba-tag ba-tag-before">Antes</span>
-                      <span class="ba-tag ba-tag-after">Después</span>
+                      <span class="ba-tag ba-tag-before">${I18n.t('inc_ba_before')}</span>
+                      <span class="ba-tag ba-tag-after">${I18n.t('inc_ba_after')}</span>
                       <div class="ba-divider"><div class="ba-handle">${Icons.svg('sliders', 14)}</div></div>
-                      <input type="range" min="5" max="95" value="50" class="ba-range" id="modal-ba-range" aria-label="Comparar antes y después" />
+                      <input type="range" min="5" max="95" value="50" class="ba-range" id="modal-ba-range" aria-label="${I18n.t('inc_ba_kicker')}" />
                     </div>
                   </div>
                 `
               : beforeImg
                 ? html`
                     <div style="margin-bottom:1.25rem; border:1px solid var(--border-hairline); border-radius:14px; overflow:hidden;">
-                      <img src="${beforeImg}" alt="Fotografía adjunta al aviso" loading="lazy" style="width:100%; max-height:280px; object-fit:cover;" />
+                      <img src="${beforeImg}" alt="${inc.title}" loading="lazy" style="width:100%; max-height:280px; object-fit:cover;" />
                     </div>
                   `
                 : ''}
@@ -304,7 +308,7 @@ export const IncidentsView = {
                   <div class="callout callout-success" style="margin-bottom:1.25rem;">
                     ${Icons.svg('check', 18)}
                     <div>
-                      <strong>Nota del servicio municipal:</strong>
+                      <strong>${I18n.t('inc_note_label')}</strong>
                       <div>${inc.resolutionNotes}</div>
                     </div>
                   </div>
@@ -312,7 +316,7 @@ export const IncidentsView = {
               : ''}
 
             <div style="margin-bottom:1.25rem;">
-              <p class="kicker" style="margin-bottom:0.75rem;">HISTORIAL DEL AVISO</p>
+              <p class="kicker" style="margin-bottom:0.75rem;">${I18n.t('inc_history_kicker')}</p>
               <ol class="timeline">
                 ${(inc.history || []).map(
                   (h) => html`
@@ -331,9 +335,9 @@ export const IncidentsView = {
             ${isStaff
               ? html`
                   <form id="staff-status-form" style="padding-top:1rem; border-top:1px solid var(--border-hairline);">
-                    <p class="kicker" style="margin-bottom:0.65rem;">ACTUALIZACIÓN OPERATIVA (PERSONAL MUNICIPAL)</p>
+                    <p class="kicker" style="margin-bottom:0.65rem;">${I18n.t('inc_staff_kicker')}</p>
                     <div class="form-group">
-                      <label class="form-label" for="staff-new-status">Nuevo estado</label>
+                      <label class="form-label" for="staff-new-status">${I18n.t('inc_staff_status')}</label>
                       <select id="staff-new-status" name="status" class="form-control">
                         ${['recibida', 'en_revision', 'asignada', 'en_proceso', 'resuelta', 'cerrada'].map(
                           (st) => html`<option value="${st}" ${inc.status === st ? 'selected' : ''}>${humanStatusLabel(st)}</option>`
@@ -341,14 +345,14 @@ export const IncidentsView = {
                       </select>
                     </div>
                     <div class="form-group">
-                      <label class="form-label" for="staff-notes">Explicación de la actuación</label>
-                      <textarea id="staff-notes" name="notes" class="form-control" placeholder="Detalla qué se ha reparado...">${inc.resolutionNotes || ''}</textarea>
+                      <label class="form-label" for="staff-notes">${I18n.t('inc_staff_notes')}</label>
+                      <textarea id="staff-notes" name="notes" class="form-control" placeholder="${I18n.t('inc_staff_notes_ph')}">${inc.resolutionNotes || ''}</textarea>
                     </div>
                     <div class="form-group">
-                      <label class="form-label" for="staff-res-photo">Foto del arreglo (opcional)</label>
+                      <label class="form-label" for="staff-res-photo">${I18n.t('inc_staff_photo')}</label>
                       <input id="staff-res-photo" type="file" accept="image/*" class="form-control" />
                     </div>
-                    <button type="submit" class="btn btn-primary btn-sm">Guardar actualización</button>
+                    <button type="submit" class="btn btn-primary btn-sm">${I18n.t('inc_staff_save')}</button>
                   </form>
                 `
               : ''}
@@ -357,7 +361,7 @@ export const IncidentsView = {
           <div class="dialog-footer">
             <button type="button" class="btn btn-secondary btn-sm" id="dlg-join-btn">
               ${Icons.svg('thumbsUp', 14)}
-              <span>${hasJoined ? 'Ya te has sumado' : '+1 Sumarme'} (${inc.adherentsCount || 1})</span>
+              <span>${hasJoined ? I18n.t('support_joined') : I18n.t('support_plus_one')} (${inc.adherentsCount || 1})</span>
             </button>
             <a
               class="btn btn-secondary btn-sm"
@@ -366,9 +370,9 @@ export const IncidentsView = {
               href="https://wa.me/?text=${encodeURIComponent(`Aviso ${inc.trackingCode} en Cumbres Mayores: ${inc.title} (${inc.address})`)}"
             >
               ${Icons.svg('share', 14)}
-              <span>Compartir por WhatsApp</span>
+              <span>${I18n.t('inc_share_wa')}</span>
             </a>
-            <button type="button" class="btn btn-primary btn-sm" id="dlg-close-bottom">Cerrar</button>
+            <button type="button" class="btn btn-primary btn-sm" id="dlg-close-bottom">${I18n.t('inc_close')}</button>
           </div>
         </div>
       `

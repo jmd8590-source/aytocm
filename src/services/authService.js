@@ -7,11 +7,7 @@
 
 import { ApiClient } from './apiClient.js';
 import { store } from '../state/store.js';
-
-const ROLE_LABELS = {
-  citizen: 'Ciudadano/a',
-  admin: 'Personal de Ayuntamiento'
-};
+import { I18n } from '../utils/i18n.js';
 
 export const AuthService = {
   async init(onSessionChange) {
@@ -125,7 +121,7 @@ export const AuthService = {
   },
 
   getRoleLabel(role) {
-    return ROLE_LABELS[role] || 'Ciudadano/a';
+    return I18n.roleLabel(role);
   },
 
   async loadUsersDirectory() {

@@ -502,7 +502,7 @@ dialog.app-dialog::backdrop {
 .tour-card,
 .a11y-panel {
   position: fixed;
-  top: calc(var(--demo-bar-height) + var(--topbar-height) + 0.75rem);
+  top: calc(var(--topbar-height) + 0.75rem);
   right: 1.25rem;
   width: min(350px, calc(100vw - 2rem));
   z-index: 9300;
@@ -511,6 +511,18 @@ dialog.app-dialog::backdrop {
   border-radius: 18px;
   padding: 1.25rem;
   box-shadow: var(--shadow-float);
+}
+
+@media (max-width: 1040px) {
+  .tour-card,
+  .a11y-panel {
+    top: 4.1rem;
+    right: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+    max-width: 420px;
+    margin: 0 auto;
+  }
 }
 
 .timeline {

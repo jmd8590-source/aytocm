@@ -4,6 +4,8 @@ import { Helpers } from '../src/utils/helpers.js';
 import { TRAILS_CATALOG, CARAVAN_AREA_INFO } from '../src/state/seedData.js';
 import { store } from '../src/state/store.js';
 import { RentalService, MAX_RENTAL_PHOTOS } from '../src/services/rentalService.js';
+import { I18n } from '../src/utils/i18n.js';
+import { I18nContent } from '../src/utils/i18nContent.js';
 
 describe('Security & XSS Prevention (Audit A-07)', () => {
   it('escapes HTML tags and quotes automatically in html tagged template', () => {
@@ -78,5 +80,23 @@ describe('Helpers & Domain Logic', () => {
     expect(added.name).toBe('Cable suelto en fachada');
     expect(store.getCategoryName(added.id)).toBe('Cable suelto en fachada');
     expect(store.getState().categories.some((c) => c.name === 'Cable suelto en fachada')).toBe(true);
+  });
+
+  it('switches ES/EN translations simultaneously with interpolation and catalog localization', () => {
+    I18n.setLocale('en');
+    expect(I18n.t('hero_cta_primary')).toBe('Report an incident');
+    expect(I18n.t('hero_badge_resolved', { count: 144, days: 3.1 })).toBe('144 resolved reports · 3.1 d avg');
+    expect(I18n.statusLabel('en_proceso')).toBe('In progress');
+    expect(I18n.roleLabel('admin')).toBe('Town Council Staff');
+    expect(I18n.difficultyLabel('Baja')).toBe('Easy');
+    expect(store.getCategoryName('alumbrado')).toBe('Street lighting');
+    expect(I18nContent.trail(TRAILS_CATALOG[0]).format).toBe('Loop');
+    expect(I18nContent.caravan(CARAVAN_AREA_INFO).price).toContain('Free');
+
+    I18n.setLocale('es');
+    expect(I18n.t('hero_cta_primary')).toBe('Avisar de incidencia');
+    expect(I18n.statusLabel('en_proceso')).toBe('En marcha');
+    expect(I18n.roleLabel('admin')).toBe('Personal de Ayuntamiento');
+    expect(store.getCategoryName('alumbrado')).toBe('Farolas y alumbrado');
   });
 });

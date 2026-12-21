@@ -7,6 +7,8 @@
 
 import { html, renderHTML, sanitizeURL } from '../utils/security.js';
 import { Icons } from '../utils/icons.js';
+import { I18n } from '../utils/i18n.js';
+import { I18nContent } from '../utils/i18nContent.js';
 import { Helpers } from '../utils/helpers.js';
 import { store } from '../state/store.js';
 import { AuthService } from '../services/authService.js';
@@ -30,6 +32,7 @@ export const RentalsView = {
 
   render(container, { onRequireAuth }) {
     const { rentals, caravanArea } = store.getState();
+    const cArea = I18nContent.caravan(caravanArea);
     const user = AuthService.getCurrentUser();
 
     const filteredRentals = rentals.filter((r) => {
@@ -48,15 +51,15 @@ export const RentalsView = {
       html`
         <div class="bento-reveal" style="margin-bottom:1.35rem; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
           <div>
-            <p class="kicker">ALOJAMIENTO VECINAL EN FIESTAS, ROMERÍAS Y PUENTES · CUMBRES MAYORES</p>
-            <h1 style="margin-top:0.2rem;">Alquila en Cumbres</h1>
+            <p class="kicker">${I18n.t('rentals_kicker')}</p>
+            <h1 style="margin-top:0.2rem;">${I18n.t('rentals_title')}</h1>
             <p style="max-width:68ch; margin-top:0.45rem;">
-              Cuando llegan <em>Saborea Cumbres Mayores</em>, el <em>Corpus Christi</em> o los puentes festivos, encontrar alojamiento en el pueblo se vuelve difícil. Aquí los vecinos y usuarios de Cumbres Mayores pueden dar a conocer sus viviendas directamente a quienes nos visitan.
+              ${I18n.t('rentals_sub')}
             </p>
           </div>
           <button type="button" class="btn btn-primary btn-lg" id="toggle-rental-form-btn">
             ${Icons.svg(this.formOpen ? 'close' : 'plus', 18)}
-            <span>${this.formOpen ? 'Cerrar formulario' : 'Anunciar mi casa en alquiler'}</span>
+            <span>${this.formOpen ? I18n.t('rentals_btn_close') : I18n.t('rentals_btn_open')}</span>
           </button>
         </div>
 
@@ -64,37 +67,37 @@ export const RentalsView = {
         <section
           class="card caravan-highlight-card bento-reveal"
           style="--delay:35ms; margin-bottom:1.45rem;"
-          aria-label="Espacios habilitados para caravanas y autocaravanas en Cumbres Mayores"
+          aria-label="${I18n.t('rentals_caravan_pill')}"
         >
           <div style="display:grid; grid-template-columns:1.25fr 0.95fr; gap:1.35rem; align-items:center;" class="caravan-bento-cols">
             <div>
               <div style="display:inline-flex; align-items:center; gap:0.5rem; margin-bottom:0.6rem;" class="caravan-pill-tag">
                 ${Icons.svg('caravan', 17)}
-                <span>ESPACIO MUNICIPAL HABILITADO · CARAVANAS Y AUTOCARAVANAS</span>
+                <span>${I18n.t('rentals_caravan_pill')}</span>
               </div>
               <h2 style="font-size:1.34rem; margin-bottom:0.45rem;">
-                ${caravanArea.name}
+                ${cArea.name}
               </h2>
               <p style="font-size:0.91rem; line-height:1.58; margin-bottom:0.85rem;">
-                Si nos visitas en días de gran afluencia o viajas con tu casa a cuestas, <strong>en Cumbres Mayores también existen espacios públicos habilitados para instalarse en caravanas y autocaravanas</strong>. Se encuentra junto a la <strong>${caravanArea.accessRoad}</strong>, ${caravanArea.walkingDistance.toLowerCase()}, en una explanada elevada con vistas a la sierra.
+                ${I18n.t('rentals_caravan_desc', { road: cArea.accessRoad, distance: cArea.walkingDistance.replace(/^A /, 'a ') })}
               </p>
               <div class="callout" style="padding:0.7rem 0.95rem; font-size:0.82rem;">
                 ${Icons.svg('alert', 16)}
-                <span><strong>Norma de convivencia:</strong> ${caravanArea.civicNotice}</span>
+                <span><strong>${I18n.t('rentals_caravan_rule')}</strong> ${cArea.civicNotice}</span>
               </div>
             </div>
 
             <div class="caravan-services-box">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding-bottom:0.65rem; margin-bottom:0.65rem; border-bottom:1px solid var(--border-hairline);">
-                <strong style="font-size:0.9rem; color:var(--text-primary);">Servicios del área</strong>
-                <span class="badge badge-resuelta">${caravanArea.price.split('·')[0].trim()}</span>
+                <strong style="font-size:0.9rem; color:var(--text-primary);">${I18n.t('rentals_caravan_services')}</strong>
+                <span class="badge badge-resuelta">${cArea.price.split('·')[0].trim()}</span>
               </div>
               <ul class="caravan-services-list">
                 <li>
                   ${Icons.svg('check', 15)}
-                  <span><strong>Capacidad:</strong> ${caravanArea.spots}.</span>
+                  <span><strong>${I18n.t('rentals_caravan_capacity')}</strong> ${cArea.spots}.</span>
                 </li>
-                ${caravanArea.services.map(
+                ${cArea.services.map(
                   (srv) => html`
                     <li>
                       ${Icons.svg('check', 15)}
@@ -113,27 +116,27 @@ export const RentalsView = {
         <!-- LISTADO DE VIVIENDAS EN ALQUILER -->
         <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:0.85rem;">
           <div>
-            <p class="kicker">TRATO DIRECTO CON VECINOS DE CUMBRES MAYORES</p>
-            <h2 style="margin-top:0.15rem;">Casas publicadas (${filteredRentals.length})</h2>
+            <p class="kicker">${I18n.t('rentals_list_kicker')}</p>
+            <h2 style="margin-top:0.15rem;">${I18n.t('rentals_list_title', { count: filteredRentals.length })}</h2>
           </div>
-          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;" role="group" aria-label="Filtrar viviendas por disponibilidad">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;" role="group" aria-label="${I18n.t('rentals_list_title', { count: filteredRentals.length })}">
             <button type="button" class="trail-filter-pill ${this.filterStatus === 'all' ? 'active' : ''}" data-rental-filter="all">
-              Todas <strong class="mono">${rentals.length}</strong>
+              ${I18n.t('rentals_filter_all')} <strong class="mono">${rentals.length}</strong>
             </button>
             <button type="button" class="trail-filter-pill ${this.filterStatus === 'disponible' ? 'active' : ''}" data-rental-filter="disponible">
-              Disponibles <strong class="mono">${availableCount}</strong>
+              ${I18n.t('rentals_filter_avail')} <strong class="mono">${availableCount}</strong>
             </button>
             <button type="button" class="trail-filter-pill ${this.filterStatus === 'verified' ? 'active' : ''}" data-rental-filter="verified">
-              Verificadas <strong class="mono">${verifiedCount}</strong>
+              ${I18n.t('rentals_filter_verified')} <strong class="mono">${verifiedCount}</strong>
             </button>
             <button type="button" class="trail-filter-pill ${this.filterStatus === 'ocupada' ? 'active' : ''}" data-rental-filter="ocupada">
-              Ocupadas <strong class="mono">${occupiedCount}</strong>
+              ${I18n.t('rentals_filter_occ')} <strong class="mono">${occupiedCount}</strong>
             </button>
           </div>
         </div>
 
         ${filteredRentals.length === 0
-          ? html`<div class="card"><p>No hay viviendas con este filtro ahora mismo. Recuerda que también puedes instalarte en el Área Municipal de Autocaravanas «El Cercao Largo».</p></div>`
+          ? html`<div class="card"><p>${I18n.t('rentals_empty')}</p></div>`
           : html`
               <div class="editorial-grid-2">
                 ${filteredRentals.map((rental, idx) => this.renderRentalCard(rental, idx, user))}
@@ -392,19 +395,19 @@ export const RentalsView = {
             <div class="heritage-img-badges">
               <div style="display:flex; gap:0.35rem; flex-wrap:wrap; align-items:center;">
                 <span class="trail-diff-badge ${isOccupied ? 'trail-diff-media' : 'trail-diff-baja'}">
-                  ${isOccupied ? 'Ocupada en fiestas' : 'Disponible'}
+                  ${isOccupied ? I18n.t('rentals_status_occ') : I18n.t('rentals_status_avail')}
                 </span>
                 ${rental.verifiedByCouncil
                   ? html`
                       <span class="tracking-pill" style="background:rgba(255,253,249,0.96); color:#123524; display:inline-flex; align-items:center; gap:0.25rem;">
                         ${Icons.svg('shield', 12)}
-                        <span>Verificada</span>
+                        <span>${I18n.t('rentals_verified')}</span>
                       </span>
                     `
                   : ''}
               </div>
               <span class="culture-media-badge" style="position:static;">
-                Foto ${activeSlide + 1} / ${photos.length}
+                ${I18n.t('rentals_photo_counter', { n: activeSlide + 1, total: photos.length })}
               </span>
             </div>
 
@@ -444,15 +447,15 @@ export const RentalsView = {
             <div class="trail-specs-row" style="margin-bottom:0.8rem;">
               <span class="trail-spec-chip">
                 ${Icons.svg('users', 14)}
-                <strong>Hasta ${rental.capacity} plazas</strong>
+                <strong>${I18n.t('rentals_capacity', { n: rental.capacity })}</strong>
               </span>
               <span class="trail-spec-chip">
                 ${Icons.svg('bed', 14)}
-                <span>${rental.bedrooms} ${rental.bedrooms === 1 ? 'dormitorio' : 'dormitorios'}</span>
+                <span>${rental.bedrooms === 1 ? I18n.t('rentals_bedrooms_one') : I18n.t('rentals_bedrooms_many', { n: rental.bedrooms })}</span>
               </span>
               <span class="trail-spec-chip">
                 ${Icons.svg('user', 14)}
-                <span>Anuncia: ${rental.ownerName}</span>
+                <span>${I18n.t('rentals_owner', { name: rental.ownerName })}</span>
               </span>
             </div>
 
@@ -491,7 +494,7 @@ export const RentalsView = {
                     data-toggle-rental-status="${rental.id}"
                     data-next-status="${isOccupied ? 'disponible' : 'ocupada'}"
                   >
-                    <span>${isOccupied ? 'Marcar disponible' : 'Marcar ocupada'}</span>
+                    <span>${isOccupied ? I18n.t('rentals_mark_avail') : I18n.t('rentals_mark_occ')}</span>
                   </button>
                 `
               : ''}
@@ -504,7 +507,7 @@ export const RentalsView = {
                     data-next-verify="${rental.verifiedByCouncil ? '0' : '1'}"
                   >
                     ${Icons.svg('shield', 14)}
-                    <span>${rental.verifiedByCouncil ? 'Quitar sello' : 'Verificar'}</span>
+                    <span>${rental.verifiedByCouncil ? I18n.t('rentals_unverify') : I18n.t('rentals_verify')}</span>
                   </button>
                 `
               : ''}
@@ -512,7 +515,7 @@ export const RentalsView = {
               ? html`
                   <button type="button" class="btn btn-ghost btn-sm" data-delete-rental="${rental.id}" style="color:var(--brand-accent);">
                     ${Icons.svg('trash', 14)}
-                    <span>Retirar</span>
+                    <span>${I18n.t('rentals_remove')}</span>
                   </button>
                 `
               : html`
@@ -521,14 +524,13 @@ export const RentalsView = {
                     class="btn btn-ghost btn-sm"
                     data-report-rental="${rental.id}"
                     ${hasReported ? 'disabled' : ''}
-                    title="Avisar a la Corporación si el anuncio está desactualizado o es incorrecto"
                   >
                     ${Icons.svg('alert', 14)}
-                    <span>${hasReported ? 'Reportado' : 'Reportar'}</span>
+                    <span>${hasReported ? I18n.t('rentals_reported') : I18n.t('rentals_report')}</span>
                   </button>
                 `}
             <button type="button" class="btn btn-secondary btn-sm" data-open-rental="${rental.id}">
-              <span>Ver ficha (${photos.length})</span>
+              <span>${I18n.t('rentals_open_card', { n: photos.length })}</span>
             </button>
           </div>
         </div>
@@ -571,7 +573,7 @@ export const RentalsView = {
                     ${rental.priceLabel}
                   </span>
                   <span class="culture-media-badge" style="position:static;">
-                    Foto ${modalIdx + 1} de ${photos.length}
+                    ${I18n.t('rentals_photo_counter_full', { n: modalIdx + 1, total: photos.length })}
                   </span>
                 </div>
                 ${photos.length > 1
@@ -619,11 +621,11 @@ export const RentalsView = {
 
               <div class="callout" style="justify-content:space-between; align-items:center; flex-wrap:wrap;">
                 <div>
-                  <div style="font-weight:700; color:var(--text-primary); margin-bottom:0.15rem;">Contacto directo con el propietario</div>
+                  <div style="font-weight:700; color:var(--text-primary); margin-bottom:0.15rem;">${I18n.t('rentals_direct_contact')}</div>
                   <div style="font-size:0.88rem;">
-                    ${rental.contactPhone ? `Teléfono / WhatsApp: ${rental.contactPhone}` : ''}
+                    ${rental.contactPhone ? `Tel / WhatsApp: ${rental.contactPhone}` : ''}
                     ${rental.contactPhone && rental.contactEmail ? ' · ' : ''}
-                    ${rental.contactEmail ? `Correo: ${rental.contactEmail}` : ''}
+                    ${rental.contactEmail ? rental.contactEmail : ''}
                   </div>
                 </div>
                 ${rental.contactPhone
@@ -633,7 +635,7 @@ export const RentalsView = {
                         href="${sanitizeURL(`tel:${rental.contactPhone.replace(/[^+\d]/g, '')}`)}"
                       >
                         ${Icons.svg('phone', 14)}
-                        <span>Llamar</span>
+                        <span>${I18n.t('rentals_call')}</span>
                       </a>
                     `
                   : ''}
