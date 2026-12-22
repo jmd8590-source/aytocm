@@ -174,10 +174,10 @@ const TRAILS_EN = {
     source: 'FADMES Certified · Cumbres Mayores Town Council',
     name: 'Circular Trail "Cumbres Mayores, Quality by Nature"',
     format: 'Loop',
-    distanceKm: '15.8 km',
+    distanceKm: '15.3 km',
     startPoint: 'Paseo de Andalucía (Cumbres Mayores)',
     photoAlt: 'Holm-oak dehesas and rolling hills along the circular PR-A 447 trail in Cumbres Mayores',
-    description: 'Flagship certified loop starting at Paseo de Andalucía and winding around the municipality through centuries-old holm-oak and cork-oak dehesas. It follows dry-stone livestock lanes where free-range 100 % Iberian pigs graze during acorn season. Across nearly sixteen kilometers it frames sweeping views of Sancho IV Castle and the San Miguel tower against the hills, blending easy dirt tracks with gentle rolling climbs.'
+    description: 'Flagship certified loop (MIDE moderate, 548–698 m altitude) starting at Paseo de Andalucía and winding around the municipality through centuries-old holm-oak and cork-oak dehesas. It follows dry-stone livestock lanes where free-range 100 % Iberian pigs graze during acorn season. Across 15.3 kilometers it frames sweeping views of Sancho IV Castle and the San Miguel tower against the hills, blending easy dirt tracks with gentle rolling climbs.'
   },
   'trail-cumbres-enmedio': {
     code: 'SL / Drove Road',
@@ -228,6 +228,66 @@ const TRAILS_EN = {
     startPoint: 'Paseo de Andalucía / North track to Rivera del Sillo',
     photoAlt: 'Dense Mediterranean forest of cork and holm oaks on the ravines leading to Rivera del Sillo',
     description: 'A demanding backcountry route exploring the wildest northern reaches of the municipality. Old border paths descend through dense Mediterranean forest toward the Rivera del Sillo stream, the historic boundary between Huelva and Badajoz. Lush riverside ash and oleander contrast sharply with long return climbs exceeding 500 meters of gain. No intermediate springs: fit hikers only.'
+  },
+  'trail-fuente-magdalena': {
+    code: 'Water Walk',
+    source: 'Hydraulic & Heritage Route · Cumbres Mayores',
+    name: 'Magdalena Fountain & St. Mary Magdalene Chapel Walk',
+    format: 'Short out-and-back',
+    distanceKm: '2.8 km (round trip)',
+    startPoint: 'Plaza de España / Path to Magdalena Fountain',
+    photoAlt: 'Historic stone basin and spring at Fuente de la Magdalena in Cumbres Mayores',
+    description: 'A very accessible stroll linking the village center with two key medieval and hydraulic landmarks: the Magdalena Fountain and the apse of the old St. Mary Magdalene Chapel. Following dry-stone walls, orchards, and olive groves with minimal elevation gain, the carved stone basin served for centuries as a resting spot and watering trough on western country lanes — ideal for families in under an hour.'
+  },
+  'trail-canada-soriana': {
+    code: 'VP · Junta de Andalucía',
+    source: 'Official Drove-Road Registry · Junta de Andalucía',
+    name: 'Cañada Real Soriana (Cumbres Mayores section)',
+    format: 'Linear (drove road)',
+    distanceKm: '6.0 km (6,043 m)',
+    startPoint: 'Fortress perimeter / Historic transhumance crossing',
+    photoAlt: 'Sancho IV Castle ramparts and hills crossed by the Cañada Real Soriana in Cumbres Mayores',
+    description: 'Officially classified and demarcated drove road in the Junta de Andalucía registry spanning 6,043 meters with a legal width of 75 meters inside Cumbres Mayores. Part of one of Spain’s grand historic transhumance corridors linking sierra and Extremadura pastures, its wide gentle track winds past holm oaks and dry-stone paddocks with views toward Sancho IV Castle.'
+  },
+  'trail-vereda-portugal': {
+    code: 'VP · Junta de Andalucía',
+    source: 'Official Drove-Road Registry · Junta de Andalucía',
+    name: 'Vereda de Portugal (Cumbres Mayores section)',
+    format: 'Linear (drove road)',
+    distanceKm: '7.6 km (7,567 m)',
+    startPoint: 'West slope below the Castle toward the historic frontier',
+    photoAlt: 'Western dehesa horizon seen from Cumbres Mayores Castle toward Vereda de Portugal',
+    description: 'Officially registered drove road spanning 7,567 meters with a 20-meter legal width, recalling centuries of cross-border trade and herding across the Banda Gallega toward Portugal’s Alentejo and southern Badajoz. The route descends from the upper village past olive groves, cork oaks, and stone lanes with sweeping western horizons and moderate footing.'
+  },
+  'trail-noria-riofrio': {
+    code: 'Local Loop',
+    source: 'Senderismo Sevilla · La Noria & Ríofrío Route',
+    name: 'La Noria, Cruz del Puerto, Ríofrío Ravine & Cerro Centiane Loop',
+    format: 'Loop',
+    distanceKm: '15.0 km',
+    startPoint: 'Plaza de Portugal / La Noria Lane',
+    photoAlt: 'Cumbres Mayores railway station and surrounding sierra hills',
+    description: 'Well-known local loop starting near Plaza de Portugal or Paseo de Andalucía and linking classic rural spots: La Noria, Cruz del Puerto, the stretch alongside the railway line, and the lush Ríofrío Ravine. It skirts Cerro Centiane with wide sierra views before returning past Cumbres Mayores train station, the Guadalperal lane, and Fuente Nueva.'
+  },
+  'trail-canaveral-leon': {
+    code: 'Historic Path',
+    source: 'Turismo Sierra de Aracena · Drove Road',
+    name: 'Cumbres Mayores – Cañaveral de León (Cañada de los Lobos)',
+    format: 'Linear',
+    distanceKm: '11.5 km (one way)',
+    startPoint: 'Southeast exit beyond the railway toward Cañada de los Lobos',
+    photoAlt: 'Sunny rural track lined with pines and Mediterranean scrub in Sierra de Aracena',
+    description: 'Inter-village trail documented by Turismo Sierra de Aracena connecting Cumbres Mayores with Cañaveral de León across quiet dehesas and Mediterranean scrub. Crossing the railway track, it follows Cañada de los Lobos and Suerte Víbora, skirts Barranco de la Corte, and joins stretches of Colada del Camino de Sevilla.'
+  },
+  'trail-encinasola-gr48': {
+    code: 'GR-48 · Stage 2',
+    source: 'Sierra Morena Long-Distance Trail · Junta de Andalucía',
+    name: 'Encinasola – Cumbres Drove Road (GR-48 western link)',
+    format: 'Linear (regional link)',
+    distanceKm: '17.0 km (stage)',
+    startPoint: 'West link from Cumbres de San Bartolomé toward Encinasola',
+    photoAlt: 'Oak dehesa track along the western Sierra Morena corridor toward Encinasola',
+    description: 'Natural western extension of the Three Cumbres axis linking the GR-48 and the demarcated Vereda de Encinasola a Cumbres (over 12.5 km within Cumbres de San Bartolomé) to border town Encinasola. Narrow valleys, herding ravines, and extensive oak dehesas make this a rewarding demanding stage for experienced hikers.'
   }
 };
 
@@ -251,16 +311,16 @@ const FESTIVALS_EN = {
     dateLabel: 'Maundy Thursday & Good Friday',
     monthBadge: 'Holy Week',
     title: '"Las Caras" Coin Game',
-    photoNote: 'Silver 5-peseta coin of Alfonso XII ("alfonsina"), obverse and reverse',
+    photoNote: 'Bronze 10-centimo coin of Alfonso XII from 1879 ("perra gorda"), obverse and reverse',
     source: 'Cumbres Mayores Town Council (cumbresmayores.es)',
-    summary: 'One of the most distinctive Holy Week customs in Cumbres Mayores. Circles gather in streets, squares, and bars where the bank matches wagers and two antique Alfonso XII silver coins ("alfonsinas") are tossed into the air.',
+    summary: 'One of the most distinctive Holy Week customs in Cumbres Mayores. Circles gather in streets, squares, and bars where the bank matches wagers ("casar las perras") and the baratero tosses two antique bronze 10-centimo coins of Alfonso XII ("perras gordas").',
     detail: 'Two heads win for the bank; two tails win for players; heads and tails repeat the toss. Folk tradition links the custom to Judas Iscariot’s thirty pieces of silver.'
   },
   'fest-los-judas': {
     dateLabel: 'Easter Sunday',
     monthBadge: 'Holy Week',
     title: '"Los Judas"',
-    photoNote: 'Approach to Sancho IV Castle and whitewashed streets in Cumbres Mayores',
+    photoNote: 'Illustrative photo of the Spanish Judas effigy tradition (Cañamares, Cuenca); no freely licensed Cumbres Mayores photo available',
     source: 'Cumbres Mayores Town Council (cumbresmayores.es)',
     summary: 'Every Easter Sunday the village wakes to satirical rag effigies stuffed with straw or sawdust hanging from balconies, windows, and street corners, crafted by families and local groups.',
     detail: 'Each effigy humorously caricatures everyday life or public events. The Town Council runs an originality contest, and at midday younger residents traditionally beat or burn them.'
@@ -305,7 +365,7 @@ const FESTIVALS_EN = {
     dateLabel: 'Night of June 23 – 24',
     monthBadge: 'June',
     title: 'Pines of St. John (Pinos de San Juan)',
-    photoNote: 'View of Cumbres Mayores perched above the sierra dehesa',
+    photoNote: 'Panorama of Cumbres Mayores and its dehesa, where each neighborhood raises its pine on St. John’s Eve',
     source: 'Cumbres Mayores Town Council (cumbresmayores.es)',
     summary: 'Midsummer neighborhood custom: residents raise a pine tree in the street decorated with colored tissue-paper garlands, a mirror, and an onion celebrated in local folk verses.',
     detail: 'At dusk circles sing with mortars, tambourines, and rattles while the local choir "Raíces Serranas" tours every pine and shares traditional sierra punch.'
@@ -350,7 +410,7 @@ const FESTIVALS_EN = {
     dateLabel: 'October 31 – November 1',
     monthBadge: 'November',
     title: '"Tó Santos" (All Saints’ Night)',
-    photoNote: 'Illustrative photo of roasted chestnuts, a classic sierra autumn treat',
+    photoNote: 'Cumbres Mayores municipal cemetery amid cypresses and olive groves seen from the Castle',
     source: 'Cumbres Mayores Town Council (cumbresmayores.es)',
     summary: 'Deeply rooted sierra tradition honoring ancestors around All Saints’ and All Souls’ Day with evening and nighttime visits to the municipal cemetery.',
     detail: 'Families gather to share seasonal autumn produce from the Sierra de Aracena, especially roasted chestnuts, walnuts, and homemade pastries.'

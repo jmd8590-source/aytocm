@@ -264,10 +264,10 @@ export const LOCAL_FESTIVALS = [
     monthBadge: 'Semana Santa',
     title: 'El juego de «Las Caras»',
     photo: './img/real/tradicion-las-caras.webp',
-    photoNote: 'Moneda de plata de 5 pesetas de Alfonso XII («alfonsina»), anverso y reverso',
+    photoNote: 'Moneda de bronce de 10 céntimos de Alfonso XII de 1879 («perra gorda»), anverso y reverso',
     source: 'Ayuntamiento de Cumbres Mayores (cumbresmayores.es)',
     summary:
-      'Una de las costumbres más singulares de la Semana Santa cumbreña. En calles, plazas y bares se forman corros donde la banca iguala las apuestas y se lanzan al aire dos monedas antiguas de Alfonso XII («alfonsinas»).',
+      'Una de las costumbres más singulares de la Semana Santa cumbreña. En calles, plazas y bares se forman corros donde la banca iguala las apuestas («casar las perras») y el baratero lanza al aire dos monedas antiguas de bronce de 10 céntimos de Alfonso XII («perras gordas» o «alfonsinas»).',
     detail:
       'Si salen dos caras gana la banca; con dos cruces ganan los apostantes; con cara y cruz se repite la tirada. Popularmente se vincula con las treinta monedas de Judas Iscariote.'
   },
@@ -278,12 +278,12 @@ export const LOCAL_FESTIVALS = [
     monthBadge: 'Semana Santa',
     title: '«Los Judas»',
     photo: './img/real/tradicion-los-judas.webp',
-    photoNote: 'Acceso al Castillo de Sancho IV y calles encaladas de Cumbres Mayores',
+    photoNote: 'Foto ilustrativa de la tradición española del muñeco de Judas (Cañamares, Cuenca); sin foto con licencia libre de Cumbres Mayores',
     source: 'Ayuntamiento de Cumbres Mayores (cumbresmayores.es)',
     summary:
-      'Cada Domingo de Resurrección el pueblo amanece con muñecos satíricos de trapo rellenos de paja o serrín colgados en balcones, ventanas y esquinas por familias, peñas y asociaciones.',
+      'Cada Domingo de Resurrección el pueblo amanece con muñecos satíricos de trapo rellenos de paja o serrín colgados entre balcones, ventanas y esquinas por familias, peñas y asociaciones.',
     detail:
-      'Los «Judas» caricaturizan con humor escenas cotidianas y de actualidad. El Ayuntamiento convoca un concurso de originalidad y, a mediodía, los más jóvenes suelen mantearlos, apalearlos o quemarlos simbólicamente.'
+      'Los «Judas» caricaturizan con humor escenas cotidianas y de actualidad. El Ayuntamiento convoca un concurso de originalidad y, a mediodía, los más jóvenes suelen derribarlos, apalearlos o quemarlos simbólicamente.'
   },
   {
     id: 'fest-semana-santa',
@@ -348,7 +348,7 @@ export const LOCAL_FESTIVALS = [
     monthBadge: 'Junio',
     title: 'Pinos de San Juan',
     photo: './img/real/tradicion-pinos-sanjuan.webp',
-    photoNote: 'Perfil de Cumbres Mayores sobre la dehesa serrana',
+    photoNote: 'Panorámica de Cumbres Mayores y su dehesa; lugar donde cada barrio alza su pino en la noche de San Juan',
     source: 'Ayuntamiento de Cumbres Mayores (cumbresmayores.es)',
     summary:
       'Rito vecinal del solsticio de verano: cada barrio coloca un pino en la calle adornado con cadenetas de papel de seda de colores, un espejo y una cebolla, protagonista de antiguas coplillas locales.',
@@ -418,7 +418,7 @@ export const LOCAL_FESTIVALS = [
     monthBadge: 'Noviembre',
     title: '«Tó Santos» (Todos los Santos)',
     photo: './img/real/tradicion-to-santos.webp',
-    photoNote: 'Imagen ilustrativa de castañas asadas, fruto típico del otoño serrano',
+    photoNote: 'Cementerio municipal de Cumbres Mayores entre cipreses y olivares visto desde el Castillo',
     source: 'Ayuntamiento de Cumbres Mayores (cumbresmayores.es)',
     summary:
       'Tradición serrana en torno al Día de Todos los Santos y Fieles Difuntos en la que las familias rinden culto y recuerdo a los antepasados con visitas al cementerio al caer la tarde y la noche.',
@@ -614,9 +614,9 @@ export const TRAILS_CATALOG = [
     source: 'Homologado FADMES · Ayuntamiento de Cumbres Mayores',
     name: 'Sendero Circular «Cumbres Mayores, Calidad por Naturaleza»',
     difficulty: 'Media',
-    distanceKm: '15,8 km',
-    duration: '4 h 30 min',
-    elevationGain: '+360 m',
+    distanceKm: '15,3 km',
+    duration: '4 h 15 min',
+    elevationGain: '+421 m',
     format: 'Circular',
     startPoint: 'Paseo de Andalucía (Cumbres Mayores)',
     lat: 38.0635,
@@ -624,7 +624,7 @@ export const TRAILS_CATALOG = [
     photo: './img/real/sendero-pra447-dehesa.webp',
     photoAlt: 'Dehesas de encinas y colinas del Parque Natural en el recorrido circular PR-A 447 de Cumbres Mayores',
     description:
-      'Ruta circular insignia homologada por la Federación Andaluza de Deportes de Montaña que parte del Paseo de Andalucía y rodea el término cumbreño entre dehesas centenarias de encinas y alcornoques. El trazado recorre viejas callejas ganaderas delimitadas por paredones de piedra seca donde pasta en libertad el cerdo 100 % ibérico de bellota en época de montanera. A lo largo de sus casi dieciséis kilómetros regala amplias panorámicas de la silueta amurallada del Castillo de Sancho IV y de la torre de San Miguel recortadas sobre la sierra. Combina pistas terrizas cómodas con repechos suaves de media montaña, por lo que resulta ideal para caminantes habituados que busquen conocer el paisaje de Cumbres Mayores en una mañana.'
+      'Ruta circular insignia homologada por la Federación Andaluza de Deportes de Montaña (MIDE media, 548–698 m de altitud) que parte del Paseo de Andalucía y rodea el término cumbreño entre dehesas centenarias de encinas y alcornoques. El trazado recorre viejas callejas ganaderas delimitadas por paredones de piedra seca donde pasta en libertad el cerdo 100 % ibérico de bellota en época de montanera. A lo largo de sus 15,3 kilómetros regala amplias panorámicas de la silueta amurallada del Castillo de Sancho IV y de la torre de San Miguel recortadas sobre la sierra. Combina pistas terrizas cómodas con repechos suaves de media montaña ideales para una mañana de senderismo.'
   },
   {
     id: 'trail-cumbres-enmedio',
@@ -715,6 +715,114 @@ export const TRAILS_CATALOG = [
     photoAlt: 'Bosque mediterráneo cerrado de alcornoques y encinas en los barrancos hacia la Rivera del Sillo',
     description:
       'Ruta de gran fondo inspirada en las travesías serranas del circuito provincial de la Diputación de Huelva que se adentra en los parajes más bravos y solitarios al norte del término municipal. Desciende por antiguos caminos de contrabandistas y lomas de monte mediterráneo cerrado hasta aproximarse a la Rivera del Sillo, frontera natural e histórica entre la provincia de Huelva y tierras extremeñas de Badajoz. El bosque de ribera, con fresnos, adelfas y galápagos, contrasta con las exigentes cuestas de regreso que superan los quinientos metros de desnivel acumulado. Por su kilometraje cercano a los veinte kilómetros, la ausencia de fuentes intermedias y sus fuertes repechos, requiere buena preparación física y se clasifica con dificultad alta.'
+  },
+  {
+    id: 'trail-fuente-magdalena',
+    code: 'Paseo del Agua',
+    source: 'Patrimonio Hidráulico y Etnográfico · Cumbres Mayores',
+    name: 'Paseo de la Fuente de la Magdalena y Ermita de Santa María Magdalena',
+    difficulty: 'Baja',
+    distanceKm: '2,8 km (ida y vuelta)',
+    duration: '0 h 50 min',
+    elevationGain: '+55 m',
+    format: 'Lineal corto',
+    startPoint: 'Plaza de España / Salida hacia la Fuente de la Magdalena',
+    lat: 38.0602,
+    lng: -6.6498,
+    photo: './img/real/sendero-fuente-magdalena.webp',
+    photoAlt: 'Pilar histórico y agua de la Fuente de la Magdalena en Cumbres Mayores',
+    description:
+      'Recorrido muy accesible ideal para familias y visitantes que conecta el casco urbano con dos enclaves históricos clave del agua y la arquitectura medieval cumbreña: la Fuente de la Magdalena y el ábside de la antigua Ermita de Santa María Magdalena. El trazado avanza junto a muros de piedra seca, huertas tradicionales y olivares serranos con apenas desnivel. La fuente, tradicional abrevadero y punto de descanso en los caminos hacia poniente, conserva su pila labrada en piedra. Es la caminata más corta y sencilla del municipio para descubrir su entorno inmediato en menos de una hora.'
+  },
+  {
+    id: 'trail-canada-soriana',
+    code: 'VP · Junta de Andalucía',
+    source: 'Catálogo Oficial de Vías Pecuarias · Junta de Andalucía',
+    name: 'Cañada Real Soriana (tramo de Cumbres Mayores)',
+    difficulty: 'Baja',
+    distanceKm: '6,0 km (6.043 m)',
+    duration: '1 h 40 min',
+    elevationGain: '+110 m',
+    format: 'Lineal (vía pecuaria)',
+    startPoint: 'Entorno amurallado / Paso histórico de la trashumancia',
+    lat: 38.0630,
+    lng: -6.6462,
+    photo: './img/real/sendero-canada-soriana.webp',
+    photoAlt: 'Muralla del Castillo de Sancho IV y sierras de paso de la Cañada Real Soriana en Cumbres Mayores',
+    description:
+      'Tramo oficialmente clasificado y deslindado en la orden de vías pecuarias de la Junta de Andalucía dentro del término de Cumbres Mayores, con una longitud de 6.043 metros y una anchura legal de 75 metros. Forma parte de una de las grandes arterias trashumantes históricas de la península ibérica que conectaba pastos serranos y extremeños. Su firme ancho, despejado y sin pendientes bruscas permite caminar cómodamente entre encinas, cercados de piedra y vistas abiertas hacia la fortaleza de Sancho IV. Resulta perfecta para senderismo suave o paseo cultural.'
+  },
+  {
+    id: 'trail-vereda-portugal',
+    code: 'VP · Junta de Andalucía',
+    source: 'Catálogo Oficial de Vías Pecuarias · Junta de Andalucía',
+    name: 'Vereda de Portugal (tramo de Cumbres Mayores)',
+    difficulty: 'Media',
+    distanceKm: '7,6 km (7.567 m)',
+    duration: '2 h 15 min',
+    elevationGain: '+195 m',
+    format: 'Lineal (vía pecuaria)',
+    startPoint: 'Bajada oeste del Castillo hacia la frontera histórica',
+    lat: 38.0612,
+    lng: -6.6535,
+    photo: './img/real/sendero-vereda-portugal.webp',
+    photoAlt: 'Horizonte occidental de dehesas desde el Castillo de Cumbres Mayores en dirección a la Vereda de Portugal',
+    description:
+      'Vía pecuaria catalogada oficialmente por la Junta de Andalucía con 7.567 metros de recorrido en el término municipal y 20 metros de anchura legal. Recuerda los antiguos vínculos comerciales, ganaderos y fronterizos de la Banda Gallega con las vecinas tierras portuguesas del Alentejo y el sur de Badajoz. El itinerario desciende suavemente desde la zona alta del caserío entre olivares, alcornoques y callejas pedregosas ofreciendo grandes horizontes hacia poniente. Su carácter abierto y algunos tramos irregulares en pista la sitúan en dificultad media.'
+  },
+  {
+    id: 'trail-noria-riofrio',
+    code: 'Circular Local',
+    source: 'Senderismo Sevilla · Ruta de la Noria y Ríofrío',
+    name: 'Circular de La Noria, Cruz del Puerto, Barranco de Ríofrío y Cerro Centiane',
+    difficulty: 'Media',
+    distanceKm: '15,0 km',
+    duration: '4 h 15 min',
+    elevationGain: '+390 m',
+    format: 'Circular',
+    startPoint: 'Plaza de Portugal / Camino de La Noria',
+    lat: 38.0595,
+    lng: -6.6435,
+    photo: './img/real/sendero-riofrio-estacion.webp',
+    photoAlt: 'Estación de ferrocarril y lomas serranas en Cumbres Mayores',
+    description:
+      'Itinerario circular completo muy popular entre clubes serranos que parte de la zona de Plaza de Portugal o el Paseo de Andalucía y enlaza parajes rurales emblemáticos del municipio. Avanza por La Noria y la Cruz del Puerto para discurrir en paralelo a la línea férrea antes de cruzar el húmedo Barranco de Ríofrío, repleto de vegetación de ribera. Luego bordea las laderas del Cerro Centiane con magníficas vistas y retorna pasando cerca de la Estación de Cumbres Mayores, el camino de Guadalperal y la Fuente Nueva. Combina tramos llanos con repechos mantenidos.'
+  },
+  {
+    id: 'trail-canaveral-leon',
+    code: 'Camino Histórico',
+    source: 'Turismo Sierra de Aracena · Vía Pecuaria',
+    name: 'Cumbres Mayores – Cañaveral de León (Cañada de los Lobos)',
+    difficulty: 'Media',
+    distanceKm: '11,5 km (solo ida)',
+    duration: '3 h 15 min',
+    elevationGain: '+280 m',
+    format: 'Lineal',
+    startPoint: 'Salida sureste tras cruzar la vía del tren hacia la Cañada de los Lobos',
+    lat: 38.0510,
+    lng: -6.6250,
+    photo: './img/real/sendero-canaveral.webp',
+    photoAlt: 'Camino rural entre monte mediterráneo y pinos en la Sierra de Aracena',
+    description:
+      'Sendero intercomarcal recogido en Turismo Sierra de Aracena que comunica Cumbres Mayores con Cañaveral de León atravesando parajes silenciosos de dehesa y monte bajo. Cruza la vía del tren y avanza junto a la Cañada de los Lobos y Suerte Víbora antes de bordear el barranco de la Corte y enlazar con tramos de la Colada del Camino de Sevilla. Sus callejas delimitadas por muros de piedra y la ausencia de grandes urbanizaciones permiten disfrutar de la flora y fauna serranas en estado puro.'
+  },
+  {
+    id: 'trail-encinasola-gr48',
+    code: 'GR-48 · Etapa 2',
+    source: 'Gran Recorrido Sierra Morena · Junta de Andalucía',
+    name: 'Vereda de Encinasola a Cumbres (enlace GR-48 con Cumbres de San Bartolomé)',
+    difficulty: 'Alta',
+    distanceKm: '17,0 km (etapa)',
+    duration: '4 h 45 min',
+    elevationGain: '+490 m',
+    format: 'Lineal (enlace comarcal)',
+    startPoint: 'Enlace oeste desde Cumbres de San Bartolomé hacia Encinasola',
+    lat: 38.0785,
+    lng: -6.7150,
+    photo: './img/real/sendero-encinasola.webp',
+    photoAlt: 'Camino serrano entre encinares y dehesas del tramo occidental de Sierra Morena',
+    description:
+      'Prolongación occidental natural de las rutas de las Tres Cumbres que conecta el eje del GR-48 y el deslinde oficial de la Vereda de Encinasola a Cumbres (más de 12,5 km en el término de Cumbres de San Bartolomé) hasta la localidad fronteriza de Encinasola. Atraviesa valles angostos, barrancos ganaderos y dehesas extensas de gran valor ecológico con desniveles continuados. Se incluye como ruta de enlace de referencia para senderistas experimentados que deseen completar la travesía norte completa de la Sierra.'
   }
 ];
 
