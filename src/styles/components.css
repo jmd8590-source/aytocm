@@ -515,7 +515,7 @@ dialog.app-dialog::backdrop {
 
 @media (max-width: 1040px) {
   .cookie-banner {
-    bottom: calc(4.9rem + env(safe-area-inset-bottom));
+    bottom: calc(1rem + env(safe-area-inset-bottom));
     padding: 0.95rem 1.05rem;
   }
 

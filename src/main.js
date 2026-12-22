@@ -40,6 +40,11 @@ class CitizenPortalApp {
   constructor() {
     this.route = 'home';
     this.mobileDrawerOpen = false;
+    this.desktopMenuOpen = false;
+    this.desktopMenuPinned = false;
+    this._desktopCloseTimer = null;
+    this._pointerOnTrigger = false;
+    this._pointerOnDropdown = false;
     this._lastIncidentsRef = null;
     this._lastSuggestionsRef = null;
     this._lastRentalsRef = null;
@@ -55,7 +60,7 @@ class CitizenPortalApp {
     this.renderStaticChrome();
     this.renderTopbarUser();
     this.renderSidebarMenu();
-    this.renderMobileNav();
+    this.renderMobileMenuTrigger();
     this.renderCurrentRoute();
 
     this._lastIncidentsRef = store.getState().incidents;
@@ -74,7 +79,7 @@ class CitizenPortalApp {
     store.subscribe((state) => {
       this.renderTopbarUser();
       this.renderSidebarMenu();
-      this.renderMobileNav();
+      this.renderMobileMenuTrigger();
       if (this.mobileDrawerOpen) {
         this.renderMobileDrawer();
       }
@@ -98,7 +103,7 @@ class CitizenPortalApp {
       }
       this.renderTopbarUser();
       this.renderSidebarMenu();
-      this.renderMobileNav();
+      this.renderMobileMenuTrigger();
     });
   }
 
@@ -141,7 +146,7 @@ class CitizenPortalApp {
     I18n.setLocale(lang);
     this.renderStaticChrome();
     this.renderSidebarMenu();
-    this.renderMobileNav();
+    this.renderMobileMenuTrigger();
     this.renderTopbarUser();
     if (this.mobileDrawerOpen) this.renderMobileDrawer();
     this.updateOnlineBanner();
@@ -250,10 +255,25 @@ class CitizenPortalApp {
     });
 
     window.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape' && this.mobileDrawerOpen) {
-        this.closeMobileDrawer();
+      if (ev.key === 'Escape') {
+        if (this.mobileDrawerOpen) {
+          this.closeMobileDrawer();
+        } else if (this.desktopMenuOpen) {
+          this.closeDesktopMenu(true);
+        }
       }
     });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth <= 1040 && this.desktopMenuOpen) {
+        this.closeDesktopMenu(false);
+      } else if (window.innerWidth > 1040 && this.mobileDrawerOpen) {
+        this.closeMobileDrawer(false);
+      }
+    });
+
+    this.setupDesktopHoverMenu();
+    this.setupMobileMenuButton();
 
     const dialog = document.getElementById('app-dialog');
     dialog?.addEventListener('click', (ev) => {
@@ -270,12 +290,18 @@ class CitizenPortalApp {
     document.getElementById('demo-bar-close')?.setAttribute('aria-label', I18n.t('demo_banner_close'));
     document.getElementById('demo-notice-bar')?.setAttribute('aria-label', I18n.t('demo_banner_pill'));
 
-    document.getElementById('sidebar-brand-title').textContent = I18n.t('brand_title');
-    document.getElementById('sidebar-brand-sub').textContent = I18n.t('brand_sub');
+    const titleEl = document.getElementById('sidebar-brand-title');
+    const subEl = document.getElementById('sidebar-brand-sub');
+    if (titleEl) titleEl.textContent = I18n.t('brand_title');
+    if (subEl) subEl.textContent = I18n.t('brand_sub');
+    document.getElementById('sidebar-brand-btn')?.setAttribute('aria-label', `${I18n.t('brand_title')} — ${I18n.t('brand_home_aria')}`);
     document.getElementById('topbar-mobile-brand')?.setAttribute('aria-label', I18n.t('brand_home_aria'));
+    document.getElementById('rail-menu-trigger')?.setAttribute('aria-label', I18n.t('menu_open_aria'));
+    document.getElementById('mobile-menu-trigger')?.setAttribute('aria-label', I18n.t('menu_open_aria'));
+    document.querySelector('.app-sidebar')?.setAttribute('aria-label', I18n.t('portal_aside_aria'));
+    document.getElementById('rail-dropdown')?.setAttribute('aria-label', I18n.t('portal_nav_aria'));
     const skipLink = document.getElementById('skip-link');
     if (skipLink) skipLink.textContent = I18n.t('skip_to_content');
-    document.getElementById('mobile-bottom-nav')?.setAttribute('aria-label', I18n.t('mob_nav_aria'));
 
     const almanacTitle = document.getElementById('sidebar-almanac-title');
     const almanacBody = document.getElementById('sidebar-almanac-body');
@@ -355,8 +381,143 @@ class CitizenPortalApp {
     ];
   }
 
+  setupDesktopHoverMenu() {
+    const anchor = document.getElementById('rail-menu-anchor');
+    const trigger = document.getElementById('rail-menu-trigger');
+    const dropdown = document.getElementById('rail-dropdown');
+    if (!anchor || !trigger || !dropdown) return;
+
+    const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    const scheduleClose = () => {
+      clearTimeout(this._desktopCloseTimer);
+      this._desktopCloseTimer = setTimeout(() => {
+        if (!this._pointerOnTrigger && !this._pointerOnDropdown && !this.desktopMenuPinned) {
+          this.closeDesktopMenu(false);
+        }
+      }, 120);
+    };
+
+    trigger.addEventListener('pointerenter', () => {
+      if (!canHover()) return;
+      this._pointerOnTrigger = true;
+      clearTimeout(this._desktopCloseTimer);
+      this.openDesktopMenu();
+    });
+
+    trigger.addEventListener('pointerleave', (ev) => {
+      if (!canHover()) return;
+      this._pointerOnTrigger = false;
+      if (dropdown.contains(ev.relatedTarget)) return;
+      scheduleClose();
+    });
+
+    dropdown.addEventListener('pointerenter', () => {
+      if (!canHover()) return;
+      this._pointerOnDropdown = true;
+      clearTimeout(this._desktopCloseTimer);
+      if (!this.desktopMenuOpen) this.openDesktopMenu();
+    });
+
+    dropdown.addEventListener('pointerleave', (ev) => {
+      if (!canHover()) return;
+      this._pointerOnDropdown = false;
+      if (trigger.contains(ev.relatedTarget)) return;
+      scheduleClose();
+    });
+
+    trigger.addEventListener('click', (ev) => {
+      // Keyboard activation (detail === 0) pins open & enters first option
+      if (ev.detail === 0) {
+        if (this.desktopMenuOpen && this.desktopMenuPinned) {
+          this.closeDesktopMenu(true);
+        } else {
+          this.desktopMenuPinned = true;
+          this.openDesktopMenu();
+          dropdown.querySelector('[data-route]')?.focus({ preventScroll: true });
+        }
+        return;
+      }
+      // Pointer click toggles menu when touch/non-hover or re-clicked
+      if (!canHover()) {
+        if (this.desktopMenuOpen) this.closeDesktopMenu(false);
+        else this.openDesktopMenu();
+      } else if (!this.desktopMenuOpen) {
+        this.openDesktopMenu();
+      }
+    });
+
+    trigger.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowDown') {
+        ev.preventDefault();
+        this.desktopMenuPinned = true;
+        this.openDesktopMenu();
+        dropdown.querySelector('[data-route]')?.focus({ preventScroll: true });
+      }
+    });
+
+    dropdown.addEventListener('keydown', (ev) => {
+      if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(ev.key)) return;
+      const items = [...dropdown.querySelectorAll('button:not([disabled])')];
+      const idx = items.indexOf(document.activeElement);
+      if (idx < 0 || !items.length) return;
+      ev.preventDefault();
+      let nextIdx = idx;
+      if (ev.key === 'ArrowDown') nextIdx = (idx + 1) % items.length;
+      else if (ev.key === 'ArrowUp') nextIdx = (idx - 1 + items.length) % items.length;
+      else if (ev.key === 'Home') nextIdx = 0;
+      else if (ev.key === 'End') nextIdx = items.length - 1;
+      items[nextIdx]?.focus({ preventScroll: true });
+    });
+
+    anchor.addEventListener('focusout', (ev) => {
+      if (ev.relatedTarget && anchor.contains(ev.relatedTarget)) return;
+      if (!this._pointerOnTrigger && !this._pointerOnDropdown) {
+        this.closeDesktopMenu(false);
+      }
+    });
+  }
+
+  openDesktopMenu() {
+    const trigger = document.getElementById('rail-menu-trigger');
+    const dropdown = document.getElementById('rail-dropdown');
+    if (!trigger || !dropdown) return;
+    this.desktopMenuOpen = true;
+    dropdown.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+  }
+
+  closeDesktopMenu(restoreFocus = false) {
+    const trigger = document.getElementById('rail-menu-trigger');
+    const dropdown = document.getElementById('rail-dropdown');
+    clearTimeout(this._desktopCloseTimer);
+    this.desktopMenuOpen = false;
+    this.desktopMenuPinned = false;
+    if (dropdown) dropdown.hidden = true;
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) trigger.focus({ preventScroll: true });
+    }
+  }
+
+  setupMobileMenuButton() {
+    document.getElementById('mobile-menu-trigger')?.addEventListener('click', () => {
+      if (this.mobileDrawerOpen) {
+        this.closeMobileDrawer(true);
+      } else {
+        this.openMobileDrawer();
+      }
+    });
+  }
+
   renderSidebarMenu() {
     const items = this.getNavigationItems();
+    const isStaff = AuthService.canChangeStatus();
+    const incomingCount = isStaff
+      ? store.getState().incidents.filter((i) => i.status === 'recibida').length
+      : 0;
+    const railDot = document.getElementById('rail-menu-dot');
+    if (railDot) railDot.hidden = incomingCount <= 0;
 
     const menuEl = document.getElementById('sidebar-menu');
     renderHTML(
@@ -372,7 +533,10 @@ class CitizenPortalApp {
                 ${this.route === it.route ? 'aria-current="page"' : ''}
               >
                 <span class="sidebar-link-icon">${Icons.svg(it.icon, 18)}</span>
-                <span>${it.label}</span>
+                <span style="flex:1;">${it.label}</span>
+                ${it.route === 'admin' && incomingCount > 0
+                  ? html`<span class="mobile-drawer-badge">${incomingCount}</span>`
+                  : ''}
               </button>
             </li>
           `
@@ -381,96 +545,43 @@ class CitizenPortalApp {
     );
 
     document.querySelectorAll('[data-route]').forEach((btn) => {
-      btn.onclick = () => this.navigateTo(btn.dataset.route);
+      btn.onclick = () => {
+        if (this.desktopMenuOpen) this.closeDesktopMenu(false);
+        this.navigateTo(btn.dataset.route);
+      };
     });
   }
 
-  renderMobileNav() {
-    const primaryRoutes = ['home', 'report', 'trails', 'rentals'];
-    const items = [
-      { route: 'home', icon: 'home', label: I18n.t('mob_home') },
-      { route: 'report', icon: 'plus', label: I18n.t('mob_report') },
-      { route: 'trails', icon: 'hiking', label: I18n.t('mob_trails') },
-      { route: 'rentals', icon: 'key', label: I18n.t('mob_rentals') }
-    ];
-
-    const isSecondaryRoute = !primaryRoutes.includes(this.route);
-    const menuActive = this.mobileDrawerOpen || isSecondaryRoute;
+  renderMobileMenuTrigger() {
+    const trigger = document.getElementById('mobile-menu-trigger');
+    const dot = document.getElementById('mobile-menu-dot');
+    if (!trigger) return;
+    trigger.setAttribute('aria-expanded', this.mobileDrawerOpen ? 'true' : 'false');
     const isStaff = AuthService.canChangeStatus();
     const incomingCount = isStaff
       ? store.getState().incidents.filter((i) => i.status === 'recibida').length
       : 0;
-
-    const listEl = document.getElementById('mobile-bottom-list');
-    if (!listEl) return;
-
-    renderHTML(
-      listEl,
-      html`
-        ${items.map(
-          (it) => html`
-            <li>
-              <button
-                type="button"
-                class="bottom-nav-item ${!this.mobileDrawerOpen && this.route === it.route ? 'active' : ''}"
-                data-mob-route="${it.route}"
-                ${!this.mobileDrawerOpen && this.route === it.route ? 'aria-current="page"' : ''}
-              >
-                ${Icons.svg(it.icon, 19)}
-                <span>${it.label}</span>
-              </button>
-            </li>
-          `
-        )}
-        <li>
-          <button
-            type="button"
-            class="bottom-nav-item ${menuActive ? 'active' : ''}"
-            id="mobile-menu-trigger"
-            aria-haspopup="dialog"
-            aria-expanded="${this.mobileDrawerOpen ? 'true' : 'false'}"
-            aria-controls="mobile-drawer-sheet"
-          >
-            <span class="bottom-nav-icon-wrap">
-              ${Icons.svg(this.mobileDrawerOpen ? 'close' : 'menu', 19)}
-              ${incomingCount > 0 ? html`<span class="bottom-nav-dot" aria-hidden="true"></span>` : ''}
-            </span>
-            <span>${I18n.t('mob_menu')}</span>
-          </button>
-        </li>
-      `
-    );
-
-    listEl.querySelectorAll('[data-mob-route]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (this.mobileDrawerOpen) this.closeMobileDrawer();
-        this.navigateTo(btn.dataset.mobRoute);
-      });
-    });
-
-    listEl.querySelector('#mobile-menu-trigger')?.addEventListener('click', () => {
-      if (this.mobileDrawerOpen) {
-        this.closeMobileDrawer();
-      } else {
-        this.openMobileDrawer();
-      }
-    });
+    if (dot) dot.hidden = incomingCount <= 0;
   }
 
   openMobileDrawer() {
     this.mobileDrawerOpen = true;
     document.body.classList.add('drawer-open');
-    this.renderMobileNav();
+    this.renderMobileMenuTrigger();
     this.renderMobileDrawer();
+    document.getElementById('mobile-drawer-close')?.focus({ preventScroll: true });
   }
 
-  closeMobileDrawer() {
+  closeMobileDrawer(restoreFocus = true) {
     if (!this.mobileDrawerOpen) return;
     this.mobileDrawerOpen = false;
     document.body.classList.remove('drawer-open');
     const root = document.getElementById('mobile-drawer-root');
     if (root) renderHTML(root, html``);
-    this.renderMobileNav();
+    this.renderMobileMenuTrigger();
+    if (restoreFocus) {
+      document.getElementById('mobile-menu-trigger')?.focus({ preventScroll: true });
+    }
   }
 
   renderMobileDrawer() {
@@ -499,11 +610,15 @@ class CitizenPortalApp {
             aria-modal="true"
             aria-labelledby="mobile-drawer-title"
           >
-            <div class="mobile-drawer-handle" aria-hidden="true"></div>
             <div class="mobile-drawer-header">
-              <div>
-                <h2 id="mobile-drawer-title" style="font-size:1.15rem;">${I18n.t('mob_drawer_title')}</h2>
-                <p class="form-hint">${I18n.t('mob_drawer_sub')}</p>
+              <div style="display:flex; align-items:center; gap:0.65rem;">
+                <div class="sidebar-brand-crest topbar-mobile-crest">
+                  <img src="./img/real/escudo-castillo-entrada.webp" alt="" width="38" height="38" class="brand-crest-img" decoding="async" />
+                </div>
+                <div>
+                  <h2 id="mobile-drawer-title" style="font-size:1.1rem; line-height:1.15;">${I18n.t('brand_title')}</h2>
+                  <p class="form-hint" style="margin-top:0.1rem;">${I18n.t('mob_drawer_sub')}</p>
+                </div>
               </div>
               <button type="button" class="btn btn-ghost btn-sm" id="mobile-drawer-close" aria-label="${I18n.t('mob_drawer_close')}">
                 ${Icons.svg('close', 18)}
@@ -535,21 +650,22 @@ class CitizenPortalApp {
                 `
               : ''}
 
-            <div class="mobile-drawer-grid">
+            <nav class="mobile-drawer-list" aria-label="${I18n.t('mob_drawer_title')}">
               ${navItems.map(
-                (it, idx) => html`
+                (it) => html`
                   <button
                     type="button"
-                    class="mobile-drawer-item ${this.route === it.route ? 'active' : ''} ${navItems.length % 2 === 1 && idx === navItems.length - 1 ? 'mobile-drawer-item-full' : ''}"
+                    class="mobile-drawer-item ${this.route === it.route ? 'active' : ''}"
                     data-drawer-route="${it.route}"
                     ${this.route === it.route ? 'aria-current="page"' : ''}
                   >
-                    <span class="mobile-drawer-item-icon">${Icons.svg(it.icon, 18)}</span>
-                    <span>${it.label}</span>
+                    <span class="mobile-drawer-item-icon">${Icons.svg(it.icon, 19)}</span>
+                    <span class="mobile-drawer-item-label">${it.label}</span>
+                    <span class="mobile-drawer-item-chevron" aria-hidden="true">${Icons.svg('chevronRight', 16)}</span>
                   </button>
                 `
               )}
-            </div>
+            </nav>
 
             <div class="mobile-drawer-footer">
               <div class="mobile-drawer-prefs-row">
@@ -606,7 +722,7 @@ class CitizenPortalApp {
     root.querySelectorAll('[data-drawer-route]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.drawerRoute;
-        this.closeMobileDrawer();
+        this.closeMobileDrawer(false);
         this.navigateTo(target);
       });
     });
@@ -623,11 +739,11 @@ class CitizenPortalApp {
       Overlays.toggleA11yPanel(document.getElementById('a11y-container'));
     });
     root.querySelector('#drawer-open-settings')?.addEventListener('click', () => {
-      this.closeMobileDrawer();
+      this.closeMobileDrawer(false);
       this.openAccountSettingsModal();
     });
     root.querySelector('#drawer-open-login')?.addEventListener('click', () => {
-      this.closeMobileDrawer();
+      this.closeMobileDrawer(false);
       this.openAuthModal();
     });
     root.querySelector('#drawer-open-tour')?.addEventListener('click', () => {
@@ -714,7 +830,7 @@ class CitizenPortalApp {
     const applyRoute = () => {
       this.route = route;
       this.renderSidebarMenu();
-      this.renderMobileNav();
+      this.renderMobileMenuTrigger();
       this.renderCurrentRoute();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };

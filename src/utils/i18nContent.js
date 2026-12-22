@@ -246,6 +246,135 @@ const CARAVAN_EN = {
   civicNotice: 'No electric hookups. For public safety, the ramp and marked perimeter of the adjacent medical helipad must remain completely clear at all times.'
 };
 
+const FESTIVALS_EN = {
+  'fest-las-caras': {
+    dateLabel: 'Maundy Thursday & Good Friday',
+    monthBadge: 'Holy Week',
+    title: '"Las Caras" Coin Game',
+    photoNote: 'Silver 5-peseta coin of Alfonso XII ("alfonsina"), obverse and reverse',
+    source: 'Cumbres Mayores Town Council (cumbresmayores.es)',
+    summary: 'One of the most distinctive Holy Week customs in Cumbres Mayores. Circles gather in streets, squares, and bars where the bank matches wagers and two antique Alfonso XII silver coins ("alfonsinas") are tossed into the air.',
+    detail: 'Two heads win for the bank; two tails win for players; heads and tails repeat the toss. Folk tradition links the custom to Judas Iscariot’s thirty pieces of silver.'
+  },
+  'fest-los-judas': {
+    dateLabel: 'Easter Sunday',
+    monthBadge: 'Holy Week',
+    title: '"Los Judas"',
+    photoNote: 'Approach to Sancho IV Castle and whitewashed streets in Cumbres Mayores',
+    source: 'Cumbres Mayores Town Council (cumbresmayores.es)',
+    summary: 'Every Easter Sunday the village wakes to satirical rag effigies stuffed with straw or sawdust hanging from balconies, windows, and street corners, crafted by families and local groups.',
+    detail: 'Each effigy humorously caricatures everyday life or public events. The Town Council runs an originality contest, and at midday younger residents traditionally beat or burn them.'
+  },
+  'fest-semana-santa': {
+    dateLabel: 'Holy Wednesday – Good Friday',
+    monthBadge: 'Holy Week',
+    title: 'Holy Week Processions',
+    photoNote: 'San Miguel Arcángel Parish Church, home of the local Brotherhood',
+    source: 'San Miguel Arcángel Parish · Andalusia Brotherhoods Registry',
+    summary: 'The Brotherhood of Jesús de la Misericordia and María Madre Dolorosa — uniting the 1934 Passion and Sorrows brotherhoods — leads the processions from San Miguel Church.',
+    detail: 'Ntro. Padre Jesús Cautivo and M.ª Stma. del Rosario process on Wednesday; Jesús de la Misericordia and Ntra. Sra. de los Dolores on Thursday; and the Reclining Christ on Good Friday.'
+  },
+  'fest-lunes-albillo': {
+    dateLabel: 'Second Monday of Easter',
+    monthBadge: 'April',
+    title: 'Lunes de Albillo Pilgrimage (Lunes In Albis)',
+    photoNote: 'Chapel of Our Lady of Esperanza in Cumbres Mayores',
+    source: 'Cumbres Mayores Town Council · Diocese of Huelva',
+    summary: 'Patronal pilgrimage honoring Our Lady of Esperanza in fulfillment of an old town vow. Families spend the day among the oak groves beside the 14th-century chapel.',
+    detail: 'Features the Ritual Dance of Our Lady of Esperanza (listed in the Andalusian Historical Heritage Catalogue), open-air Mass, procession, and traditional rooster auction.'
+  },
+  'fest-cruces-mayo': {
+    dateLabel: 'May 3 · First weekend of May',
+    monthBadge: 'May',
+    title: 'May Crosses (Cruces de Mayo)',
+    photoNote: 'Illustrative photo of the Andalusian tradition of floral May Crosses',
+    source: 'Cumbres Mayores Town Council · Diputación de Huelva · IAPH',
+    summary: 'Spring celebration rooted in May 3. Neighborhoods and households adorn street crosses, courtyards, and doorways with flowers and take part in municipal contests.',
+    detail: 'A highlight is the traditional folk-song round through the neighborhoods, stopping at Amparo Chapel and the local retirement home.'
+  },
+  'fest-corpus-christi': {
+    dateLabel: 'June (Corpus Thursday & Octave)',
+    monthBadge: 'June',
+    title: 'Corpus Christi, Ritual Dance & Capeas',
+    photoNote: 'Traditional Corpus Christi festivities in Cumbres Mayores',
+    source: 'Cumbres Mayores Town Council · Junta de Andalucía (CGPHA)',
+    summary: 'The town’s grandest summer festival carpets streets with sedge and rosemary. The solemn procession is accompanied by the historic Corpus Dance to pipe and tabor.',
+    detail: 'Ten young dancers perform intricate figures moving backwards so they never turn away from the monstrance, paired with traditional capeas beside the castle ramparts.'
+  },
+  'fest-pinos-sanjuan': {
+    dateLabel: 'Night of June 23 – 24',
+    monthBadge: 'June',
+    title: 'Pines of St. John (Pinos de San Juan)',
+    photoNote: 'View of Cumbres Mayores perched above the sierra dehesa',
+    source: 'Cumbres Mayores Town Council (cumbresmayores.es)',
+    summary: 'Midsummer neighborhood custom: residents raise a pine tree in the street decorated with colored tissue-paper garlands, a mirror, and an onion celebrated in local folk verses.',
+    detail: 'At dusk circles sing with mortars, tambourines, and rattles while the local choir "Raíces Serranas" tours every pine and shares traditional sierra punch.'
+  },
+  'fest-los-jarros': {
+    dateLabel: 'August 13 – 14',
+    monthBadge: 'August',
+    title: 'Day of the Pitchers (Día de los Jarros)',
+    photoNote: 'Illustrative photo of traditional earthenware botijos and pitchers',
+    source: 'Andalusian Atlas of Intangible Heritage (IAPH) · Town Council',
+    summary: 'Documented since 1777 and catalogued by the IAPH, recalling the old summer pilgrimage to Our Lady of Gracia where potters sold clay jugs and botijos by the springs.',
+    detail: 'Those clay vessels sparked the town-wide "Gran Mojá" water battle. Today residents celebrate from midnight August 13 through midday August 14 at designated responsible water points.'
+  },
+  'fest-noches-cumbrenas': {
+    dateLabel: 'Early August',
+    monthBadge: 'August',
+    title: 'August Festivities & "Noches Cumbreñas"',
+    photoNote: 'Town Hall and Plaza de España in Cumbres Mayores',
+    source: 'Cumbres Mayores Town Council (cumbresmayores.es)',
+    summary: 'Summer calendar filling Paseo de Andalucía and central squares with music nights, theater, summer carnival, and gatherings welcoming returning families and visitors.',
+    detail: 'Anchors the summer season alongside the "Noches Cumbreñas" cultural cycle and the Day of the Pitchers.'
+  },
+  'fest-verbena-amparo': {
+    dateLabel: 'September 8',
+    monthBadge: 'September',
+    title: 'Amparo Fair (Verbena del Amparo)',
+    photoNote: 'Chapel of Our Lady of Amparo in Cumbres Mayores',
+    source: 'Cumbres Mayores Town Council (cumbresmayores.es)',
+    summary: 'Centuries-old fair traced back to the 14th century around Our Lady of Amparo Chapel, celebrating neighborly gathering at the close of summer.',
+    detail: 'Preserves the traditional "pinche" game, tastings of local sierra punch, and performances by the Corpus Christi Ritual Dance.'
+  },
+  'fest-candelorios-sanmiguel': {
+    dateLabel: 'September 28 – 29',
+    monthBadge: 'September',
+    title: 'Candelorios & Feast of St. Michael',
+    photoNote: 'Illustrative photo of a traditional night bonfire',
+    source: 'Cumbres Mayores Town Council · Diputación de Huelva',
+    summary: 'On the eve of the town’s patron saint St. Michael the Archangel (Sep 29), residents light "candelorios": night bonfires glowing beside the castle walls and historic squares.',
+    detail: 'Followed the next day by solemn services and patronal celebrations honoring the parish church’s titular saint.'
+  },
+  'fest-to-santos': {
+    dateLabel: 'October 31 – November 1',
+    monthBadge: 'November',
+    title: '"Tó Santos" (All Saints’ Night)',
+    photoNote: 'Illustrative photo of roasted chestnuts, a classic sierra autumn treat',
+    source: 'Cumbres Mayores Town Council (cumbresmayores.es)',
+    summary: 'Deeply rooted sierra tradition honoring ancestors around All Saints’ and All Souls’ Day with evening and nighttime visits to the municipal cemetery.',
+    detail: 'Families gather to share seasonal autumn produce from the Sierra de Aracena, especially roasted chestnuts, walnuts, and homemade pastries.'
+  },
+  'fest-saborea': {
+    dateLabel: 'December Holiday Weekend',
+    monthBadge: 'December',
+    title: '"Saborea Cumbres Mayores" Food Fair',
+    photoNote: 'Acorn-fed Iberian ham DOP Jabugo cured in the Sierra',
+    source: 'Cumbres Mayores Town Council (cumbresmayores.es)',
+    summary: 'Signature gastronomic and cultural fair celebrating 100 % acorn-fed Iberian pork and honoring the town’s traditional slaughtering heritage and matanceras.',
+    detail: 'Famous for carving the world’s largest platter of Iberian ham, paired with cellar visits, tastings, and guided tours of Sancho IV Castle.'
+  },
+  'fest-reyes-carnaval': {
+    dateLabel: 'January 5 · February',
+    monthBadge: 'Winter',
+    title: 'Three Kings Parade & Carnival',
+    photoNote: 'Whitewashed rooftops and historic quarter of Cumbres Mayores',
+    source: 'Cumbres Mayores Town Council (cumbresmayores.es)',
+    summary: 'The year opens with the January 5 Three Kings Parade accompanied by the Municipal Band, followed in February by street Carnival parades and satirical songs.',
+    detail: 'Local groups, costumes, and community visits set a lively winter tone leading into Lent and Holy Week.'
+  }
+};
+
 export const I18nContent = {
   categoryName(catId, fallbackName) {
     if (I18n.locale === 'en' && CATEGORIES_EN[catId]) {
@@ -283,5 +412,9 @@ export const I18nContent = {
 
   caravan(area) {
     return I18n.locale === 'en' ? { ...area, ...CARAVAN_EN } : area;
+  },
+
+  festival(f) {
+    return I18n.locale === 'en' && FESTIVALS_EN[f.id] ? { ...f, ...FESTIVALS_EN[f.id] } : f;
   }
 };

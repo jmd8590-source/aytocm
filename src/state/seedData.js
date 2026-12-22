@@ -250,9 +250,208 @@ export const CULTURE_PILLARS = [
       'Pocas villas reúnen en un mismo recinto treinta y cuatro menhires prehistóricos abrazados por las murallas medievales de Sancho IV «El Bravo», rodeadas hoy por uno de los cielos nocturnos más limpios de Andalucía.',
     highlights: [
       'Conjunto megalítico en el patio de armas del Castillo (III–IV milenio a. C.), descubierto durante la restauración de la fortaleza.',
-      'Casonas señoriales del siglo XIX en Calle La Portá y Calle Abades ligadas al esplendor chacineroserrano.',
+      'Casonas señoriales del siglo XIX en Calle La Portá y Calle Abades ligadas al esplendor chacinero serrano.',
       'Mirador astronómico natural dentro de la Reserva Starlight de Sierra Morena.'
     ]
+  }
+];
+
+export const LOCAL_FESTIVALS = [
+  {
+    id: 'fest-las-caras',
+    season: 'primavera',
+    dateLabel: 'Jueves y Viernes Santo',
+    monthBadge: 'Semana Santa',
+    title: 'El juego de «Las Caras»',
+    photo: './img/real/tradicion-las-caras.webp',
+    photoNote: 'Moneda de plata de 5 pesetas de Alfonso XII («alfonsina»), anverso y reverso',
+    source: 'Ayuntamiento de Cumbres Mayores (cumbresmayores.es)',
+    summary:
+      'Una de las costumbres más singulares de la Semana Santa cumbreña. En calles, plazas y bares se forman corros donde la banca iguala las apuestas y se lanzan al aire dos monedas antiguas de Alfonso XII («alfonsinas»).',
+    detail:
+      'Si salen dos caras gana la banca; con dos cruces ganan los apostantes; con cara y cruz se repite la tirada. Popularmente se vincula con las treinta monedas de Judas Iscariote.'
+  },
+  {
+    id: 'fest-los-judas',
+    season: 'primavera',
+    dateLabel: 'Domingo de Resurrección',
+    monthBadge: 'Semana Santa',
+    title: '«Los Judas»',
+    photo: './img/real/tradicion-los-judas.webp',
+    photoNote: 'Acceso al Castillo de Sancho IV y calles encaladas de Cumbres Mayores',
+    source: 'Ayuntamiento de Cumbres Mayores (cumbresmayores.es)',
+    summary:
+      'Cada Domingo de Resurrección el pueblo amanece con muñecos satíricos de trapo rellenos de paja o serrín colgados en balcones, ventanas y esquinas por familias, peñas y asociaciones.',
+    detail:
+      'Los «Judas» caricaturizan con humor escenas cotidianas y de actualidad. El Ayuntamiento convoca un concurso de originalidad y, a mediodía, los más jóvenes suelen mantearlos, apalearlos o quemarlos simbólicamente.'
+  },
+  {
+    id: 'fest-semana-santa',
+    season: 'primavera',
+    dateLabel: 'Miércoles a Viernes Santo',
+    monthBadge: 'Semana Santa',
+    title: 'Estaciones de penitencia y procesiones',
+    photo: './img/real/tradicion-semana-santa.webp',
+    photoNote: 'Iglesia Parroquial de San Miguel Arcángel, sede de la Hermandad en Cumbres Mayores',
+    source: 'Parroquia de San Miguel Arcángel · Cofradías y Hermandades de Andalucía',
+    summary:
+      'La Hermandad de Jesús de la Misericordia y María Madre Dolorosa —nacida de la fusión de las hermandades de Pasión (1934) y de los Dolores— vertebra las salidas procesionales desde San Miguel.',
+    detail:
+      'Salen Ntro. Padre Jesús Cautivo y M.ª Stma. del Rosario (Miércoles Santo), Jesús de la Misericordia y Ntra. Sra. de los Dolores (Jueves Santo) y el Cristo Yacente junto a la Dolorosa (Viernes Santo).'
+  },
+  {
+    id: 'fest-lunes-albillo',
+    season: 'primavera',
+    dateLabel: 'Segundo lunes de Pascua',
+    monthBadge: 'Abril',
+    title: 'Romería del Lunes de Albillo (Lunes In Albis)',
+    photo: './img/real/patrimonio-esperanza.webp',
+    photoNote: 'Ermita de Nuestra Señora de la Esperanza en Cumbres Mayores',
+    source: 'Ayuntamiento de Cumbres Mayores · Diócesis de Huelva',
+    summary:
+      'Romería patronal en honor a Ntra. Sra. de la Esperanza en cumplimiento de un antiguo voto histórico del pueblo. Vecinos y visitantes pasan la jornada entre las encinas junto a la ermita del siglo XIV.',
+    detail:
+      'Incluye la Danza de la Virgen de la Esperanza (de los Mozos), misa de campaña, procesión y la tradicional subasta del gallo. Sus danzas están inscritas en el Catálogo General del Patrimonio Histórico Andaluz.'
+  },
+  {
+    id: 'fest-cruces-mayo',
+    season: 'primavera',
+    dateLabel: '3 de mayo · 1.er fin de semana',
+    monthBadge: 'Mayo',
+    title: 'Las Cruces de Mayo',
+    photo: './img/real/tradicion-cruces-mayo.webp',
+    photoNote: 'Imagen ilustrativa de la tradición andaluza de engalanamiento floral de cruces',
+    source: 'Ayuntamiento de Cumbres Mayores · Diputación de Huelva · IAPH',
+    summary:
+      'Celebración primaveral ligada al 3 de mayo (Invención de la Santa Cruz). Los barrios y vecinos engalanan con flores cruces callejeras, patios y portales, participando en los concursos municipales.',
+    detail:
+      'Uno de los momentos más entrañables es la ronda de canciones populares por los barrios, con visitas señaladas a la Ermita del Amparo y a la Residencia de Ancianos.'
+  },
+  {
+    id: 'fest-corpus-christi',
+    season: 'verano',
+    dateLabel: 'Junio (Jueves de Corpus y Octava)',
+    monthBadge: 'Junio',
+    title: 'Corpus Christi, Danza del Corpus y Capeas',
+    photo: './img/real/cultura-corpus-toros.webp',
+    photoNote: 'Festejos tradicionales en Cumbres Mayores durante el Corpus Christi',
+    source: 'Ayuntamiento de Cumbres Mayores · Junta de Andalucía (CGPHA)',
+    summary:
+      'Las fiestas mayores del calendario cumbreño visten las calles de juncia y romero. La procesión solemne del Santísimo va precedida por la histórica Danza del Corpus al compás de gaita y tamboril.',
+    detail:
+      'Diez jóvenes danzantes interpretan mudanzas como «la cadena» o «el caracol» avanzando de espaldas sin dejar de mirar a la Custodia. Completan el ciclo las capeas junto a la muralla del castillo.'
+  },
+  {
+    id: 'fest-pinos-sanjuan',
+    season: 'verano',
+    dateLabel: 'Noche del 23 al 24 de junio',
+    monthBadge: 'Junio',
+    title: 'Pinos de San Juan',
+    photo: './img/real/tradicion-pinos-sanjuan.webp',
+    photoNote: 'Perfil de Cumbres Mayores sobre la dehesa serrana',
+    source: 'Ayuntamiento de Cumbres Mayores (cumbresmayores.es)',
+    summary:
+      'Rito vecinal del solsticio de verano: cada barrio coloca un pino en la calle adornado con cadenetas de papel de seda de colores, un espejo y una cebolla, protagonista de antiguas coplillas locales.',
+    detail:
+      'Al anochecer se forman corros con almireces, panderos y carrañacas. El coro «Raíces Serranas» realiza la ronda por los distintos pinos y la residencia mientras se comparte ponche serrano.'
+  },
+  {
+    id: 'fest-los-jarros',
+    season: 'verano',
+    dateLabel: '13 y 14 de agosto',
+    monthBadge: 'Agosto',
+    title: 'El Día de los Jarros',
+    photo: './img/real/tradicion-los-jarros.webp',
+    photoNote: 'Imagen ilustrativa de alfarería tradicional de barro (botijos y cántaros)',
+    source: 'Atlas del Patrimonio Inmaterial de Andalucía (IAPH) · Ayuntamiento',
+    summary:
+      'Documentada desde 1777 y catalogada por el IAPH, recuerda la antigua romería veraniega de Ntra. Sra. de Gracia, donde alfareros de Tierra de Barros vendían cántaros y botijos junto a los manantiales.',
+    detail:
+      'Con los recipientes recién comprados nació la «Gran Mojá». Hoy las calles se convierten en una refrescante batalla de agua desde la madrugada del 13 al 14 de agosto en los puntos responsables habilitados por el Ayuntamiento.'
+  },
+  {
+    id: 'fest-noches-cumbrenas',
+    season: 'verano',
+    dateLabel: 'Primera quincena de agosto',
+    monthBadge: 'Agosto',
+    title: 'Fiestas de Agosto y «Noches Cumbreñas»',
+    photo: './img/real/pueblo-ayuntamiento.webp',
+    photoNote: 'Casa Consistorial y Plaza de España de Cumbres Mayores',
+    source: 'Ayuntamiento de Cumbres Mayores (cumbresmayores.es)',
+    summary:
+      'Programación estival que llena el Paseo de Andalucía y las plazas de veladas musicales, teatro, carnaval de verano y actividades culturales pensadas para vecinos y paisanos que vuelven en vacaciones.',
+    detail:
+      'Incluye el certamen cultural «Noches Cumbreñas» y precede al Día de los Jarros como eje del encuentro estival serrano.'
+  },
+  {
+    id: 'fest-verbena-amparo',
+    season: 'otono',
+    dateLabel: '8 de septiembre',
+    monthBadge: 'Septiembre',
+    title: 'Verbena de Ntra. Sra. del Amparo',
+    photo: './img/real/patrimonio-amparo.webp',
+    photoNote: 'Ermita de Nuestra Señora del Amparo en Cumbres Mayores',
+    source: 'Ayuntamiento de Cumbres Mayores (cumbresmayores.es)',
+    summary:
+      'Celebración centenaria de origen documentado en el siglo XIV en torno a la Ermita de Ntra. Sra. del Amparo, dedicada a la concordia y la convivencia de los vecinos al final del verano.',
+    detail:
+      'Mantiene costumbres propias como el tradicional «juego del pinche», concursos y degustación del típico ponche serrano, además de la participación de la Danza del Corpus.'
+  },
+  {
+    id: 'fest-candelorios-sanmiguel',
+    season: 'otono',
+    dateLabel: '28 y 29 de septiembre',
+    monthBadge: 'Septiembre',
+    title: 'Candelorios y Fiestas de San Miguel Arcángel',
+    photo: './img/real/tradicion-candelorios.webp',
+    photoNote: 'Imagen ilustrativa de hoguera nocturna tradicional',
+    source: 'Ayuntamiento de Cumbres Mayores · Diputación de Huelva',
+    summary:
+      'En vísperas del patrón de la villa, San Miguel Arcángel (29 de septiembre), se encienden los «candelorios»: hogueras nocturnas populares que iluminan el entorno de la muralla y las plazas del casco antiguo.',
+    detail:
+      'Al día siguiente se celebran los cultos solemnes y las actividades patronales en honor al titular de la Iglesia Parroquial.'
+  },
+  {
+    id: 'fest-to-santos',
+    season: 'otono',
+    dateLabel: '31 de octubre – 1 de noviembre',
+    monthBadge: 'Noviembre',
+    title: '«Tó Santos» (Todos los Santos)',
+    photo: './img/real/tradicion-to-santos.webp',
+    photoNote: 'Imagen ilustrativa de castañas asadas, fruto típico del otoño serrano',
+    source: 'Ayuntamiento de Cumbres Mayores (cumbresmayores.es)',
+    summary:
+      'Tradición serrana en torno al Día de Todos los Santos y Fieles Difuntos en la que las familias rinden culto y recuerdo a los antepasados con visitas al cementerio al caer la tarde y la noche.',
+    detail:
+      'La jornada se acompaña en casas y plazas del consumo compartido de frutos típicos de otoño de la sierra, como castañas asadas, nueces y repostería casera.'
+  },
+  {
+    id: 'fest-saborea',
+    season: 'invierno',
+    dateLabel: 'Puente de diciembre',
+    monthBadge: 'Diciembre',
+    title: 'Feria «Saborea Cumbres Mayores»',
+    photo: './img/real/cultura-jamon-jabugo.webp',
+    photoNote: 'Jamón ibérico de bellota DOP Jabugo curado en la Sierra',
+    source: 'Ayuntamiento de Cumbres Mayores (cumbresmayores.es)',
+    summary:
+      'Gran cita gastronómico-cultural del cerdo 100 % ibérico de bellota que rinde homenaje a la matanza tradicional y a la labor de las matanceras de la localidad.',
+    detail:
+      'Conocida por elaborar la ración de jamón ibérico más grande del mundo, incluye degustaciones, ruta por secaderos y visitas al Castillo de Sancho IV.'
+  },
+  {
+    id: 'fest-reyes-carnaval',
+    season: 'invierno',
+    dateLabel: '5 de enero · Febrero',
+    monthBadge: 'Invierno',
+    title: 'Cabalgata de Reyes y Carnaval',
+    photo: './img/real/pueblo-tejados.webp',
+    photoNote: 'Caserío blanco y tejados tradicionales de Cumbres Mayores',
+    source: 'Ayuntamiento de Cumbres Mayores (cumbresmayores.es)',
+    summary:
+      'El año abre con la Cabalgata de Reyes Magos del 5 de enero, acompañada por la Banda Municipal de Música y visitas a colectivos y mayores, y sigue en febrero con el Carnaval callejero.',
+    detail:
+      'Las agrupaciones locales, coplas, disfraces y desfiles por el centro completan el primer tramo del ciclo festivo invernal antes de la Cuaresma.'
   }
 ];
 

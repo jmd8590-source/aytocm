@@ -46,32 +46,53 @@
   <!-- Citizen Portal Shell — Always accessible without login barrier -->
   <div id="app-shell" class="app-shell">
     <aside class="app-sidebar" aria-label="Menú del Portal del Ciudadano">
-      <div>
-        <button type="button" class="sidebar-brand" data-route="home">
+      <div class="rail-stack">
+        <button type="button" class="sidebar-brand-rail-btn" data-route="home" id="sidebar-brand-btn" aria-label="Cumbres Mayores — Ir a portada">
           <div class="sidebar-brand-crest" id="sidebar-crest"></div>
-          <div>
-            <div class="sidebar-brand-title" id="sidebar-brand-title">Cumbres Mayores</div>
-            <div class="sidebar-brand-sub" id="sidebar-brand-sub">Portal del Ciudadano</div>
-          </div>
         </button>
 
-        <ul class="sidebar-menu" id="sidebar-menu"></ul>
-      </div>
+        <div class="rail-menu-anchor" id="rail-menu-anchor">
+          <button
+            type="button"
+            class="hamburger-menu-btn rail-menu-trigger"
+            id="rail-menu-trigger"
+            aria-label="Abrir menú principal"
+            aria-expanded="false"
+            aria-controls="rail-dropdown"
+          >
+            <span class="hamburger-lines" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            <span class="menu-trigger-dot" id="rail-menu-dot" hidden aria-hidden="true"></span>
+          </button>
 
-      <div>
-        <div class="sidebar-almanac-box">
-          <div class="sidebar-almanac-title" id="sidebar-almanac-title">SIERRA DE ARACENA · 635 M</div>
-          <p id="sidebar-almanac-body" style="font-size:0.78rem; color:var(--text-secondary); line-height:1.45;">
-            Cumbres Mayores (Huelva) · Castillo de Sancho IV, calles encaladas y dehesa viva.
-          </p>
-        </div>
-
-        <div class="sidebar-footer">
-          <div class="sidebar-legal-links">
-            <button type="button" class="sidebar-legal-btn" id="sidebar-legal-privacy" data-open-legal="privacy">Privacidad</button>
-            <button type="button" class="sidebar-legal-btn" id="sidebar-legal-legal" data-open-legal="legal">Aviso legal</button>
-            <button type="button" class="sidebar-legal-btn" id="reopen-cookies-btn">Cookies</button>
-          </div>
+          <nav
+            id="rail-dropdown"
+            class="rail-dropdown"
+            aria-label="Secciones del Portal del Ciudadano"
+            hidden
+          >
+            <div class="rail-dropdown-head">
+              <div class="sidebar-brand-title" id="sidebar-brand-title">Cumbres Mayores</div>
+              <div class="sidebar-brand-sub" id="sidebar-brand-sub">Portal del Ciudadano</div>
+            </div>
+            <ul class="rail-dropdown-list" id="sidebar-menu"></ul>
+            <div class="rail-dropdown-foot">
+              <div class="sidebar-almanac-box">
+                <div class="sidebar-almanac-title" id="sidebar-almanac-title">SIERRA DE ARACENA · 635 M</div>
+                <p id="sidebar-almanac-body" style="font-size:0.75rem; color:var(--text-secondary); line-height:1.42;">
+                  Cumbres Mayores (Huelva) · Castillo de Sancho IV, calles encaladas y dehesa viva.
+                </p>
+              </div>
+              <div class="sidebar-legal-links">
+                <button type="button" class="sidebar-legal-btn" id="sidebar-legal-privacy" data-open-legal="privacy">Privacidad</button>
+                <button type="button" class="sidebar-legal-btn" id="sidebar-legal-legal" data-open-legal="legal">Aviso legal</button>
+                <button type="button" class="sidebar-legal-btn" id="reopen-cookies-btn">Cookies</button>
+              </div>
+            </div>
+          </nav>
         </div>
       </div>
     </aside>
@@ -79,9 +100,34 @@
     <div class="app-workspace">
       <header class="workspace-topbar">
         <div class="topbar-left">
-          <button type="button" class="topbar-mobile-brand" data-route="home" id="topbar-mobile-brand" aria-label="Ir a portada">
-            <div class="sidebar-brand-crest topbar-mobile-crest" id="mobile-crest"></div>
-            <span class="sidebar-brand-title topbar-mobile-title">Cumbres Mayores</span>
+          <div class="mobile-brand-stack" id="mobile-brand-stack">
+            <div class="mobile-brand-top-row">
+              <button type="button" class="topbar-mobile-crest-btn" data-route="home" id="topbar-mobile-brand" aria-label="Ir a portada">
+                <div class="sidebar-brand-crest topbar-mobile-crest" id="mobile-crest"></div>
+              </button>
+              <button type="button" class="topbar-mobile-title-btn" data-route="home" tabindex="-1" aria-hidden="true">
+                <span class="sidebar-brand-title topbar-mobile-title">Cumbres Mayores</span>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="hamburger-menu-btn mobile-menu-trigger"
+              id="mobile-menu-trigger"
+              aria-label="Abrir menú principal"
+              aria-expanded="false"
+              aria-controls="mobile-drawer-sheet"
+            >
+              <span class="hamburger-lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+              <span class="menu-trigger-dot" id="mobile-menu-dot" hidden aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <button type="button" class="topbar-desktop-brand" data-route="home" id="topbar-desktop-brand">
+            <span class="sidebar-brand-title topbar-desktop-title">Cumbres Mayores</span>
           </button>
 
           <div class="topbar-search">
@@ -113,12 +159,7 @@
     </div>
   </div>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav id="mobile-bottom-nav" class="bottom-nav" aria-label="Navegación móvil">
-    <ul class="bottom-nav-list" id="mobile-bottom-list"></ul>
-  </nav>
-
-  <!-- Mobile Full-Menu Slide-Up Drawer -->
+  <!-- Mobile Full-Menu Scrollable Dropdown -->
   <div id="mobile-drawer-root"></div>
 
   <!-- Native Accessible Dialog (Detail, Account & Legal Modals) -->
